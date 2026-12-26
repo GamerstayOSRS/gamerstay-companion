@@ -1,0 +1,33 @@
+name: Verify Gamerstay Companion
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        runelite: ['1.13.10', 'latest.release']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - run: python3 tools/check-hub-readiness.py
+      - name: Reproduce bundled data
+        run: |
+          python3 tools/quest-items/build_catalog.py
+          python3 tools/diaries/build_catalog.py
+          git diff --exit-code -- src/main/resources
+      - run: ./gradlew --no-daemon --max-workers=2 clean check -PruneLiteVersion=${{ matrix.runelite }}
+      - name: Replay combat in a narrow desktop sidebar
+        run: xvfb-run -a ./gradlew --no-daemon --max-workers=2 checkCombatWindow -PruneLiteVersion=${{ matrix.runelite }}
+      - name: Run the official packager locally
+        if: github.event_name == 'workflow_dispatch' && matrix.runelite == '1.13.10'
+        run: python3 tools/hub/verify.py

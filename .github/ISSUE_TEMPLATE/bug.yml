@@ -1,0 +1,50 @@
+name: Report a bug
+description: Tell us what went wrong and how to reproduce it.
+body:
+  - type: markdown
+    attributes:
+      value: Please omit account names, private paths and login details. Crop screenshots and avoid pasting entire logs.
+  - type: input
+    id: versions
+    attributes:
+      label: Gamerstay and RuneLite versions
+      description: Open Data → Storage for both. If launch failed, give the ZIP name.
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Where did it happen?
+      options:
+        - Startup
+        - Plan → Slayer
+        - Gear & routes
+        - Profit tracker
+        - Plan → Recommendations
+        - Plan (other)
+        - Runs
+        - Quest
+        - Gear
+        - Data
+        - Overlay
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include any changes in the game just before the problem (XP drop, kill, item used, opening a bank).
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Operating system, display scale and sidebar width
+      description: For a scroll issue, include which row was visible before the jump.

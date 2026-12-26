@@ -1,0 +1,94 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    maven {
+        url = 'https://repo.runelite.net'
+        content {
+            includeGroupByRegex("net\\.runelite.*")
+        }
+    }
+    mavenCentral()
+}
+
+// Track the live client normally; allow reproducible compatibility checks.
+def runeLiteVersion = providers.gradleProperty('runeLiteVersion').getOrElse('latest.release')
+def pluginMainClass = 'com.ironassistant.IronAssistantPluginTest'
+
+dependencies {
+    compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
+    testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+    testImplementation group: 'net.runelite', name: 'jshell', version: runeLiteVersion
+}
+
+group = 'com.ironassistant'
+version = '0.30.0-RC1'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = pluginMainClass
+    jvmArgs '-ea'
+    args '--developer-mode', '--debug'
+}
+
+// Keep archive bytes independent of file-system timestamps/order.
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.withType(Test).configureEach {
+    enableAssertions = true
+    systemProperty 'java.awt.headless', 'true'
+}
+
+// Run the sidebar tests with only the chosen JAR providing production classes and resources.
+def localJar = tasks.named('jar', Jar)
+def candidate = providers.gradleProperty('candidateJar')
+tasks.register('checkPackagedPlugin', Test) {
+    group = 'verification'
+    description = 'Start the packaged plugin and open its bundled data with RuneLite.'
+    dependsOn testClasses
+    if (!candidate.isPresent()) dependsOn localJar
+    def artifact = candidate.isPresent() ? file(candidate.get()) : localJar.get().archiveFile.get().asFile
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = files(sourceSets.test.output, artifact, configurations.testRuntimeClasspath)
+    systemProperty 'gamerstay.candidate', artifact.absolutePath
+    filter {
+        includeTestsMatching 'com.ironassistant.PluginStartupTest'
+        includeTestsMatching 'com.ironassistant.PlanScrollRefreshTest'
+        includeTestsMatching 'com.ironassistant.PlanningAccountLifecycleTest'
+        includeTestsMatching 'com.ironassistant.ProfitPanelTest'
+        includeTestsMatching 'com.ironassistant.profit.ProfitServiceTest'
+        includeTestsMatching 'com.ironassistant.overlay.ProfitOverlayTest'
+        includeTestsMatching 'com.ironassistant.MixedFarmTest'
+        includeTestsMatching 'com.ironassistant.overlay.FarmingRunOverlayTest'
+    }
+    doFirst {
+        if (!artifact.isFile()) throw new GradleException("Missing plugin JAR: ${artifact}")
+    }
+}
+tasks.named('check') { dependsOn 'checkPackagedPlugin' }
+
+
+// Use a visible window on a desktop or Xvfb; locally also runs headless.
+tasks.register('checkCombatWindow', JavaExec) {
+    group = 'verification'
+    description = 'Check visible combat controls and scroll positions across painted frames.'
+    dependsOn testClasses
+    if (!candidate.isPresent()) dependsOn localJar
+    def artifact = candidate.isPresent() ? file(candidate.get()) : localJar.get().archiveFile.get().asFile
+    classpath = files(sourceSets.test.output, artifact, configurations.testRuntimeClasspath)
+    mainClass = 'com.ironassistant.CombatWindowCheck'
+}

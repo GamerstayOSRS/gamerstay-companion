@@ -1,0 +1,4377 @@
+{
+  "schema": 1,
+  "sourceCommit": "75b623a6bc14237831fddc10b44765c0910a4eb0",
+  "diaries": [
+    {
+      "id": "ARDOUGNE_EASY",
+      "name": "Ardougne Easy Diary",
+      "varbit": 4499,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "5 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 5,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Rune Mysteries",
+          "quest": "RUNE_MYSTERIES",
+          "questName": "Rune Mysteries",
+          "gameId": 125,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Biohazard",
+          "quest": "BIOHAZARD",
+          "questName": "Biohazard",
+          "gameId": 9,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Ardougne Cloak 1",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "Unlimited teleports to the Ardougne Monastery with the Ardougne cloak 1",
+        "Double death runes (200) when trading in cats to civilians",
+        "10% increased chance to successfully steal from stalls in Ardougne",
+        "Jubster and Frogeel drops will be noted at the Tower of Life"
+      ]
+    },
+    {
+      "id": "ARDOUGNE_MEDIUM",
+      "name": "Ardougne Medium Diary",
+      "varbit": 4500,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "39 Agility (boostable)",
+          "skill": "Agility",
+          "level": 39,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "31 Farming (boostable)",
+          "skill": "Farming",
+          "level": 31,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "51 Magic (boostable)",
+          "skill": "Magic",
+          "level": 51,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "38 Strength (boostable)",
+          "skill": "Strength",
+          "level": 38,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "21 Ranged (boostable)",
+          "skill": "Ranged",
+          "level": 21,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "38 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 38,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "Partial completion of Fairytale II for access to fairy rings"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Enlightened Journey",
+          "quest": "ENLIGHTENED_JOURNEY",
+          "questName": "Enlightened Journey",
+          "gameId": 42,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Hand in the Sand",
+          "quest": "THE_HAND_IN_THE_SAND",
+          "questName": "The Hand in the Sand",
+          "gameId": 69,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Started  Watchtower",
+          "quest": "WATCHTOWER",
+          "questName": "Watchtower",
+          "gameId": 157,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Started  Sea Slug",
+          "quest": "SEA_SLUG",
+          "questName": "Sea Slug",
+          "gameId": 127,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Tower of Life",
+          "quest": "TOWER_OF_LIFE",
+          "questName": "Tower of Life",
+          "gameId": 149,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Underground Pass",
+          "quest": "UNDERGROUND_PASS",
+          "questName": "Underground Pass",
+          "gameId": 154,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Swordchick (lvl 46)"
+      ],
+      "rewards": [
+        "Ardougne Cloak 2",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "Three daily teleports to Ardougne farm patch with the Ardougne cloak 2",
+        "100 free noted pure essence every day from Wizard Cromperty",
+        "Unicow, Newtroost, and Spidine drops will be noted at the Tower of Life",
+        "10% increased chance to pickpocket in Ardougne (even if the cloak is not equipped or in inventory)",
+        "Ability to toggle the Ring of life teleport to Ardougne",
+        "Receive additional runes when crafting essence at the Ourania Altar"
+      ]
+    },
+    {
+      "id": "ARDOUGNE_HARD",
+      "name": "Ardougne Hard Diary",
+      "varbit": 4501,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "50 Construction",
+          "skill": "Construction",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "70 Farming (boostable)",
+          "skill": "Farming",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "59 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 59,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "66 Magic (boostable)",
+          "skill": "Magic",
+          "level": 66,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "65 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "68 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 68,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "72 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 72,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Started  Monkey Madness I",
+          "quest": "MONKEY_MADNESS_I",
+          "questName": "Monkey Madness I",
+          "gameId": 95,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Legends\u0027 Quest",
+          "quest": "LEGENDS_QUEST",
+          "questName": "Legends\u0027 Quest",
+          "gameId": 85,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Mourning\u0027s End Part II",
+          "quest": "MOURNINGS_END_PART_II",
+          "questName": "Mourning\u0027s End Part II",
+          "gameId": 100,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Watchtower",
+          "quest": "WATCHTOWER",
+          "questName": "Watchtower",
+          "gameId": 157,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Ardougne Cloak 3",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "Five daily teleports to Ardougne farm patch with the Ardougne cloak 3",
+        "150 free noted pure essence every day from Wizard Cromperty",
+        "Ability to toggle Watchtower Teleport to the centre of Yanille",
+        "10% increased chance of succeeding when pickpocketing around Gielinor"
+      ]
+    },
+    {
+      "id": "ARDOUGNE_ELITE",
+      "name": "Ardougne Elite Diary",
+      "varbit": 4502,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "90 Agility (boostable)",
+          "skill": "Agility",
+          "level": 90,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "91 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 91,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "10 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 10,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Farming (boostable)",
+          "skill": "Farming",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "81 Fishing",
+          "skill": "Fishing",
+          "level": 81,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "69 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 69,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "94 Magic (boostable)",
+          "skill": "Magic",
+          "level": 94,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "91 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 91,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "82 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 82,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "You must be on the Ancient spellbook."
+        },
+        {
+          "type": "quest",
+          "text": "Finished Desert Treasure I",
+          "quest": "DESERT_TREASURE",
+          "questName": "Desert Treasure I",
+          "gameId": 27,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Haunted Mine",
+          "quest": "HAUNTED_MINE",
+          "questName": "Haunted Mine",
+          "gameId": 70,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Nightmare Zone monsters (levels vary)"
+      ],
+      "rewards": [
+        "Ardougne Cloak 4",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Unlimited teleports to Ardougne farm patch with the Ardougne cloak 4",
+        "250 free noted pure essence every day from Wizard Cromperty",
+        "50% more fish from Fishing Trawler",
+        "25% more marks of grace from the Ardougne Rooftop Course",
+        "Bert will automatically deliver 84 buckets of sand to your bank each day you log in (unless you are an Ultimate Ironman), even if you cancel membership"
+      ]
+    },
+    {
+      "id": "DESERT_EASY",
+      "name": "Desert Easy Diary",
+      "varbit": 4523,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "5 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 5,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "21 Thieving",
+          "skill": "Thieving",
+          "level": 21,
+          "boostable": false
+        },
+        {
+          "type": "check",
+          "text": "Icthlarin\u0027s Little Helper Started",
+          "quest": "ICTHLARINS_LITTLE_HELPER",
+          "questName": "Icthlarin\u0027s Little Helper",
+          "gameId": 75
+        }
+      ],
+      "combat": [
+        "Kill a Vulture (lvl 31), tank hits from Kalphite Soldier (lvl 85)"
+      ],
+      "rewards": [
+        "Desert amulet 1",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "Pharaoh\u0027s sceptre can hold up to 10 charges",
+        "Goats will always drop noted desert goat horn",
+        "Simon Templeton will now buy your noted artefacts too"
+      ]
+    },
+    {
+      "id": "DESERT_MEDIUM",
+      "name": "Desert Medium Diary",
+      "varbit": 4524,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "30 Agility (boostable)",
+          "skill": "Agility",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "20 Construction",
+          "skill": "Construction",
+          "level": 20,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "36 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 36,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "47 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 47,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "22 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 22,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "25 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 25,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "35 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 35,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Golem",
+          "quest": "THE_GOLEM",
+          "questName": "The Golem",
+          "gameId": 65,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Eagles\u0027 Peak",
+          "quest": "EAGLES_PEAK",
+          "questName": "Eagles\u0027 Peak",
+          "gameId": 37,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Spirits of the Elid",
+          "quest": "SPIRITS_OF_THE_ELID",
+          "questName": "Spirits of the Elid",
+          "gameId": 139,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Enakhra\u0027s Lament",
+          "quest": "ENAKHRAS_LAMENT",
+          "questName": "Enakhra\u0027s Lament",
+          "gameId": 40,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill a Desert lizard (lvl 24)"
+      ],
+      "rewards": [
+        "Desert amulet 2",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "Pharaoh\u0027s sceptre can hold up to 25 charges",
+        "One teleport to Nardah per day on desert amulet"
+      ]
+    },
+    {
+      "id": "DESERT_HARD",
+      "name": "Desert Hard Diary",
+      "varbit": 4525,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "70 Agility (boostable)",
+          "skill": "Agility",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Attack",
+          "skill": "Attack",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "10 Defence",
+          "skill": "Defence",
+          "level": 10,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "60 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "68 Magic (boostable)",
+          "skill": "Magic",
+          "level": 68,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "45 Mining (boostable)",
+          "skill": "Mining",
+          "level": 45,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "68 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 68,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "65 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "65 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Contact!",
+          "quest": "CONTACT",
+          "questName": "Contact!",
+          "gameId": 16,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Dream Mentor",
+          "quest": "DREAM_MENTOR",
+          "questName": "Dream Mentor",
+          "gameId": 33,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Desert Treasure I",
+          "quest": "DESERT_TREASURE",
+          "questName": "Desert Treasure I",
+          "gameId": 27,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Feud",
+          "quest": "THE_FEUD",
+          "questName": "The Feud",
+          "gameId": 50,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill a Dust devil (lvl 93), Locust rider (lvl 98), Kalphite Queen (lvl 333)"
+      ],
+      "rewards": [
+        "Desert amulet 3",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "Pharaoh\u0027s sceptre can hold up to 50 charges",
+        "Unlocked the ability to toggle the Camulet teleport location between the inside and outside of Enakhra\u0027s Temple",
+        "All carpet rides are free",
+        "Zahur will create unfinished potions for 200 coins per potion from a vial of water and a clean herb. Items can be noted or unnoted",
+        "Zahur will now clean noted grimy herbs for 200 coins each",
+        "Ropes placed at both the Kalphite Lair entrance and the Kalphite Queen tunnel entrance become permanent",
+        "Increased experience on the Pollnivneach Rooftop Course"
+      ]
+    },
+    {
+      "id": "DESERT_ELITE",
+      "name": "Desert Elite Diary",
+      "varbit": 4526,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "78 Construction (boostable)",
+          "skill": "Construction",
+          "level": 78,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "95 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 95,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "94 Magic (boostable)",
+          "skill": "Magic",
+          "level": 94,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Prayer",
+          "skill": "Prayer",
+          "level": 85,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "91 Thieving",
+          "skill": "Thieving",
+          "level": 91,
+          "boostable": false
+        },
+        {
+          "type": "quest",
+          "text": "Finished Desert Treasure I",
+          "quest": "DESERT_TREASURE",
+          "questName": "Desert Treasure I",
+          "gameId": 27,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Started  Icthlarin\u0027s Little Helper",
+          "quest": "ICTHLARINS_LITTLE_HELPER",
+          "questName": "Icthlarin\u0027s Little Helper",
+          "gameId": 75,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Priest in Peril",
+          "quest": "PRIEST_IN_PERIL",
+          "questName": "Priest in Peril",
+          "gameId": 111,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Tourist Trap",
+          "quest": "THE_TOURIST_TRAP",
+          "questName": "The Tourist Trap",
+          "gameId": 148,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Desert amulet 4",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Unlimited teleports to Nardah and the Kalphite Cave on the desert amulet",
+        "The Nardah teleport on the desert amulet now takes players directly inside the Elidinis shrine",
+        "100% protection against desert heat when the desert amulet is worn",
+        "Pharaoh\u0027s sceptre can hold up to 100 charges",
+        "Free pass-through of the Shantay Pass",
+        "Access to a crevice shortcut, requiring 86 Agility, in the Kalphite Lair from the entrance to the antechamber before the Kalphite Queen boss room."
+      ]
+    },
+    {
+      "id": "FALADOR_EASY",
+      "name": "Falador Easy Diary",
+      "varbit": 4503,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "5 Agility (boostable)",
+          "skill": "Agility",
+          "level": 5,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "16 Construction (boostable)",
+          "skill": "Construction",
+          "level": 16,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "10 Mining (boostable)",
+          "skill": "Mining",
+          "level": 10,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "13 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 13,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Doric\u0027s Quest",
+          "quest": "DORICS_QUEST",
+          "questName": "Doric\u0027s Quest",
+          "gameId": 30,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Knight\u0027s Sword",
+          "quest": "THE_KNIGHTS_SWORD",
+          "questName": "The Knight\u0027s Sword",
+          "gameId": 83,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Rune Mysteries",
+          "quest": "RUNE_MYSTERIES",
+          "questName": "Rune Mysteries",
+          "gameId": 125,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Falador Shield (1)",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "Tight-gap shortcut to the Chaos Temple from Burthorpe."
+      ]
+    },
+    {
+      "id": "FALADOR_MEDIUM",
+      "name": "Falador Medium Diary",
+      "varbit": 4504,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "42 Agility (boostable)",
+          "skill": "Agility",
+          "level": 42,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "20 Defence",
+          "skill": "Defence",
+          "level": 20,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "47 Farming (boostable)",
+          "skill": "Farming",
+          "level": 47,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "59 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 59,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "59 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 59,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "49 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 49,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "37 Magic (boostable)",
+          "skill": "Magic",
+          "level": 37,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Mining (boostable)",
+          "skill": "Mining",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "10 Prayer",
+          "skill": "Prayer",
+          "level": 10,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "19 Ranged (boostable)",
+          "skill": "Ranged",
+          "level": 19,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "32 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 32,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "37 Strength (boostable)",
+          "skill": "Strength",
+          "level": 37,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "30 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Started  Ratcatchers",
+          "quest": "RATCATCHERS",
+          "questName": "Ratcatchers",
+          "gameId": 116,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Recruitment Drive",
+          "quest": "RECRUITMENT_DRIVE",
+          "questName": "Recruitment Drive",
+          "gameId": 118,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Skippy and the Mogres",
+          "quest": "SKIPPY_AND_THE_MOGRES",
+          "questName": "Skippy and the Mogres",
+          "gameId": 135,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Mogre (level 60)"
+      ],
+      "rewards": [
+        "Falador Shield (2)",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "10% more experience from the Falador Farming Patch",
+        "Access to a shortcut in the Motherlode Mine",
+        "Increased chance to receiving a clue scroll from a guard in Falador"
+      ]
+    },
+    {
+      "id": "FALADOR_HARD",
+      "name": "Falador Hard Diary",
+      "varbit": 4505,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "50 Agility (boostable)",
+          "skill": "Agility",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Defence",
+          "skill": "Defence",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "60 Mining (boostable)",
+          "skill": "Mining",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Prayer",
+          "skill": "Prayer",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "check",
+          "text": "56 Runecraft or 42 with Raiments of the Eye set"
+        },
+        {
+          "type": "skill",
+          "text": "72 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 72,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "Can access the Warriors\u0027 Guild (combined Attack + Strength level of 130, or 99 in Attack or Strength)"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Grim Tales",
+          "quest": "GRIM_TALES",
+          "questName": "Grim Tales",
+          "gameId": 68,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Heroes\u0027 Quest",
+          "quest": "HEROES_QUEST",
+          "questName": "Heroes\u0027 Quest",
+          "gameId": 72,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Slug Menace",
+          "quest": "THE_SLUG_MENACE",
+          "questName": "The Slug Menace",
+          "gameId": 136,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Giant Mole (lvl 230)",
+        "Skeletal Wyvern (lvl 140)",
+        "Blue dragon (lvl 111)"
+      ],
+      "rewards": [
+        "Falador Shield (3)",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "Access to the bank in the Crafting Guild",
+        "Giant Moles primary drops are now noted",
+        "Access to shortcut to Fountain of Heroes"
+      ]
+    },
+    {
+      "id": "FALADOR_ELITE",
+      "name": "Falador Elite Diary",
+      "varbit": 4506,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "80 Agility (boostable)",
+          "skill": "Agility",
+          "level": 80,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "91 Farming (boostable)",
+          "skill": "Farming",
+          "level": 91,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "81 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 81,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "88 Runecraft or 55 with Raiments of the Eye set"
+        },
+        {
+          "type": "skill",
+          "text": "75 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Wanted!",
+          "quest": "WANTED",
+          "questName": "Wanted!",
+          "gameId": 156,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Giant Mole (level 230)",
+        "Skeletal Wyvern (level 140)",
+        "Blue dragon (level 140)"
+      ],
+      "rewards": [
+        "Falador Shield (4)",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Tree patch in Falador is now disease free.",
+        "Increased chance at higher level ores when clearing pay-dirt in the Motherlode Mine.",
+        "Access to the alternative Amethyst mining spot."
+      ]
+    },
+    {
+      "id": "FREMENNIK_EASY",
+      "name": "Fremennik Easy Diary",
+      "varbit": 4531,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "23 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 23,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "11 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 11,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "20 Mining (boostable)",
+          "skill": "Mining",
+          "level": 20,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "20 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 20,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "5 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 5,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Fremennik Trials",
+          "quest": "THE_FREMENNIK_TRIALS",
+          "questName": "The Fremennik Trials",
+          "gameId": 57,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Started  The Giant Dwarf",
+          "quest": "THE_GIANT_DWARF",
+          "questName": "The Giant Dwarf",
+          "gameId": 63,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Troll Stronghold",
+          "quest": "TROLL_STRONGHOLD",
+          "questName": "Troll Stronghold",
+          "gameId": 153,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Death Plateau",
+          "quest": "DEATH_PLATEAU",
+          "questName": "Death Plateau",
+          "gameId": 23,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "5 Rock Crabs (Level 13)"
+      ],
+      "rewards": [
+        "Fremennik Sea Boots (1)",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "Peer the Seer will act as a bank deposit box.",
+        "Fossegrimen will give your enchanted lyre an extra charge when making a sacrifice."
+      ]
+    },
+    {
+      "id": "FREMENNIK_MEDIUM",
+      "name": "Fremennik Medium Diary",
+      "varbit": 4532,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "37 Construction (boostable)",
+          "skill": "Construction",
+          "level": 37,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "35 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 35,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Mining (boostable)",
+          "skill": "Mining",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "47 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 47,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "42 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 42,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "43 Prayer for protection prayers",
+          "skill": "Prayer",
+          "level": 43,
+          "boostable": false
+        },
+        {
+          "type": "quest",
+          "text": "Partial completion of Olaf\u0027s Quest to access the Brine Rat Cavern",
+          "quest": "OLAFS_QUEST",
+          "questName": "Olaf\u0027s Quest",
+          "gameId": 106,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Eagles\u0027 Peak",
+          "quest": "EAGLES_PEAK",
+          "questName": "Eagles\u0027 Peak",
+          "gameId": 37,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Mostly completed Between a Rock for access to the Arzinian Mine",
+          "quest": "BETWEEN_A_ROCK",
+          "questName": "Between a Rock...",
+          "gameId": 7,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Horror from the Deep",
+          "quest": "HORROR_FROM_THE_DEEP",
+          "questName": "Horror from the Deep",
+          "gameId": 74,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Brine rat (level 70) and tank many hits in the Waterbirth Island Dungeon"
+      ],
+      "rewards": [
+        "Fremennik Sea Boots (2)",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "Improved rate of gaining approval on Miscellania.",
+        "Unlocking infinite charges for your lyre with Fossegrimen costs 600 of each fish rather than 800"
+      ]
+    },
+    {
+      "id": "FREMENNIK_HARD",
+      "name": "Fremennik Hard Diary",
+      "varbit": 4533,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "66 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 66,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "55 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 55,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "72 Magic (boostable)",
+          "skill": "Magic",
+          "level": 72,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Mining (boostable)",
+          "skill": "Mining",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "60 Smithing",
+          "skill": "Smithing",
+          "level": 60,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "75 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "56 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 56,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "Normal and Lunar spellbooks"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Eadgar\u0027s Ruse",
+          "quest": "EADGARS_RUSE",
+          "questName": "Eadgar\u0027s Ruse",
+          "gameId": 36,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Lunar Diplomacy",
+          "quest": "LUNAR_DIPLOMACY",
+          "questName": "Lunar Diplomacy",
+          "gameId": 88,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Started  The Giant Dwarf",
+          "quest": "THE_GIANT_DWARF",
+          "questName": "The Giant Dwarf",
+          "gameId": 63,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Fremennik Isles",
+          "quest": "THE_FREMENNIK_ISLES",
+          "questName": "The Fremennik Isles",
+          "gameId": 56,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Throne of Miscellania",
+          "quest": "THRONE_OF_MISCELLANIA",
+          "questName": "Throne of Miscellania",
+          "gameId": 147,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Fremennik Sea Boots (3)",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "Ability to change enchanted lyre teleport destination to Waterbirth Island.",
+        "Aviansies in the God Wars Dungeon will drop noted adamantite bars.",
+        "Stony Basalt teleport destination can be changed to the roof of Troll Stronghold",
+        "Access to 2 new Lunar Spells, Charge Dragonstone and Tan Leather",
+        "The Rellekka Rooftop Course will give additional experience upon completion"
+      ]
+    },
+    {
+      "id": "FREMENNIK_ELITE",
+      "name": "Fremennik Elite Diary",
+      "varbit": 4534,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "80 Agility (boostable)",
+          "skill": "Agility",
+          "level": 80,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "80 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 80,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Hitpoints",
+          "skill": "Hitpoints",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "70 Ranged",
+          "skill": "Ranged",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "82 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 82,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "83 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 83,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Strength",
+          "skill": "Strength",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "At least 43 Prayer for protection prayers",
+          "skill": "Prayer",
+          "level": 43,
+          "boostable": false
+        }
+      ],
+      "combat": [
+        "God Wars Generals (level ~600), 3 Dagannoth Kings (level 303), and a Spiritual mage (level 120)"
+      ],
+      "rewards": [
+        "Fremennik Sea Boots (4)",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Dagannoth bones will be dropped in noted form",
+        "Enchanted lyre can now teleport to Jatizso and Neitiznot",
+        "Even faster approval gain in Miscellania",
+        "Seal of passage is no longer needed to interact with anyone on Lunar Isle",
+        "Access to the Return Orb inside the bank on Lunar Isle"
+      ]
+    },
+    {
+      "id": "KANDARIN_EASY",
+      "name": "Kandarin Easy Diary",
+      "varbit": 4515,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "20 Agility (boostable)",
+          "skill": "Agility",
+          "level": 20,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "13 Farming (boostable)",
+          "skill": "Farming",
+          "level": 13,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "16 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 16,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "Partial completion of Elemental Workshop I"
+        }
+      ],
+      "combat": [
+        "4 level 35 elementals"
+      ],
+      "rewards": [
+        "Kandarin headgear (1)",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "Coal trucks can hold up to 140 coal.",
+        "The Flax keeper will exchange 30 noted flax for 30 noted bow strings daily",
+        "5% more marks of grace on Seers\u0027 Village Rooftop Course"
+      ]
+    },
+    {
+      "id": "KANDARIN_MEDIUM",
+      "name": "Kandarin Medium Diary",
+      "varbit": 4516,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "36 Agility (boostable)",
+          "skill": "Agility",
+          "level": 36,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "43 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 43,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "26 Farming (boostable)",
+          "skill": "Farming",
+          "level": 26,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "46 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 46,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "48 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 48,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "45 Magic (boostable)",
+          "skill": "Magic",
+          "level": 45,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "30 Mining (boostable)",
+          "skill": "Mining",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Ranged (boostable)",
+          "skill": "Ranged",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "22 Strength (boostable)",
+          "skill": "Strength",
+          "level": 22,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "47 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 47,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Alfred Grimhand\u0027s Barcrawl",
+          "quest": "ALFRED_GRIMHANDS_BARCRAWL",
+          "questName": "Alfred Grimhand\u0027s Barcrawl",
+          "gameId": 4,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Elemental Workshop II",
+          "quest": "ELEMENTAL_WORKSHOP_II",
+          "questName": "Elemental Workshop II",
+          "gameId": 39,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Waterfall Quest",
+          "quest": "WATERFALL_QUEST",
+          "questName": "Waterfall Quest",
+          "gameId": 158,
+          "state": "FINISHED"
+        },
+        {
+          "type": "check",
+          "text": "Partial completion of Fairytale II for access to fairy rings"
+        }
+      ],
+      "combat": [
+        "Fire giant (Level 86)"
+      ],
+      "rewards": [
+        "Kandarin headgear (2)",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "Coal trucks can hold up to 280 coal.",
+        "The Flax keeper will exchange 60 noted flax for 60 noted bow strings daily",
+        "10% more marks of grace on Seers\u0027 Village Rooftop Course",
+        "5% increased chance to save a harvest life from the Catherby herb patch"
+      ]
+    },
+    {
+      "id": "KANDARIN_HARD",
+      "name": "Kandarin Hard Diary",
+      "varbit": 4517,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "60 Agility (boostable)",
+          "skill": "Agility",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Construction",
+          "skill": "Construction",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "70 Defence",
+          "skill": "Defence",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "65 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Prayer",
+          "skill": "Prayer",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "56 Magic (boostable)",
+          "skill": "Magic",
+          "level": 56,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "75 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Strength",
+          "skill": "Strength",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "53 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 53,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "60 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Tai Bwo Wannai Trio",
+          "quest": "TAI_BWO_WANNAI_TRIO",
+          "questName": "Tai Bwo Wannai Trio",
+          "gameId": 141,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Desert Treasure I",
+          "quest": "DESERT_TREASURE",
+          "questName": "Desert Treasure I",
+          "gameId": 27,
+          "state": "FINISHED"
+        },
+        {
+          "type": "check",
+          "text": "Completed Barbarian fishing"
+        },
+        {
+          "type": "check",
+          "text": "Unlocked the Ancient Caverns through Barbarian Firemaking"
+        },
+        {
+          "type": "check",
+          "text": "Completed Barbarian Smithing"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Knight Waves Training Grounds",
+          "quest": "KNIGHT_WAVES_TRAINING_GROUNDS",
+          "questName": "Knight Waves Training Grounds",
+          "gameId": -1,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Shadow Hound (Level 63), Mithril Dragon (level 304)"
+      ],
+      "rewards": [
+        "Kandarin headgear (3)",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "Coal trucks can hold up to 308 coal.",
+        "Thormac will enchant battlestaves for 30,000 coins each",
+        "The Flax keeper will exchange 120 noted flax for 120 noted bow strings daily",
+        "15% more marks of grace on Seers\u0027 Village Rooftop Course",
+        "10% increased chance to save a harvest life from the Catherby herb patch",
+        "10% increased reward points from Barbarian Assault",
+        "10% increased activation chance (multiplicative) for the special effect from enchanted bolts (Including PvP)",
+        "Ability to toggle Camelot Teleport to outside Seers\u0027 Village bank"
+      ]
+    },
+    {
+      "id": "KANDARIN_ELITE",
+      "name": "Kandarin Elite Diary",
+      "varbit": 4518,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "60 Agility (boostable)",
+          "skill": "Agility",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "80 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 80,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "79 Farming (boostable)",
+          "skill": "Farming",
+          "level": 79,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "76 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 76,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "86 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 86,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "87 Magic (boostable)",
+          "skill": "Magic",
+          "level": 87,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "90 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 90,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "Completed Barbarian herblore"
+        },
+        {
+          "type": "check",
+          "text": "Unlocked the Ancient Caverns through Barbarian Firemaking"
+        },
+        {
+          "type": "check",
+          "text": "Completed Barbarian Smithing"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Family Crest",
+          "quest": "FAMILY_CREST",
+          "questName": "Family Crest",
+          "gameId": 48,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Lunar Diplomacy",
+          "quest": "LUNAR_DIPLOMACY",
+          "questName": "Lunar Diplomacy",
+          "gameId": 88,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Mithril Dragons (level 304) for chewed bones"
+      ],
+      "rewards": [
+        "Kandarin headgear (4)",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Thormac will enchant battlestaves for 20,000 coins each",
+        "The Flax keeper will exchange 250 noted flax for 250 noted bow strings daily",
+        "15% increased chance to save a harvest life from the Catherby herb patch",
+        "The first 200 Coal placed into coal trucks every day will be automatically transported to your bank",
+        "Otto Godblessed will turn a Zamorakian spear into Zamorakian hasta for 150,000 Coins"
+      ]
+    },
+    {
+      "id": "KARAMJA_EASY",
+      "name": "Karamja Easy Diary",
+      "varbit": 3577,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "15 Agility (boostable)",
+          "skill": "Agility",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Mining (boostable)",
+          "skill": "Mining",
+          "level": 40,
+          "boostable": true
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Karamja Gloves (1)",
+        "1,000 Exp. Lamp (Any skill)",
+        "Better prices in shops on Karamja and in Tzhaar City.",
+        "Half price ships from Ardougne to Brimhaven and Musa Point to Port Sarim."
+      ]
+    },
+    {
+      "id": "KARAMJA_MEDIUM",
+      "name": "Karamja Medium Diary",
+      "varbit": 3598,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "12 Agility (boostable)",
+          "skill": "Agility",
+          "level": 12,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "16 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 16,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "27 Farming (boostable)",
+          "skill": "Farming",
+          "level": 27,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "65 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "41 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 41,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Mining (boostable)",
+          "skill": "Mining",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Grand Tree",
+          "quest": "THE_GRAND_TREE",
+          "questName": "The Grand Tree",
+          "gameId": 66,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Partial completion of Tai Bwo Wannai Trio to fish karambwan",
+          "quest": "TAI_BWO_WANNAI_TRIO",
+          "questName": "Tai Bwo Wannai Trio",
+          "gameId": 141,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Partial completion of Dragon Slayer I for access to Crandor",
+          "quest": "DRAGON_SLAYER_I",
+          "questName": "Dragon Slayer I",
+          "gameId": 31,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Shilo Village",
+          "quest": "SHILO_VILLAGE",
+          "questName": "Shilo Village",
+          "gameId": 133,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Karamja Gloves (2)",
+        "5,000 Exp. Lamp (Any skill above level 30)",
+        "Increased Agility Experience when redeeming Agility tickets when wearing Karamja gloves",
+        "10% increased Agility experience earned from Brimhaven Agility Arena when wearing Karamja gloves",
+        "Access to the underground portion of the Shilo Village mine"
+      ]
+    },
+    {
+      "id": "KARAMJA_HARD",
+      "name": "Karamja Hard Diary",
+      "varbit": 3610,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 100"
+        },
+        {
+          "type": "skill",
+          "text": "53 Agility (boostable)",
+          "skill": "Agility",
+          "level": 53,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "30 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Cooking",
+          "skill": "Cooking",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "52 Mining (boostable)",
+          "skill": "Mining",
+          "level": 52,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "42 Ranged (boostable)",
+          "skill": "Ranged",
+          "level": 42,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "44 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 44,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Slayer",
+          "skill": "Slayer",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "50 Strength (boostable)",
+          "skill": "Strength",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Tai Bwo Wannai Trio",
+          "quest": "TAI_BWO_WANNAI_TRIO",
+          "questName": "Tai Bwo Wannai Trio",
+          "gameId": 141,
+          "state": "FINISHED"
+        },
+        {
+          "type": "check",
+          "text": "Partial completion of Legends\u0027 Quest"
+        }
+      ],
+      "combat": [
+        "Multiple enemies in the Fight Caves up to a Ket-Zek (level 360)",
+        "Death wing (level 83)",
+        "Bronze (level 131), iron (level 189) or steel dragon (level 246)"
+      ],
+      "rewards": [
+        "Karamja Gloves (3)",
+        "10,000 Exp. Lamp (Any skill above level 40)",
+        "Unlimited Teleports to the underground Shilo Village mine"
+      ]
+    },
+    {
+      "id": "KARAMJA_ELITE",
+      "name": "Karamja Elite Diary",
+      "varbit": 4567,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "72 Farming (boostable)",
+          "skill": "Farming",
+          "level": 72,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "87 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 87,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "91 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 91,
+          "boostable": true
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Karamja Gloves (4)",
+        "50,000 Exp. Lamp (Any skill above level 70)",
+        "10% chance of receiving 2 Agility arena tickets in the Brimhaven Agility Dungeon",
+        "Free usage of Shilo Village\u0027s furnace",
+        "Free cart rides on Hajedy\u0027s cart system",
+        "Free access to the Hardwood Grove",
+        "Red and Metal in Brimhaven Dungeon will drop noted dragonhide and bars",
+        "One free resurrection per day in the Fight Caves (Not the Inferno)",
+        "Double Tokkul from TzHaar Fight Caves, Inferno and Ket-Rak\u0027s Challenges"
+      ]
+    },
+    {
+      "id": "KOUREND_EASY",
+      "name": "Kourend \u0026 Kebos Easy Diary",
+      "varbit": 7929,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "25 Construction",
+          "skill": "Construction",
+          "level": 25,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "20 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 20,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "12 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 12,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Mining (boostable)",
+          "skill": "Mining",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "25 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 25,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Druidic Ritual",
+          "quest": "DRUIDIC_RITUAL",
+          "questName": "Druidic Ritual",
+          "gameId": 34,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill a Sand Crab (level 15)"
+      ],
+      "rewards": [
+        "Rada\u0027s Blessing (1)",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "Halved access cost for Crabclaw Isle.",
+        "Doubled drop rate of Xeric\u0027s talisman, excluding stone chests.",
+        "Reduced tanning prices at Eodan in Forthos Dungeon to 80%.",
+        "Access to the cooking range in the Hosidius Kitchen, which has a 5% reduced burn rate.",
+        "The allotment, flower, and herb patches in Hosidius will never get diseased."
+      ]
+    },
+    {
+      "id": "KOUREND_MEDIUM",
+      "name": "Kourend \u0026 Kebos Medium Diary",
+      "varbit": 7930,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "49 Agility (boostable)",
+          "skill": "Agility",
+          "level": 49,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "30 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "45 Farming (boostable)",
+          "skill": "Farming",
+          "level": 45,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Firemaking",
+          "skill": "Firemaking",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "43 Fishing",
+          "skill": "Fishing",
+          "level": 43,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "53 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 53,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "42 Mining (boostable)",
+          "skill": "Mining",
+          "level": 42,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Started  Fairytale II - Cure a Queen",
+          "quest": "FAIRYTALE_II__CURE_A_QUEEN",
+          "questName": "Fairytale II - Cure a Queen",
+          "gameId": 47,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Depths of Despair",
+          "quest": "THE_DEPTHS_OF_DESPAIR",
+          "questName": "The Depths of Despair",
+          "gameId": 26,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Queen of Thieves",
+          "quest": "THE_QUEEN_OF_THIEVES",
+          "questName": "The Queen of Thieves",
+          "gameId": 113,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Tale of the Righteous",
+          "quest": "TALE_OF_THE_RIGHTEOUS",
+          "questName": "Tale of the Righteous",
+          "gameId": 143,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Forsaken Tower",
+          "quest": "THE_FORSAKEN_TOWER",
+          "questName": "The Forsaken Tower",
+          "gameId": 54,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Ascent of Arceuus",
+          "quest": "THE_ASCENT_OF_ARCEUUS",
+          "questName": "The Ascent of Arceuus",
+          "gameId": 3,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Eagles\u0027 Peak",
+          "quest": "EAGLES_PEAK",
+          "questName": "Eagles\u0027 Peak",
+          "gameId": 37,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill a Lizardman (level 53)"
+      ],
+      "rewards": [
+        "Rada\u0027s Blessing (2)",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "Free access cost for Crabclaw Isle",
+        "5% chance to mine two Dense essence blocks at once",
+        "20 free Dynamite per day from Thirus",
+        "Reduced tanning prices at Eodan in Forthos Dungeon to 60%."
+      ]
+    },
+    {
+      "id": "KOUREND_HARD",
+      "name": "Kourend \u0026 Kebos Hard Diary",
+      "varbit": 7931,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 85"
+        },
+        {
+          "type": "skill",
+          "text": "74 Farming (boostable)",
+          "skill": "Farming",
+          "level": 74,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "66 Magic (boostable)",
+          "skill": "Magic",
+          "level": 66,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "65 Mining (boostable)",
+          "skill": "Mining",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "62 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 62,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "49 Thieving",
+          "skill": "Thieving",
+          "level": 49,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "60 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Dream Mentor",
+          "quest": "DREAM_MENTOR",
+          "questName": "Dream Mentor",
+          "gameId": 33,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Forsaken Tower",
+          "quest": "THE_FORSAKEN_TOWER",
+          "questName": "The Forsaken Tower",
+          "gameId": 54,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill a Lizardman Shaman (level 150)",
+        "Kill a Zombie (level 132)",
+        "Kill a Wyrm (level 99)"
+      ],
+      "rewards": [
+        "Rada\u0027s Blessing (3)",
+        "Ash sanctifier",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "Slayer helmet will work as a shayzien helm (5) after talking to Captain Cleive.",
+        "5% increased chance to save a harvest life at the Hosidius and Farming Guild herb patches.",
+        "40 free Dynamite per day from Thirus",
+        "Reduced tanning prices at Eodan in Forthos Dungeon to 40%."
+      ]
+    },
+    {
+      "id": "KOUREND_ELITE",
+      "name": "Kourend \u0026 Kebos Elite Diary",
+      "varbit": 7932,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "84 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 84,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "38 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 38,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Farming (boostable)",
+          "skill": "Farming",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "82 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 82,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "90 Magic (boostable)",
+          "skill": "Magic",
+          "level": 90,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "38 Mining (boostable)",
+          "skill": "Mining",
+          "level": 38,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "77 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 77,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "95 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 95,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "90 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 90,
+          "boostable": true
+        }
+      ],
+      "combat": [
+        "Kill Skotizo (level 321)",
+        "Kill a Hydra (level 194)",
+        "Various enemies in Chambers of Xeric"
+      ],
+      "rewards": [
+        "Rada\u0027s Blessing (4)",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Demonic ashes from the ash sanctifier grant full Prayer experience",
+        "Completing a slayer task from Konar quo Maten gives 20 Slayer points (up from 18)",
+        "10% reduced burn chance at the city kitchens (up from 5%)",
+        "Protection from the burn effect in Karuulm Slayer Dungeon without boots of stone",
+        "5% increased chance to save a harvest life at the Hosidius and Farming Guild herb patches.",
+        "80 free Dynamite per day from Thirus",
+        "10% additional blood runes from blood runecrafting (no additional xp)",
+        "Reduced tanning prices at Eodan in Forthos Dungeon to 20%.",
+        "10% increased chance of obtaining higher-tier ores in the Blast mine."
+      ]
+    },
+    {
+      "id": "LUMBRIDGE_EASY",
+      "name": "Lumbridge \u0026 Draynor Easy Diary",
+      "varbit": 4535,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "15 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Mining (boostable)",
+          "skill": "Mining",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "5 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 5,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "7 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 7,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Rune Mysteries",
+          "quest": "RUNE_MYSTERIES",
+          "questName": "Rune Mysteries",
+          "gameId": 125,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Cook\u0027s Assistant",
+          "quest": "COOKS_ASSISTANT",
+          "questName": "Cook\u0027s Assistant",
+          "gameId": 17,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Zombie (lvl 13) and cave bug (lvl 6)"
+      ],
+      "rewards": [
+        "Explorer\u0027s ring 1",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "30 casts of Low Level Alchemy per day without runes (does not provide experience) from Explorer\u0027s ring",
+        "50% run energy replenish twice a day from Explorer\u0027s ring"
+      ]
+    },
+    {
+      "id": "LUMBRIDGE_MEDIUM",
+      "name": "Lumbridge \u0026 Draynor Medium Diary",
+      "varbit": 4536,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 70"
+        },
+        {
+          "type": "skill",
+          "text": "20 Agility (boostable)",
+          "skill": "Agility",
+          "level": 20,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "38 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 38,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "30 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "42 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 42,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "31 Magic (boostable)",
+          "skill": "Magic",
+          "level": 31,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Ranged",
+          "skill": "Ranged",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "23 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 23,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "19 Strength (boostable)",
+          "skill": "Strength",
+          "level": 19,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "38 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 38,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "30 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "Partial completion of Fairytale II for access to fairy rings"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Animal Magnetism",
+          "quest": "ANIMAL_MAGNETISM",
+          "questName": "Animal Magnetism",
+          "gameId": 0,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Explorer\u0027s ring 2",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "50% run energy replenish 3 times a day from Explorer\u0027s ring",
+        "Three daily teleports to cabbage patch near Falador farm for Explorer\u0027s ring"
+      ]
+    },
+    {
+      "id": "LUMBRIDGE_HARD",
+      "name": "Lumbridge \u0026 Draynor Hard Diary",
+      "varbit": 4537,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "46 Agility (boostable)",
+          "skill": "Agility",
+          "level": 46,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "63 Farming (boostable)",
+          "skill": "Farming",
+          "level": 63,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "65 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "60 Magic (boostable)",
+          "skill": "Magic",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "52 Prayer",
+          "skill": "Prayer",
+          "level": 52,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "59 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 59,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "57 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 57,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Tears of Guthix",
+          "quest": "TEARS_OF_GUTHIX",
+          "questName": "Tears of Guthix",
+          "gameId": 145,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Another Slice of H.A.M.",
+          "quest": "ANOTHER_SLICE_OF_HAM",
+          "questName": "Another Slice of H.A.M.",
+          "gameId": 1,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished RFD - Start",
+          "quest": "RECIPE_FOR_DISASTER_START",
+          "questName": "RFD - Start",
+          "gameId": 117,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Lost City",
+          "quest": "LOST_CITY",
+          "questName": "Lost City",
+          "gameId": 86,
+          "state": "FINISHED"
+        },
+        {
+          "type": "check",
+          "text": "Bones to peaches unlocked"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Explorer\u0027s ring 3",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "50% run energy replenish 4 times a day from Explorer\u0027s ring",
+        "Unlimited teleports to cabbage patch near Falador farm for Explorer\u0027s ring",
+        "10% increased experience from Tears of Guthix"
+      ]
+    },
+    {
+      "id": "LUMBRIDGE_ELITE",
+      "name": "Lumbridge \u0026 Draynor Elite Diary",
+      "varbit": 4538,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "70 Agility (boostable)",
+          "skill": "Agility",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Ranged (boostable)",
+          "skill": "Ranged",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "76 Runecraft or 57 with Raiments of the Eye set"
+        },
+        {
+          "type": "skill",
+          "text": "88 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 88,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Strength (boostable)",
+          "skill": "Strength",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "78 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 78,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "75 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "All quests completed"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Explorer\u0027s ring 4",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "100% run energy replenish 3 times a day from Explorer\u0027s ring",
+        "30 casts of High Level Alchemy per day (does not provide experience) from Explorer\u0027s ring",
+        "20% discount on items in the Culinaromancer\u0027s Chest",
+        "Ability to use Fairy rings without the need of a Dramen or Lunar staff",
+        "Unlocked the 6th slot for blocking Slayer tasks"
+      ]
+    },
+    {
+      "id": "MORYTANIA_EASY",
+      "name": "Morytania Easy Diary",
+      "varbit": 4527,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 20"
+        },
+        {
+          "type": "skill",
+          "text": "12 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 12,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "23 Farming (boostable)",
+          "skill": "Farming",
+          "level": 23,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "47 Farming OR Finished Troubled Tortugans for a watermelon"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Nature Spirit",
+          "quest": "NATURE_SPIRIT",
+          "questName": "Nature Spirit",
+          "gameId": 103,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Ghoul (lvl 42)",
+        "Banshee (lvl 23)",
+        "Werewolf in human form (lvl 24)"
+      ],
+      "rewards": [
+        "Morytania legs 1",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "2 daily teleports to the Slime Pit beneath the Ectofuntus from Morytania legs",
+        "50% chance of a ghast ignoring you rather than attacking",
+        "2.5% more Slayer experience in the Slayer Tower while on a Slayer task"
+      ]
+    },
+    {
+      "id": "MORYTANIA_MEDIUM",
+      "name": "Morytania Medium Diary",
+      "varbit": 4528,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "40 Agility (boostable)",
+          "skill": "Agility",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Cooking",
+          "skill": "Cooking",
+          "level": 40,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "22 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 22,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "29 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 29,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "42 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 42,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "35 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 35,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "45 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 45,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Dwarf Cannon",
+          "quest": "DWARF_CANNON",
+          "questName": "Dwarf Cannon",
+          "gameId": 35,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Ghosts Ahoy",
+          "quest": "GHOSTS_AHOY",
+          "questName": "Ghosts Ahoy",
+          "gameId": 62,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Lair of Tarn Razorlor",
+          "quest": "LAIR_OF_TARN_RAZORLOR",
+          "questName": "Lair of Tarn Razorlor",
+          "gameId": 84,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Cabin Fever",
+          "quest": "CABIN_FEVER",
+          "questName": "Cabin Fever",
+          "gameId": 12,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Defeated Gadderanks in In Aid of The Myreque",
+          "quest": "IN_AID_OF_THE_MYREQUE",
+          "questName": "In Aid of the Myreque",
+          "gameId": 77,
+          "state": "IN_PROGRESS"
+        }
+      ],
+      "combat": [
+        "a Terror dog (lvl 100) and a Fever spider (lvl 49)"
+      ],
+      "rewards": [
+        "Morytania legs 2",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "5 daily teleports to the Slime Pit beneath the Ectofuntus from Morytania legs",
+        "Morytania legs act as a ghostspeak amulet when worn",
+        "Robin offers 13 buckets of slime and 13 pots of bonemeal in exchange for bones each day",
+        "5% more Slayer experience in the Slayer Tower while on a Slayer task"
+      ]
+    },
+    {
+      "id": "MORYTANIA_HARD",
+      "name": "Morytania Hard Diary",
+      "varbit": 4529,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "71 Agility (boostable)",
+          "skill": "Agility",
+          "level": 71,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Construction (boostable)",
+          "skill": "Construction",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Defence",
+          "skill": "Defence",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "53 Farming (boostable)",
+          "skill": "Farming",
+          "level": 53,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "66 Magic (boostable)",
+          "skill": "Magic",
+          "level": 66,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "55 Mining (boostable)",
+          "skill": "Mining",
+          "level": 55,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Prayer",
+          "skill": "Prayer",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "58 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 58,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Cabin Fever",
+          "quest": "CABIN_FEVER",
+          "questName": "Cabin Fever",
+          "gameId": 12,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Desert Treasure I",
+          "quest": "DESERT_TREASURE",
+          "questName": "Desert Treasure I",
+          "gameId": 27,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Haunted Mine",
+          "quest": "HAUNTED_MINE",
+          "questName": "Haunted Mine",
+          "gameId": 70,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished In Aid of the Myreque",
+          "quest": "IN_AID_OF_THE_MYREQUE",
+          "questName": "In Aid of the Myreque",
+          "gameId": 77,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished King\u0027s Ransom",
+          "quest": "KINGS_RANSOM",
+          "questName": "King\u0027s Ransom",
+          "gameId": 82,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Knight Waves Training Grounds",
+          "quest": "KNIGHT_WAVES_TRAINING_GROUNDS",
+          "questName": "Knight Waves Training Grounds",
+          "gameId": -1,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Nature Spirit",
+          "quest": "NATURE_SPIRIT",
+          "questName": "Nature Spirit",
+          "gameId": 103,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Great Brain Robbery",
+          "quest": "THE_GREAT_BRAIN_ROBBERY",
+          "questName": "The Great Brain Robbery",
+          "gameId": 67,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill a cave horror (lvl 80)"
+      ],
+      "rewards": [
+        "Morytania legs 3",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "Unlimited teleports to Burgh de Rott from Morytania legs",
+        "Bonecrusher - an item that automatically buries bones of monsters killed when carried",
+        "Robin offers 26 free buckets of slime and 26 pots of bonemeal in exchange for bones each day",
+        "Double Mort myre fungi when casting Bloom",
+        "50% more Prayer experience from burning shade remains",
+        "50% more runes from the Barrows chest",
+        "7.5% more Slayer experience in the Slayer Tower while on a Slayer task"
+      ]
+    },
+    {
+      "id": "MORYTANIA_ELITE",
+      "name": "Morytania Elite Diary",
+      "varbit": 4530,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "70 Attack or Ranged"
+        },
+        {
+          "type": "skill",
+          "text": "84 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 84,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Defence",
+          "skill": "Defence",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "80 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 80,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "96 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 96,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "83 Magic (boostable)",
+          "skill": "Magic",
+          "level": 83,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "76 Strength (boostable)",
+          "skill": "Strength",
+          "level": 76,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished In Aid of the Myreque",
+          "quest": "IN_AID_OF_THE_MYREQUE",
+          "questName": "In Aid of the Myreque",
+          "gameId": 77,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Shades of Mort\u0027ton",
+          "quest": "SHADES_OF_MORTTON",
+          "questName": "Shades of Mort\u0027ton",
+          "gameId": 128,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Lunar Diplomacy",
+          "quest": "LUNAR_DIPLOMACY",
+          "questName": "Lunar Diplomacy",
+          "gameId": 88,
+          "state": "FINISHED"
+        },
+        {
+          "type": "check",
+          "text": "Completed the Barbarian bare-handed fishing"
+        }
+      ],
+      "combat": [
+        "One Abyssal Demon (lvl 124)"
+      ],
+      "rewards": [
+        "Morytania legs 4",
+        "50,000 Exp. Lamp (Any skill over 30)",
+        "Unlimited teleports to the slime pit beneath the Ectofuntus from Morytania legs",
+        "Robin offers 39 free buckets of slime and 39 pots of bonemeal in exchange for bones each day",
+        "50% more Firemaking experience when burning shade remains",
+        "Bones buried from the Bonecrusher grant full Prayer experience",
+        "Access to the herb patch on Harmony Island",
+        "10% more Slayer experience in the Slayer Tower while on a Slayer task"
+      ]
+    },
+    {
+      "id": "VARROCK_EASY",
+      "name": "Varrock Easy Diary",
+      "varbit": 4519,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "13 Agility (boostable)",
+          "skill": "Agility",
+          "level": 13,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "8 Crafting (boostable)",
+          "skill": "Crafting",
+          "level": 8,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "20 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 20,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Mining (boostable)",
+          "skill": "Mining",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "9 Runecraft (boostable)",
+          "skill": "Runecraft",
+          "level": 9,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "5 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 5,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Rune Mysteries",
+          "quest": "RUNE_MYSTERIES",
+          "questName": "Rune Mysteries",
+          "gameId": 125,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Varrock Armor (1)",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "10% Chance to mine 2 ores at once up to gold ore",
+        "10% Chance of smelting 2 bars at once up to Steel when using the Edgeville furnace",
+        "Zaff will sell 15 Battlestaves per day for 7,000 Coins each",
+        "The Skull sceptre will now hold 14 charges"
+      ]
+    },
+    {
+      "id": "VARROCK_MEDIUM",
+      "name": "Varrock Medium Diary",
+      "varbit": 4520,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 40"
+        },
+        {
+          "type": "check",
+          "text": "32 Quest Points"
+        },
+        {
+          "type": "skill",
+          "text": "30 Agility (boostable)",
+          "skill": "Agility",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "30 Farming (boostable)",
+          "skill": "Farming",
+          "level": 30,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "25 Magic (boostable)",
+          "skill": "Magic",
+          "level": 25,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "You must be on the Normal spellbook."
+        },
+        {
+          "type": "quest",
+          "text": "Finished Garden of Tranquillity",
+          "quest": "GARDEN_OF_TRANQUILLITY",
+          "questName": "Garden of Tranquillity",
+          "gameId": 58,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Dig Site",
+          "quest": "THE_DIG_SITE",
+          "questName": "The Dig Site",
+          "gameId": 29,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Tree Gnome Village",
+          "quest": "TREE_GNOME_VILLAGE",
+          "questName": "Tree Gnome Village",
+          "gameId": 150,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Gertrude\u0027s Cat",
+          "quest": "GERTRUDES_CAT",
+          "questName": "Gertrude\u0027s Cat",
+          "gameId": 60,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished A Soul\u0027s Bane",
+          "quest": "A_SOULS_BANE",
+          "questName": "A Soul\u0027s Bane",
+          "gameId": 138,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Enlightened Journey",
+          "quest": "ENLIGHTENED_JOURNEY",
+          "questName": "Enlightened Journey",
+          "gameId": 42,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Varrock Armor (2)",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "10% Chance to mine 2 ores at once up to mithril ore",
+        "10% Chance of smelting 2 bars at once up to mithril when using the Edgeville furnace",
+        "Zaff will sell 30 Battlestaves per day for 7,000 Coins each",
+        "The Skull sceptre will now hold 18 charges",
+        "Ability to toggle the Varrock Teleport to go to The Grand Exchange"
+      ]
+    },
+    {
+      "id": "VARROCK_HARD",
+      "name": "Varrock Hard Diary",
+      "varbit": 4521,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "51 Agility (boostable)",
+          "skill": "Agility",
+          "level": 51,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Construction",
+          "skill": "Construction",
+          "level": 50,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "68 Farming (boostable)",
+          "skill": "Farming",
+          "level": 68,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "60 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "66 Hunter",
+          "skill": "Hunter",
+          "level": 66,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "69 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 69,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "54 Magic (boostable)",
+          "skill": "Magic",
+          "level": 54,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "52 Prayer",
+          "skill": "Prayer",
+          "level": 52,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "60 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "153+ Kudos"
+        },
+        {
+          "type": "check",
+          "text": "You must be on the Ancient spellbook."
+        },
+        {
+          "type": "quest",
+          "text": "Finished Desert Treasure I",
+          "quest": "DESERT_TREASURE",
+          "questName": "Desert Treasure I",
+          "gameId": 27,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill various monsters in the stronghold of security (levels 13-86)"
+      ],
+      "rewards": [
+        "Varrock Armor (3)",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "10% Chance to mine 2 ores at once up to adamantite ore",
+        "10% Chance of smelting 2 bars at once up to adamantite when using the Edgeville furnace",
+        "Zaff will sell 60 Battlestaves per day for 7,000 Coins each",
+        "The Skull sceptre will now hold 22 charges",
+        "Access to the Cooks\u0027 Guild bank"
+      ]
+    },
+    {
+      "id": "VARROCK_ELITE",
+      "name": "Varrock Elite Diary",
+      "varbit": 4522,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "95 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 95,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "81 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 81,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "90 Herblore (boostable)",
+          "skill": "Herblore",
+          "level": 90,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "86 Magic (boostable)",
+          "skill": "Magic",
+          "level": 86,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "78 Runecraft or 52 with Raiments of the Eye set"
+        },
+        {
+          "type": "skill",
+          "text": "89 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 89,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Dream Mentor",
+          "quest": "DREAM_MENTOR",
+          "questName": "Dream Mentor",
+          "gameId": 33,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Tourist Trap",
+          "quest": "THE_TOURIST_TRAP",
+          "questName": "The Tourist Trap",
+          "gameId": 148,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Rune Mysteries",
+          "quest": "RUNE_MYSTERIES",
+          "questName": "Rune Mysteries",
+          "gameId": 125,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Varrock Armor (4)",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "10% Chance to mine 2 ores at once, up to and including Amethyst",
+        "10% Chance of smelting 2 bars at once when using the Edgeville furnace",
+        "Zaff will sell 120 Battlestaves per day for 7,000 Coins each",
+        "The Skull sceptre will now hold 26 charges",
+        "Acts as a prospector jacket for experience bonus and clues"
+      ]
+    },
+    {
+      "id": "WESTERN_EASY",
+      "name": "Western Provinces Easy Diary",
+      "varbit": 4511,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 40"
+        },
+        {
+          "type": "skill",
+          "text": "20 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 20,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "9 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 9,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Mining (boostable)",
+          "skill": "Mining",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Big Chompy Bird Hunting",
+          "quest": "BIG_CHOMPY_BIRD_HUNTING",
+          "questName": "Big Chompy Bird Hunting",
+          "gameId": 8,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Rune Mysteries",
+          "quest": "RUNE_MYSTERIES",
+          "questName": "Rune Mysteries",
+          "gameId": 125,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Terror bird (lvl 28)",
+        "Complete a Novice Pest Control game"
+      ],
+      "rewards": [
+        "Western Banner 1",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "25% chance of 2 chompy birds appearing when Chompy bird hunting",
+        "25 free ogre arrows every day from Rantz"
+      ]
+    },
+    {
+      "id": "WESTERN_MEDIUM",
+      "name": "Western Provinces Medium Diary",
+      "varbit": 4512,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 70"
+        },
+        {
+          "type": "skill",
+          "text": "37 Agility (boostable)",
+          "skill": "Agility",
+          "level": 37,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "42 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 42,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "35 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 35,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "46 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 46,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "31 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 31,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "40 Mining (boostable)",
+          "skill": "Mining",
+          "level": 40,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "35 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 35,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Big Chompy Bird Hunting",
+          "quest": "BIG_CHOMPY_BIRD_HUNTING",
+          "questName": "Big Chompy Bird Hunting",
+          "gameId": 8,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Eagles\u0027 Peak",
+          "quest": "EAGLES_PEAK",
+          "questName": "Eagles\u0027 Peak",
+          "gameId": 37,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Started  Monkey Madness I",
+          "quest": "MONKEY_MADNESS_I",
+          "questName": "Monkey Madness I",
+          "gameId": 95,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished The Eyes of Glouphrie",
+          "quest": "THE_EYES_OF_GLOUPHRIE",
+          "questName": "The Eyes of Glouphrie",
+          "gameId": 45,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Started  One Small Favour",
+          "quest": "ONE_SMALL_FAVOUR",
+          "questName": "One Small Favour",
+          "gameId": 107,
+          "state": "IN_PROGRESS"
+        }
+      ],
+      "combat": [],
+      "rewards": [
+        "Western banner 2",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "50% chance of 2 chompy birds appearing when Chompy bird hunting",
+        "Crystal saw holds twice as many charges (56 up from 28)",
+        "50 free ogre arrows every day from Rantz"
+      ]
+    },
+    {
+      "id": "WESTERN_HARD",
+      "name": "Western Provinces Hard Diary",
+      "varbit": 4513,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 100"
+        },
+        {
+          "type": "skill",
+          "text": "48 Agility (boostable)",
+          "skill": "Agility",
+          "level": 48,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "65 Construction (boostable)",
+          "skill": "Construction",
+          "level": 65,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "62 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 62,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "68 Farming (boostable)",
+          "skill": "Farming",
+          "level": 68,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "62 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 62,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "69 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 69,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Ranged",
+          "skill": "Ranged",
+          "level": 70,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "64 Magic (boostable)",
+          "skill": "Magic",
+          "level": 64,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "70 Mining (boostable)",
+          "skill": "Mining",
+          "level": 70,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "75 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Started  Mourning\u0027s End Part I",
+          "quest": "MOURNINGS_END_PART_I",
+          "questName": "Mourning\u0027s End Part I",
+          "gameId": 99,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished RFD - Monkey Ambassador",
+          "quest": "RECIPE_FOR_DISASTER_MONKEY_AMBASSADOR",
+          "questName": "RFD - Monkey Ambassador",
+          "gameId": 117,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Swan Song",
+          "quest": "SWAN_SONG",
+          "questName": "Swan Song",
+          "gameId": 140,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill Zulrah (lvl 725) and an elf (lvl 90 or 108)"
+      ],
+      "rewards": [
+        "Western banner 3",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "One free daily teleport to the Piscatoris Fishing Colony from Western banner 3",
+        "Ability to upgrade void knight armour into elite void knight armour",
+        "Access to the monkey skull room on Ape Atoll",
+        "Access to the Hunter master\u0027s private red chinchompa hunting ground",
+        "100 free ogre arrows every day from Rantz",
+        "Teleport crystals can hold up to 5 charges.",
+        "Ability to purchase a crystal halberd from Islwyn for 750,000 coins."
+      ]
+    },
+    {
+      "id": "WESTERN_ELITE",
+      "name": "Western Provinces Elite Diary",
+      "varbit": 4514,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "Combat Level 40"
+        },
+        {
+          "type": "skill",
+          "text": "85 Agility (boostable)",
+          "skill": "Agility",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "75 Farming (boostable)",
+          "skill": "Farming",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Fletching (boostable)",
+          "skill": "Fletching",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "93 Slayer",
+          "skill": "Slayer",
+          "level": 93,
+          "boostable": false
+        },
+        {
+          "type": "skill",
+          "text": "85 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "check",
+          "text": "Base 42s in all combat skills and 22 prayer"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Big Chompy Bird Hunting",
+          "quest": "BIG_CHOMPY_BIRD_HUNTING",
+          "questName": "Big Chompy Bird Hunting",
+          "gameId": 8,
+          "state": "FINISHED"
+        },
+        {
+          "type": "quest",
+          "text": "Started  Mourning\u0027s End Part I",
+          "quest": "MOURNINGS_END_PART_I",
+          "questName": "Mourning\u0027s End Part I",
+          "gameId": 99,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Started  Regicide",
+          "quest": "REGICIDE",
+          "questName": "Regicide",
+          "gameId": 119,
+          "state": "IN_PROGRESS"
+        }
+      ],
+      "combat": [
+        "Thermonuclear smoke devil (lvl 301)"
+      ],
+      "rewards": [
+        "Western banner 4",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Unlimited teleports to the Piscatoris Fishing Colony from Western banner 4",
+        "2 chompy birds will always appear when Chompy bird hunting",
+        "Chance of receiving a chompy chick pet when chompy bird hunting",
+        "Slayer point rewards from tasks assigned by Nieve/Steve are increased to match those of Duradel",
+        "150 free ogre arrows every day from Rantz",
+        "One free resurrection per day when fighting Zulrah"
+      ]
+    },
+    {
+      "id": "WILDERNESS_EASY",
+      "name": "Wilderness Easy Diary",
+      "varbit": 4507,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "skill",
+          "text": "15 Agility (boostable)",
+          "skill": "Agility",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "21 Magic (boostable)",
+          "skill": "Magic",
+          "level": 21,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "15 Mining (boostable)",
+          "skill": "Mining",
+          "level": 15,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Enter the Abyss",
+          "quest": "ENTER_THE_ABYSS",
+          "questName": "Enter the Abyss",
+          "gameId": 43,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Kill an Earth Warrior (lvl 51) and a Mammoth (lvl 80)."
+      ],
+      "rewards": [
+        "Wilderness Sword 1",
+        "2,500 Exp. Lamp (Any skill over 30)",
+        "Wilderness lever can teleport you to either Edgeville or Ardougne",
+        "40 random free runes from Lundail once per day"
+      ]
+    },
+    {
+      "id": "WILDERNESS_MEDIUM",
+      "name": "Wilderness Medium Diary",
+      "varbit": 4508,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "60 Agility or Strength"
+        },
+        {
+          "type": "skill",
+          "text": "52 Agility (boostable)",
+          "skill": "Agility",
+          "level": 52,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "60 Magic (boostable)",
+          "skill": "Magic",
+          "level": 60,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "55 Mining (boostable)",
+          "skill": "Mining",
+          "level": 55,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "50 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 50,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "61 Woodcutting",
+          "skill": "Woodcutting",
+          "level": 61,
+          "boostable": false
+        },
+        {
+          "type": "quest",
+          "text": "Schematic to make gold helmet in Between a Rock",
+          "quest": "BETWEEN_A_ROCK",
+          "questName": "Between a Rock...",
+          "gameId": 7,
+          "state": "IN_PROGRESS"
+        }
+      ],
+      "combat": [
+        "Bloodveld (lvl 81)",
+        "Green dragon (lvl 88)",
+        "Ankou (lvl 98)",
+        "Ent (lvl 101)"
+      ],
+      "rewards": [
+        "Wilderness Sword 2",
+        "7,500 Exp. Lamp (Any skill over 40)",
+        "Increases the chance of a successful yield from ents by 15%",
+        "20% off entry to Resource Area (6000gp)",
+        "Can have 4 ecumenical keys at a time",
+        "80 random free runes from Lundail once per day",
+        "Access to shortcut in Deep Wilderness Dungeon",
+        "Access to Spindel, Artio and Calvar\u0027ion",
+        "Players will receive standard quantity of loot from rogues\u0027 chests (rather than -25%)",
+        "Players will roll on Zombie pirate drop table 50% of the time (rather than 15%)"
+      ]
+    },
+    {
+      "id": "WILDERNESS_HARD",
+      "name": "Wilderness Hard Diary",
+      "varbit": 4509,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "60 Agility or Strength"
+        },
+        {
+          "type": "skill",
+          "text": "64 Agility (boostable)",
+          "skill": "Agility",
+          "level": 64,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "53 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 53,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "67 Hunter (boostable)",
+          "skill": "Hunter",
+          "level": 67,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "66 Magic (boostable)",
+          "skill": "Magic",
+          "level": 66,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "68 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 68,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "75 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Started  Death Plateau",
+          "quest": "DEATH_PLATEAU",
+          "questName": "Death Plateau",
+          "gameId": 23,
+          "state": "IN_PROGRESS"
+        },
+        {
+          "type": "quest",
+          "text": "Finished Mage Arena I",
+          "quest": "THE_MAGE_ARENA",
+          "questName": "Mage Arena I",
+          "gameId": 89,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Chaos Elemental (lvl 305)",
+        "Crazy archaeologist (lvl 204)",
+        "Chaos Fanatic (lvl 202)",
+        "Lava dragon (lvl 252)",
+        "Scorpia (lvl 225)",
+        "Spiritual warrior (lvl 115-134)"
+      ],
+      "rewards": [
+        "Wilderness Sword 3",
+        "15,000 Exp. Lamp (Any skill over 50)",
+        "One free teleport to the Fountain of Rune daily on the Wilderness Sword 3",
+        "50% more lava shards per lava scale",
+        "Access to a shortcut to the Lava Dragon Isle (requires Agility 74 )",
+        "Access to a shortcut to the Lava Maze (requires Agility 82 )",
+        "Can have 5 ecumenical keys at a time",
+        "120 random free runes from Lundail once per day",
+        "Able to choose your destination when teleporting through the Ancient Obelisks",
+        "50% off entry to Resource Area (3,750gp)",
+        "Wine of Zamorak found in the Chaos Temple (hut) and Deep Wilderness Dungeon will be received in noted form",
+        "The teleport delay in both the Revenant Caves and the Wilderness boss caves will no longer apply to you",
+        "25% more loot when opening rogues\u0027 chests",
+        "Ecumenical keys may be sold to the Lesser Fanatic in Edgeville for 61,500 coins per key"
+      ]
+    },
+    {
+      "id": "WILDERNESS_ELITE",
+      "name": "Wilderness Elite Diary",
+      "varbit": 4510,
+      "completeValue": 1,
+      "requirements": [
+        {
+          "type": "check",
+          "text": "60 Strength or Agility"
+        },
+        {
+          "type": "skill",
+          "text": "90 Cooking (boostable)",
+          "skill": "Cooking",
+          "level": 90,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "75 Firemaking (boostable)",
+          "skill": "Firemaking",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Fishing (boostable)",
+          "skill": "Fishing",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "96 Magic (boostable)",
+          "skill": "Magic",
+          "level": 96,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "85 Mining (boostable)",
+          "skill": "Mining",
+          "level": 85,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "83 Slayer (boostable)",
+          "skill": "Slayer",
+          "level": 83,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "90 Smithing (boostable)",
+          "skill": "Smithing",
+          "level": 90,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "84 Thieving (boostable)",
+          "skill": "Thieving",
+          "level": 84,
+          "boostable": true
+        },
+        {
+          "type": "skill",
+          "text": "75 Woodcutting (boostable)",
+          "skill": "Woodcutting",
+          "level": 75,
+          "boostable": true
+        },
+        {
+          "type": "quest",
+          "text": "Finished Desert Treasure I",
+          "quest": "DESERT_TREASURE",
+          "questName": "Desert Treasure I",
+          "gameId": 27,
+          "state": "FINISHED"
+        }
+      ],
+      "combat": [
+        "Callisto (lvl 470)",
+        "Venenatis (lvl 464)",
+        "Vet\u0027ion (lvl 454)",
+        "Runite Golem (lvl 178)",
+        "Spiritual Mage (lvl 121)"
+      ],
+      "rewards": [
+        "Wilderness Sword 4",
+        "50,000 Exp. Lamp (Any skill over 70)",
+        "Unlimited free teleports to the Fountain of Rune on the Wilderness Sword 4",
+        "Free entry to the Resource Area",
+        "All dragon bones drops in the Wilderness are noted. (Note: This does not include the King Black Dragon, as his lair is not Wilderness affected.)",
+        "Noted lava dragon bones can be toggled by speaking to the Lesser Fanatic.",
+        "200 random free runes from Lundail once per day",
+        "Increased dark crab catch rate"
+      ]
+    }
+  ]
+}
