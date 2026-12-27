@@ -13,6 +13,10 @@ final class SlayerTaskProfileRegistry
         2430, 3424, "Compact spawns near Nieve");
     private static final SlayerTaskLocation FREMENNIK_DUNGEON = location("fremennik", "Fremennik Slayer Dungeon",
         2807, 3614, "Reliable task-specific spawns");
+    private static final SlayerTaskLocation BRINE_RAT_CAVERN = accessLocation("brine_rat_cavern",
+        "Brine Rat Cavern", 2748, 3732, 0,
+        "North of fairy ring DKS, east of Rellekka. Dig south of the windswept tree. Go east, then north and look west for rats. Reach the dig step in Olaf’s Quest first",
+        "Spade", null, 0);
     private static final SlayerTaskLocation SLAYER_TOWER = location("tower", "Slayer Tower",
         3428, 3537, "Dense Slayer spawns", "Priest in Peril");
     private static final SlayerTaskLocation CATACOMBS = location("catacombs", "Catacombs of Kourend",
@@ -74,6 +78,7 @@ final class SlayerTaskProfileRegistry
         }
         if (containsAny(normalized, "stronghold slayer cave", "gnome stronghold")) return STRONGHOLD_CAVE;
         if (containsAny(normalized, "fremennik slayer dungeon", "rellekka slayer")) return FREMENNIK_DUNGEON;
+        if (containsAny(normalized, "brine rat", "sven's cave", "sven’s cave")) return BRINE_RAT_CAVERN;
         if (normalized.contains("slayer tower")) return SLAYER_TOWER;
         if (containsAny(normalized, "catacombs of kourend", "kourend catacombs")) return CATACOMBS;
         if (normalized.contains("sophanem")) return SOPHANEM_DUNGEON;
@@ -143,6 +148,8 @@ final class SlayerTaskProfileRegistry
     private static List<SlayerTaskProfile> buildProfiles()
     {
         List<SlayerTaskProfile> profiles = new ArrayList<>();
+        profiles.add(profile("Best owned style", "No elemental weakness listed", false, false,
+            locations(BRINE_RAT_CAVERN), "brine rat"));
         profiles.add(profile("Best owned style", "Varies by scabarite; check the creature you choose", true, false,
             locations(SOPHANEM_DUNGEON), "scabarit", "scarabit", "minions of scabaras"));
         profiles.add(profile("Melee · crush", "Crush", true, false, locations(), "waterfiend"));
@@ -212,7 +219,7 @@ final class SlayerTaskProfileRegistry
 
     private static String normalize(String value)
     {
-        return value == null ? "" : value.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
+        return value == null ? "" : value.toLowerCase(Locale.ROOT).replace('\u00a0',' ').replaceAll("\\s+", " ").trim();
     }
 
     private static boolean containsAny(String value, String... needles)

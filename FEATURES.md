@@ -41,7 +41,7 @@ Open **Plan → More → Profit tracker**, select prices and press **Start**.
 - Slayer dashboard with measured active pace, advice and ETA
 - canonical singular creature Wiki links and compact weakness guidance
 - Suggested plus Melee / Ranged / Magic owned loadouts, filtered by known requirements and scored from RuneLite equipment stats with known task-effect weighting
-- 40 representative target variants across 28 assignment groups, with elemental percentages and lowest melee/Ranged defence types
+- 41 representative target variants across 29 assignment groups, with elemental percentages and lowest melee/Ranged defence types
 - current-spellbook, skill and rune checks; spell choice, rune costs and observed cast counts under **Combat notes**
 - Standard elemental spells, selected Ancient area spells, Magic Dart, Iban Blast and supported powered weapons have separate rules
 - unavailable spell setups cannot displace a complete alternative simply because an elemental staff is owned

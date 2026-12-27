@@ -141,7 +141,8 @@ public class SlayerSpellPlannerTest
     }
     @Test public void variantsKeepTheirDistinctElementAndDefenceTypes()
     {
-        assertEquals(40, SlayerTarget.ALL.size());
+        assertEquals(41, SlayerTarget.ALL.size());
+        assertEquals(4501, SlayerTarget.find("Brine rats", null).npcId);
         assertEquals("water", SlayerTarget.find("blue dragons", "265").element);
         assertEquals("fire", SlayerTarget.find("blue dragons", "14103").element);
         assertEquals("", SlayerTarget.find("hellhounds", "3133").element);

@@ -9,6 +9,7 @@ import net.runelite.api.*;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.client.events.NpcLootReceived;
 import net.runelite.client.events.ServerNpcLoot;
 import net.runelite.client.game.ItemStack;
 
@@ -66,7 +67,7 @@ public final class SlayerHunt
     public static final class View
     {
         public final String profile, status;
-        public final boolean paused, overlay;
+        public final boolean paused, overlay, prayerGoalComplete;
         public final int streak, points;
         public final Focus focus;
         public final Result run;
@@ -77,6 +78,7 @@ public final class SlayerHunt
         {
             State s=h.state;
             profile=h.profile; paused=s.paused; overlay=s.overlay; focus=s.focus;
+            prayerGoalComplete=h.prayerGoalComplete;
             run=s.run==null ? null : s.run.copy();
             streak=h.streak; points=h.points;
             prices=h.prices;
@@ -105,29 +107,12 @@ public final class SlayerHunt
     private String profile;
     private int streak, points, lastXp;
     private long lastCombat, lastTime, lastSave, until;
-    private boolean live, suspended=true, dirty;
+    private boolean live, suspended=true, dirty, prayerGoalComplete;
     // Client-thread identity prevents a delayed config update crediting a replacement assignment.
     private int taskId, taskArea, bossId, originalCount;
     private ProfitView prices=ProfitView.EMPTY;
     private volatile View view;
-    // A server report may lead or follow the Slayer counter by several ticks.
-    // Pending reports belong exclusively to this synced assignment.
-    private static final int DROP_TICKS = 4;
-    private int creditWindow;
-    private final ArrayDeque<PendingDrop> pending = new ArrayDeque<>();
-
-    private static final class PendingDrop
-    {
-        final List<ItemStack> items;
-        final ProfitPrices prices;
-        int remaining = DROP_TICKS;
-
-        PendingDrop(Collection<ItemStack> items, ProfitPrices prices)
-        {
-            this.items = new ArrayList<>(items);
-            this.prices = prices;
-        }
-    }
+    private final SlayerDropWindow drops = new SlayerDropWindow();
 
     @Inject public SlayerHunt(ConfigManager config, Gson gson) { this.config=config; this.gson=gson; }
     public View view() { return view; }
@@ -163,7 +148,7 @@ public final class SlayerHunt
 
     public void suspend()
     {
-        clearDropWindow();
+        dirty |= drops.close(state.loot);
         ledger.rebase(); suspended=true; live=false; until=0;
         if (profile!=null && (view==null || !"Syncing".equals(view.status))) view=new View(this);
     }
@@ -173,19 +158,20 @@ public final class SlayerHunt
         try
         {
             if (state.run!=null && state.run.left==0) finish();
+            else dirty |= drops.close(state.loot);
             save();
         }
         finally
         {
             profile=null; view=null; state=new State(); prices=ProfitView.EMPTY;
-            dirty=false; lastSave=0; streak=points=0; suspend();
+            dirty=false; lastSave=0; streak=points=0; prayerGoalComplete=false; suspend();
         }
     }
 
     public void settings(String id, Focus focus, Boolean overlay, Boolean pause)
     {
         if (profile==null || !profile.equals(id)) return;
-        if (focus!=null) state.focus=focus;
+        if (focus!=null && !(focus==Focus.PRAYER && prayerGoalComplete)) state.focus=focus;
         if (overlay!=null) state.overlay=overlay;
         if (pause!=null) { state.paused=pause; suspend(); }
         dirty=true;
@@ -196,6 +182,7 @@ public final class SlayerHunt
     private void finish()
     {
         Result r=state.run;
+        drops.close(state.loot);
         if (r.left==0 && r.credits>0)
         {
             state.lastLoot=state.loot;
@@ -211,39 +198,26 @@ public final class SlayerHunt
 
     public void observeLoot(String id, ServerNpcLoot event, ProfitPrices resolver)
     {
+        NPCComposition npc=event.getComposition();
+        if (npc!=null) report(id,npc.getId(),npc.getName(),event.getItems(),resolver,true);
+    }
+
+    public void observeLoot(String id, NpcLootReceived event, ProfitPrices resolver)
+    {
+        NPC npc=event.getNpc();
+        if (npc!=null) report(id,npc.getId(),npc.getName(),event.getItems(),resolver,false);
+    }
+
+    private void report(String id, int npc, String name, Collection<ItemStack> items, ProfitPrices resolver, boolean server)
+    {
         if (profile==null || !profile.equals(id) || suspended || state.paused || state.run==null
-            || event.getComposition()==null || event.getItems()==null || event.getItems().isEmpty()
-            || !SlayerLootSource.matches(state.run.name,event.getComposition().getName())) return;
-        if (creditWindow>0)
+            || items==null || items.isEmpty()) return;
+        String source=SlayerLootSource.name(npc,name);
+        if (!SlayerLootSource.matches(state.run.name,source)) return;
+        if (drops.report(source,server,items,resolver,state.loot))
         {
-            state.loot.add(event.getItems(),resolver);
             dirty=true;
             view=new View(this);
-        }
-        else if (state.run.left>0 && pending.size()<64)
-        {
-            pending.addLast(new PendingDrop(event.getItems(),resolver));
-        }
-    }
-
-    private void clearDropWindow()
-    {
-        pending.clear();
-        creditWindow=0;
-    }
-
-    private void syncDrops(boolean credited)
-    {
-        if (credited)
-        {
-            creditWindow=DROP_TICKS;
-            for (PendingDrop drop:pending) state.loot.add(drop.items,drop.prices);
-            pending.clear();
-        }
-        else
-        {
-            if (creditWindow>0) creditWindow--;
-            if (!pending.isEmpty()) pending.removeIf(drop -> --drop.remaining<=0);
         }
     }
 
@@ -251,6 +225,17 @@ public final class SlayerHunt
     {
         Player player=c.getLocalPlayer();
         if (player==null || profile==null) { suspend(); return; }
+        boolean complete=c.getRealSkillLevel(Skill.PRAYER)>=70 || c.getSkillExperience(Skill.PRAYER)>=737627;
+        if (complete && state.focus==Focus.PRAYER)
+        {
+            state.focus=Focus.AUTO;
+            dirty=true;
+        }
+        if (complete!=prayerGoalComplete)
+        {
+            prayerGoalComplete=complete;
+            view=new View(this);
+        }
         Actor enemy=player.getInteracting();
         long combat=(long)c.getSkillExperience(Skill.ATTACK)+c.getSkillExperience(Skill.STRENGTH)
             +c.getSkillExperience(Skill.DEFENCE)+c.getSkillExperience(Skill.MAGIC)
@@ -345,9 +330,17 @@ public final class SlayerHunt
             boolean matching=enemy!=null && enemy.getName()!=null && left>0 &&
                 enemy.getName().toLowerCase(Locale.ROOT).contains(
                     SlayerTaskProfileRegistry.canonicalWikiPage(r.name).replace('_',' ').toLowerCase(Locale.ROOT));
-            if (transfer || state.paused) { until=0; clearDropWindow(); }
+            if (transfer || state.paused)
+            {
+                until=0;
+                if (drops.close(state.loot)) { changed=true; dirty=true; }
+            }
             else if (left>0 && (delta>0 || gained>0 || matching && fighting>0)) until=now+30000;
-            if (!transfer && !state.paused) syncDrops(delta>0 || left>0 && gained>0);
+            if (!transfer && !state.paused && drops.tick(delta>0 || left>0 && gained>0,state.loot))
+            {
+                dirty=true;
+                changed=true;
+            }
             live=!state.paused && !transfer && (now<until || delta>0);
             if (live && !suspended && (left>0 || delta>0))
             {

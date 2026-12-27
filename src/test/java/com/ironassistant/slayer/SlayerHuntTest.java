@@ -283,8 +283,72 @@ public class SlayerHuntTest
         assertNull(hunt.view().lastLoot);
     }
 
+    private void ratLoot(int quantity)
+    {
+        var npc=mock(net.runelite.api.NPC.class);
+        when(npc.getId()).thenReturn(4501); // The name may be gone by despawn.
+        var stacks=new ArrayList<>(List.of(new ItemStack(995,quantity)));
+        hunt.observeLoot("a",new net.runelite.client.events.NpcLootReceived(npc,stacks),resolver);
+        stacks.clear();
+    }
+
+    @Test public void duplicateReportsArePairedOnceButIdenticalKillsSurvive()
+    {
+        status.taskName="Brine rats";
+        tick(30,0,false);
+        tick(28,100,false);
+        hunt.observeLoot("a",drops("Brine rat",new ItemStack(995,30)),resolver);
+        ratLoot(30);
+        ratLoot(30);
+        for (int i=0;i<4;i++) tick(28,0,false);
+        assertEquals(60,hunt.view().loot.value.intValueExact());
+        assertTrue(hunt.view().loot.usedNpcReport);
+        tick(27,50,false);
+        hunt.observeLoot("a",drops("Brine rat",new ItemStack(995,30)),resolver);
+        assertEquals(90,hunt.view().loot.value.intValueExact());
+    }
+
+    @Test public void trustedServerReportWinsAndMissingServerReportSurvivesAnImmediateBankTrip()
+    {
+        status.taskName="Brine rats";
+        tick(30,0,false);
+        ratLoot(999);
+        tick(29,50,false);
+        hunt.observeLoot("a",drops("Brine rat",new ItemStack(995,33)),resolver);
+        for(int i=0;i<7;i++) tick(29,0,false);
+        assertEquals(33,hunt.view().loot.value.intValueExact());
+        assertFalse(hunt.view().loot.usedNpcReport);
+        tick(28,50,false);
+        ratLoot(12);
+        tick(28,0,true);
+        assertEquals(45,hunt.view().loot.value.intValueExact());
+        ratLoot(999);
+        tick(28,0,true);
+        tick(27,50,false);
+        for (int i=0;i<6;i++) tick(27,0,false);
+        assertEquals(45,hunt.view().loot.value.intValueExact());
+    }
+
+    @Test public void finalNpcReportIsSavedToTheCorrectCharacterBeforeLogout()
+    {
+        status.taskName="Brine rats";
+        tick(1,0,false);
+        tick(0,50,false);
+        ratLoot(37);
+        hunt.connect("b");
+        tick(30,0,false);
+        tick(29,50,false);
+        assertTrue(hunt.view().loot.rows.isEmpty());
+        assertNull(hunt.view().lastLoot);
+        hunt.connect("a");
+        tick(0,0,false);
+        assertEquals(37,hunt.view().lastLoot.value.intValueExact());
+    }
+
     @Test public void aliasesAndWholeWordsCoverCommonAssignments()
     {
+        assertTrue(SlayerLootSource.matches("Brine rats","Brine\u00a0rat"));
+        assertFalse(SlayerLootSource.matches("Brine rats","Giant rat"));
         assertTrue(SlayerLootSource.matches("Bloodveld","Mutated Bloodveld"));
         assertTrue(SlayerLootSource.matches("Scabarites","Locust rider"));
         assertTrue(SlayerLootSource.matches("Ankou","Ankou"));

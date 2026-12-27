@@ -66,7 +66,7 @@ public final class SlayerAdvice
         }
         int preferred=0;
         AccountSnapshot.SkillSnapshot prayer=account==null ? null : account.skills.get("prayer");
-        if ("blue dragon".equals(group) && prayer!=null && prayer.experience<737627
+        if ("blue dragon".equals(group) && !v.prayerGoalComplete && prayer!=null && prayer.level<70 && prayer.experience<737627
             && (v.focus==Focus.AUTO || v.focus==Focus.PRAYER))
         {
             long needed=(737627L-prayer.experience+287)/288;

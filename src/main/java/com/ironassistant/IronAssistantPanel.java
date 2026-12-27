@@ -3258,7 +3258,10 @@ public class IronAssistantPanel extends PluginPanel
         if (!benefit.isEmpty())
         {
             content.add(Box.createVerticalStrut(4));
-            content.add(wrappedText("Why: " + benefit, GOLD, CompanionTheme.BODY));
+            JTextArea why = wrappedText("Why: " + benefit, GOLD, CompanionTheme.BODY);
+            // Some font scalings draw the first stroke of W outside its logical bounds.
+            why.setBorder(BorderFactory.createEmptyBorder(1, 2, 1, 2));
+            content.add(why);
         }
 
 

@@ -52,6 +52,109 @@ public class SlayerLootPanelTest
         hunt.tick(client,status,Collections.emptyMap(),false,ProfitBasis.HIGH_ALCH);
     }
 
+    @Test public void completedGoalLeavesTheDropdownAndDoesNotLeakBetweenProfiles() throws Exception
+    {
+        when(client.getLocalPlayer()).thenReturn(mock(Player.class));
+        when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(69);
+        when(client.getBoostedSkillLevel(Skill.PRAYER)).thenReturn(74);
+        status.taskName="Brine rats";
+        status.initialAmount=30;
+        hunt.connect("a");
+        tick(30);
+        hunt.settings("a", SlayerHunt.Focus.PRAYER, null, null);
+        SwingUtilities.invokeAndWait(()->{
+            IronAssistantPlugin plugin=mock(IronAssistantPlugin.class);
+            when(plugin.getHunt()).thenAnswer(i->hunt.view());
+            SlayerPanel panel=new SlayerPanel(plugin,()->{},()->null,t->{});
+            JComboBox<SlayerHunt.Focus> focus=field(panel,"focus");
+            panel.refresh();
+            assertEquals(SlayerHunt.Focus.PRAYER, focus.getSelectedItem());
+            when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(70);
+            when(client.getBoostedSkillLevel(Skill.PRAYER)).thenReturn(10);
+            tick(30);
+            panel.refresh();
+            assertEquals(SlayerHunt.Focus.AUTO, hunt.view().focus);
+            assertEquals(SlayerHunt.Focus.AUTO, focus.getSelectedItem());
+            for(int i=0;i<focus.getItemCount();i++) assertNotEquals(SlayerHunt.Focus.PRAYER,focus.getItemAt(i));
+            hunt.settings("a", SlayerHunt.Focus.VALUE, null, null);
+            tick(30);
+            panel.refresh();
+            assertEquals(SlayerHunt.Focus.VALUE, focus.getSelectedItem());
+            hunt.connect("b");
+            when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(60);
+            tick(30);
+            panel.refresh();
+            assertEquals(SlayerHunt.Focus.PRAYER, focus.getItemAt(1));
+            verify(plugin,never()).huntSettings(any(),any(),any(),any());
+        });
+    }
+
+    @Test public void brineRatFallbackReachesTheVisibleListAndRouteButton() throws Exception
+    {
+        when(client.getLocalPlayer()).thenReturn(mock(Player.class));
+        when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(70);
+        var config=mock(ConfigManager.class);
+        when(config.getRSProfileConfiguration("slayer","taskName")).thenReturn("Brine rats");
+        when(config.getRSProfileConfiguration("slayer","amount")).thenReturn("49");
+        when(config.getRSProfileConfiguration("slayer","initialAmount")).thenReturn("50");
+        var account=new com.ironassistant.model.AccountSnapshot();
+        for (String key:List.of("attack","strength","defence","prayer","ranged","magic","slayer"))
+            account.skills.put(key,new com.ironassistant.model.AccountSnapshot.SkillSnapshot(70,70,737627));
+        account.inventory.add(new com.ironassistant.model.ItemStackSnapshot(0,952,"Spade",1));
+        account.inventory.add(new com.ironassistant.model.ItemStackSnapshot(1,4587,"Dragon scimitar",1));
+        account.quests.finished.add("Monkey Madness I");
+        var task=new com.ironassistant.slayer.SlayerTaskService(config,
+            new com.ironassistant.tasks.RecommendationService(),manager).buildCurrentTask(account);
+        status.taskName="Brine rats";
+        status.initialAmount=50;
+        hunt.connect("a");
+        tick(50);
+        var rat=mock(NPC.class);
+        when(rat.getId()).thenReturn(4501);
+        when(rat.getName()).thenReturn("Brine rat");
+        var report=new net.runelite.client.events.NpcLootReceived(rat,
+            List.of(item(995,"Coins",1,42),item(526,"Bones",0,1)));
+        SwingUtilities.invokeAndWait(()->{
+            LookAndFeel old=UIManager.getLookAndFeel();
+            com.formdev.flatlaf.FlatDarkLaf.setup();
+            IronAssistantPlugin plugin=FarmingRunLayoutTest.plugin(FarmingPatchSnapshot.State.GROWING);
+            when(plugin.getHunt()).thenAnswer(i->hunt.view());
+            when(plugin.getSupplySnapshot()).thenReturn(account);
+            IronAssistantPanel panel=new IronAssistantPanel(plugin);
+            try
+            {
+                panel.setSnapshot("Lunar Fern",91,1709,List.of(task),Set.of(),null,null);
+                panel.setStatus("Slayer tracking active.");
+                JPanel center=field(panel,"planCenter");
+                ((CardLayout)center.getLayout()).show(center,"slayer");
+                SlayerPanel page=field(panel,"slayerPanel");
+                page.refresh();
+                ((JButton)field(page,"lootPage")).doClick(0);
+                SlayerLootPanel loot=field(page,"taskLoot");
+                JTextArea total=field(loot,"total");
+                assertEquals("0 gp",total.getText());
+                hunt.observeLoot("a",report,prices);
+                for (int i=0;i<4;i++) { tick(49); page.refresh(); }
+                assertEquals("42 gp",total.getText());
+                AccountSidebarTest.capture(panel,"Lunar Fern","brine-loot");
+                ((JButton)field(page,"details")).doClick(0);
+                SlayerSetup setup=field(panel,"slayerSetup");
+                assertTrue(((JTextArea)field(setup,"routeText")).getText().contains("windswept tree"));
+                AccountSidebarTest.capture(panel,"Lunar Fern","brine-route");
+                JButton button=field(setup,"route");
+                assertTrue(button.isVisible());
+                button.doClick(0);
+                verify(plugin).guideToTask(task,task.getDefaultMethod());
+            }
+            finally
+            {
+                panel.shutdown();
+                try { UIManager.setLookAndFeel(old); }
+                catch (UnsupportedLookAndFeelException e) { throw new AssertionError(e); }
+            }
+        });
+    }
+
     @Test public void rendersCurrentAndLastTaskWithoutMovingTheLivePage() throws Exception
     {
         when(client.getLocalPlayer()).thenReturn(mock(Player.class));

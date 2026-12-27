@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.util.*;
 import net.runelite.client.game.ItemStack;
 
-/** A single assignment's server-reported drops. Independent of the carried-item ledger. */
+/** A single assignment's NPC drops. Independent of the carried-item ledger. */
 public final class TaskLoot
 {
     private static final int MAX_TYPES = 256;
@@ -15,6 +15,7 @@ public final class TaskLoot
     private final ProfitBasis basis;
     private final Map<Integer, Row> items = new LinkedHashMap<>();
     private boolean incomplete;
+    private boolean usedNpcReport;
     private transient View cached;
 
     TaskLoot(String name, ProfitBasis basis)
@@ -50,12 +51,14 @@ public final class TaskLoot
         public final BigDecimal value;
         public final int unpriced;
         public final boolean incomplete;
+        public final boolean usedNpcReport;
 
         private View(TaskLoot loot)
         {
             name = loot.name;
             basis = loot.basis;
             incomplete = loot.incomplete;
+            usedNpcReport = loot.usedNpcReport;
             List<Row> ordered = new ArrayList<>(loot.items.values());
             ordered.sort(Comparator.comparing(Row::value).reversed().thenComparing(r -> r.name));
             rows = Collections.unmodifiableList(ordered);
@@ -71,8 +74,9 @@ public final class TaskLoot
     }
 
     // Resolve on the client thread. Only compact, detached rows are persisted.
-    void add(Collection<ItemStack> stacks, ProfitPrices prices)
+    void add(Collection<ItemStack> stacks, ProfitPrices prices, boolean server)
     {
+        usedNpcReport |= !server;
         for (ItemStack stack : stacks)
         {
             if (stack == null || stack.getId() <= 0 || stack.getQuantity() <= 0) continue;

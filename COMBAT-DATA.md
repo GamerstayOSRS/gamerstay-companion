@@ -1,7 +1,7 @@
 # Slayer combat data — v0.17
 
 ## Sources and scope
-Audited on 2026-09-26. The 40 representative target records in `SlayerTarget.java` come from the factual NPC data published for the [OSRS Wiki DPS calculator](https://github.com/weirdgloop/osrs-dps-calc), specifically [monsters.json](https://raw.githubusercontent.com/weirdgloop/osrs-dps-calc/main/cdn/json/monsters.json). The inspected file's SHA-256 is `ec38284c4651cf76a568b5e95cd11cc942e2077d901d20041f770e56460dbca2`. All selected elemental percentages and six physical defence bonuses were compared with that snapshot.
+Audited on 2026-09-26. The original 40 representative target records in `SlayerTarget.java` come from the factual NPC data published for the [OSRS Wiki DPS calculator](https://github.com/weirdgloop/osrs-dps-calc), specifically [monsters.json](https://raw.githubusercontent.com/weirdgloop/osrs-dps-calc/main/cdn/json/monsters.json). The inspected file's SHA-256 is `ec38284c4651cf76a568b5e95cd11cc942e2077d901d20041f770e56460dbca2`. All selected elemental percentages and six physical defence bonuses were compared with that snapshot.
 
 Spell access and rune costs were checked against the OSRS Wiki's [combat spells](https://oldschool.runescape.wiki/w/Combat_spells), [Standard spellbook](https://oldschool.runescape.wiki/w/Standard_spellbook), [Ancient Magicks](https://oldschool.runescape.wiki/w/Ancient_Magicks), [elemental weakness](https://oldschool.runescape.wiki/w/Elemental_weakness), [Magic Dart](https://oldschool.runescape.wiki/w/Magic_Dart), [Iban Blast](https://oldschool.runescape.wiki/w/Iban_Blast) and [combination rune](https://oldschool.runescape.wiki/w/Combination_rune) references. RuneLite's equipment stats and existing known gear-requirement checks remain the equipment inputs.
 
@@ -29,9 +29,12 @@ Lowest defence bonuses help choose an attack type; they are not a DPS result. At
 
 Targets are selected manually and remembered per character/task type. They are not inferred from your location. A default representative is shown until changed; bosses, superiors and unlisted variants may differ. Unknown tasks retain conservative, explicitly unaudited guidance.
 
+RC5 adds Brine rat (4501), checked separately against the same [NPC dataset](https://github.com/weirdgloop/osrs-dps-calc/blob/main/cdn/json/monsters.json) on 2026-12-27. The table below includes that additional record.
+
 ## Representative targets
 | NPC ID | Variant | Element | Lowest melee | Lowest Ranged |
 |---|---|---|---|---|
+| 4501 | Brine rat | None listed | tied | tied |
 | 265 | Blue dragon · Standard | water 50% | stab | heavy |
 | 14103 | Blue dragon · Icy (Tapoyauik) | fire 50% | stab | heavy |
 | 5878 | Blue dragon · Task-only area | water 50% | stab | heavy |

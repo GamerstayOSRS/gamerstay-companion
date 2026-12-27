@@ -127,6 +127,81 @@ public class PlanningAccountLifecycleTest
         assertEquals(420, active.view().loot.value.intValueExact());
     }
 
+    @Test public void brineRatDropsThroughRuneLiteLootManager() throws Exception
+    {
+        // Actual LootManager and event bus: one kill without a server report, one with both.
+        var events = new net.runelite.client.eventbus.EventBus();
+        var dying = mock(net.runelite.client.game.NpcUtil.class);
+        var loot = com.google.inject.Guice.createInjector(binder -> {
+            binder.bind(Client.class).toInstance(client);
+            binder.bind(net.runelite.client.eventbus.EventBus.class).toInstance(events);
+            binder.bind(net.runelite.client.game.NpcUtil.class).toInstance(dying);
+        }).getInstance(net.runelite.client.game.LootManager.class);
+        events.register(plugin);
+        var manager = mock(net.runelite.client.game.ItemManager.class);
+        var coins = mock(net.runelite.api.ItemComposition.class);
+        when(coins.getName()).thenReturn("Coins");
+        when(coins.getPlaceholderTemplateId()).thenReturn(-1);
+        when(manager.canonicalize(995)).thenReturn(995);
+        when(manager.getItemComposition(995)).thenReturn(coins);
+        var prices = new com.ironassistant.profit.ProfitPrices(manager);
+        put("profitPrices", prices);
+        put("profitService", new com.ironassistant.profit.ProfitService(config, new Gson()));
+        put("profitCollector", new com.ironassistant.profit.ProfitCollector(client, prices));
+        put("hunt", new com.ironassistant.slayer.SlayerHunt(config, new Gson()));
+        put("slayerTaskService", new SlayerTaskService(config, new RecommendationService(), manager));
+        when(config.getRSProfileConfiguration("slayer", "taskName")).thenReturn("Brine rats");
+        when(config.getRSProfileConfiguration("slayer", "amount")).thenReturn("30");
+        when(config.getRSProfileConfiguration("slayer", "initialAmount")).thenReturn("50");
+        int counter = net.runelite.api.gameval.VarPlayerID.SLAYER_COUNT;
+        when(client.getVarpValue(counter)).thenReturn(30);
+        call("tickProfit", new Class<?>[0]);
+        assertEquals("Brine rats", plugin.getHunt().run.name);
+
+        var npc = mock(net.runelite.api.NPC.class);
+        var def = mock(net.runelite.api.NPCComposition.class);
+        when(def.getName()).thenReturn("Brine rat");
+        when(def.getId()).thenReturn(4501);
+        when(client.getNpcDefinition(4501)).thenReturn(def);
+        when(npc.getId()).thenReturn(4501);
+        when(npc.getName()).thenReturn("Brine rat");
+        when(dying.isDying(npc)).thenReturn(true);
+        var point = new net.runelite.api.coords.WorldPoint(2690, 10120, 0);
+        when(npc.getWorldArea()).thenReturn(point.toWorldArea());
+        var world = mock(net.runelite.api.WorldView.class);
+        when(client.findWorldViewFromWorldPoint(point)).thenReturn(world);
+        when(world.getBaseX()).thenReturn(point.getX()-24);
+        when(world.getBaseY()).thenReturn(point.getY()-32);
+        when(world.getSizeX()).thenReturn(104);
+        when(world.getSizeY()).thenReturn(104);
+        var tile = mock(net.runelite.api.Tile.class);
+        var local = net.runelite.api.coords.LocalPoint.fromScene(24, 32, world);
+        when(tile.getLocalLocation()).thenReturn(local);
+        var item = mock(net.runelite.api.TileItem.class);
+        when(item.getId()).thenReturn(995);
+        when(item.getQuantity()).thenReturn(42);
+        for (int kill = 1; kill <= 2; kill++)
+        {
+            events.post(new net.runelite.api.events.ItemSpawned(tile, item));
+            events.post(new net.runelite.api.events.NpcDespawned(npc));
+            if (kill == 2)
+            {
+                var evt = new net.runelite.api.events.ScriptPreFired(net.runelite.api.ScriptID.LOOTTRACKER_ADD_LOOT);
+                var script = mock(net.runelite.api.ScriptEvent.class);
+                when(script.getArguments()).thenReturn(new Object[]{0, 4501, 1, 995, 42});
+                evt.setScriptEvent(script);
+                events.post(evt);
+            }
+            when(client.getVarpValue(counter)).thenReturn(30-kill);
+            loot.onGameTick(new net.runelite.api.events.GameTick());
+            call("tickProfit", new Class<?>[0]);
+            when(config.getRSProfileConfiguration("slayer", "amount")).thenReturn(Integer.toString(30-kill));
+            for (int i=0; i<7; i++) call("tickProfit", new Class<?>[0]);
+            assertEquals(kill, plugin.getHunt().run.credits);
+            assertEquals(42*kill, plugin.getHunt().loot.value.intValueExact());
+        }
+    }
+
     @Test public void weaponHighlightsOnlyFollowUsableItemsForTheSelectedStyle() throws Exception
     {
         when(((IronAssistantConfig) get("config")).highlightTaskItems()).thenReturn(true);

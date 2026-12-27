@@ -1,6 +1,7 @@
 package com.ironassistant.slayer;
 
 import java.util.Locale;
+import net.runelite.api.gameval.NpcID;
 import net.runelite.client.util.Text;
 
 /** Assignment families include bosses, alternate forms and superior monsters.
@@ -8,6 +9,13 @@ import net.runelite.client.util.Text;
 final class SlayerLootSource
 {
     private SlayerLootSource() {}
+
+    static String name(int id, String source)
+    {
+        // The actor may no longer have a composition when RuneLite reports its death.
+        if (id == NpcID.OLAF2_BRINE_RATS) return "brine rat";
+        return source == null ? "" : clean(source);
+    }
 
     static boolean matches(String assignment, String source)
     {
@@ -86,7 +94,7 @@ final class SlayerLootSource
 
     private static String clean(String value)
     {
-        return Text.removeTags(value).replace('\u00a0', ' ').replace('’', '\'')
+        return Text.removeTags(value).replace('\u00a0', ' ').replace('’', '\'').replaceAll("\\s+", " ")
             .trim().toLowerCase(Locale.ROOT).replaceFirst("^the ", "");
     }
 

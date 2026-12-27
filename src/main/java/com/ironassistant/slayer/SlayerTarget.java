@@ -47,6 +47,7 @@ public final class SlayerTarget
     static
     {
         List<SlayerTarget> rows = new ArrayList<>();
+        rows.add(new SlayerTarget("brine rat", 4501, "Brine rat", "", 0, 0, 0, 0, 0, 0, 0));
         rows.add(new SlayerTarget("blue dragon", 265, "Blue dragon · Standard", "water", 50, 0, 70, 70, 50, 50, 10));
         rows.add(new SlayerTarget("blue dragon", 14103, "Blue dragon · Icy (Tapoyauik)", "fire", 50, 0, 70, 70, 50, 50, 15));
         rows.add(new SlayerTarget("blue dragon", 5878, "Blue dragon · Task-only area", "water", 50, 0, 70, 70, 50, 50, 15));

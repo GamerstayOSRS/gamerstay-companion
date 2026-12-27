@@ -14,7 +14,8 @@ final class SlayerPanel extends JPanel
 {
     private final IronAssistantPlugin plugin;
     private final Supplier<TaskRecommendation> current;
-    private final JComboBox<Focus> focus=new JComboBox<>(Focus.values());
+    private final DefaultComboBoxModel<Focus> goals=new DefaultComboBoxModel<>(Focus.values());
+    private final JComboBox<Focus> focus=new JComboBox<>(goals);
     private final JButton details=button("Gear & routes"), pause=button("Pause");
     private final JCheckBox overlay=new JCheckBox("Overlay");
     private final RunColumn content=new RunColumn();
@@ -129,6 +130,14 @@ final class SlayerPanel extends JPanel
         updating=true;
         focus.setEnabled(v!=null);
         overlay.setEnabled(v!=null);
+        boolean showPrayer=v==null || !v.prayerGoalComplete;
+        boolean hasPrayer=goals.getIndexOf(Focus.PRAYER)>=0;
+        if (hasPrayer!=showPrayer)
+        {
+            focus.hidePopup();
+            if (showPrayer) focus.insertItemAt(Focus.PRAYER,1);
+            else focus.removeItem(Focus.PRAYER);
+        }
         Focus next=v==null ? Focus.AUTO : v.focus;
         if (!focus.isPopupVisible() && focus.getSelectedItem()!=next) focus.setSelectedItem(next);
         overlay.setSelected(v!=null && v.overlay);
@@ -231,8 +240,11 @@ final class SlayerPanel extends JPanel
         update(estimate,r.left==0 ? "Done" : "ETA  ·  "+r.eta());
         if (v.loot!=null)
         {
-            update(dropValue,"Task drops  ·  "+ProfitView.compact(v.loot.value).replace("+","")+" gp"
-                +(v.loot.unpriced>0 || v.loot.incomplete ? "*" : ""));
+            int types=v.loot.rows.size();
+            String amount=types>0 && v.loot.value.signum()==0
+                ? types+(types==1 ? " item type" : " item types")
+                : ProfitView.compact(v.loot.value).replace("+","")+" gp";
+            update(dropValue,"Task drops  ·  "+amount+(v.loot.unpriced>0 || v.loot.incomplete ? "*" : ""));
             dropValue.setToolTipText("Open Task loot for items and prices. * Partial value; includes drops left on the ground.");
         }
         update(points,v.points+" points  ·  "+v.streak+" standard streak");

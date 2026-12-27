@@ -16,6 +16,28 @@ import static org.junit.Assert.assertTrue;
 
 public class SlayerTaskProfileRegistryTest
 {
+    @Test public void brineRatsRouteToTheDigSpotEvenWithPartialQuestProgress()
+    {
+        var config=org.mockito.Mockito.mock(net.runelite.client.config.ConfigManager.class);
+        org.mockito.Mockito.when(config.getRSProfileConfiguration("slayer","taskName")).thenReturn("Brine rats");
+        org.mockito.Mockito.when(config.getRSProfileConfiguration("slayer","amount")).thenReturn("26");
+        var service=new SlayerTaskService(config,new RecommendationService());
+        var account=new AccountSnapshot();
+        var task=service.buildCurrentTask(account);
+        var route=task.getDefaultMethod();
+        assertEquals("Brine Rat Cavern",route.getTitle());
+        assertEquals(new net.runelite.api.coords.WorldPoint(2748,3732,0),route.getDestination());
+        assertTrue(route.getSummary().contains("windswept tree"));
+        assertTrue(route.getSummary().contains("Olaf"));
+        assertTrue(route.getItemHints().contains("MISSING: Spade"));
+        assertTrue(task.getWikiUrl().endsWith("/Brine_rat"));
+        org.mockito.Mockito.when(config.getRSProfileConfiguration("slayer","taskLocation")).thenReturn("the Brine Rat Cavern");
+        account.inventory.add(new ItemStackSnapshot(0,952,"Spade",1));
+        var assigned=service.buildCurrentTask(account).getDefaultMethod();
+        assertEquals(route.getDestination(),assigned.getDestination());
+        assertTrue(assigned.getItemHints().contains("Bring: Spade"));
+    }
+
     @Test public void scabariteAssignmentAliasesResolveSophanemDungeonAndWiki()
     {
         for (String task : new String[]{"Scabarites", "Scarabites", "Minions of Scabaras"})

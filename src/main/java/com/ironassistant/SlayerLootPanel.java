@@ -22,6 +22,7 @@ final class SlayerLootPanel extends JPanel
     private final JTextArea caption = line(summary, MUTED, BODY);
     private final JTextArea missing = line(summary, GOLD, BODY);
     private final JTextArea empty;
+    private final JTextArea source;
     private final RunColumn list = new RunColumn();
     private final List<ItemRow> rows = new ArrayList<>();
     private SlayerHunt.View hunt;
@@ -48,7 +49,7 @@ final class SlayerLootPanel extends JPanel
         empty = line(body, MUTED, BODY);
         body.add(list);
         body.add(Box.createVerticalStrut(5));
-        line(body, MUTED, BODY).setText("Includes drops left on the ground. Live GP only tracks carried items.");
+        source = line(body, MUTED, BODY);
     }
 
     void refresh(SlayerHunt.View next)
@@ -73,14 +74,25 @@ final class SlayerLootPanel extends JPanel
             : hunt.paused ? "TRACKING PAUSED" : "THIS ASSIGNMENT";
         if (!history && hunt.run.left > 0) tag += "   /   " + hunt.run.left + " left";
         if (!tag.equals(context.getText())) context.setText(tag);
+        boolean hasItems = loot != null && !loot.rows.isEmpty();
+        if (!hasItems)
+        {
+            String hint = loot == null ? "No recorded assignment yet."
+                : history ? "No drops were recorded on this task."
+                : hunt.paused ? "Resume tracking on Live to log drops."
+                : "Syncing".equals(hunt.status) ? "Waiting for the Slayer assignment to sync."
+                : hunt.run.credits > 0 ? "Slayer credit detected. No matching drop reported yet."
+                : "Waiting for the first kill. Drops can take a few seconds to appear.";
+            if (!hint.equals(empty.getText())) empty.setText(hint);
+        }
         if (!reset && shown == loot) return;
         shown = loot;
         summary.setVisible(loot != null);
-        boolean hasItems = loot != null && !loot.rows.isEmpty();
         empty.setVisible(!hasItems);
-        if (!hasItems) empty.setText(loot == null ? "No recorded assignment yet."
-            : history ? "No drops were recorded on this task."
-            : "No drops yet. Matching monster drops appear here as you earn Slayer credit.");
+        source.setVisible(hasItems);
+        if (hasItems) source.setText(loot.usedNpcReport
+            ? "Includes drops inferred from NPC deaths. Nearby kills can affect this estimate."
+            : "Includes drops left on the ground. Live GP only tracks carried items.");
         if (loot != null)
         {
             monster.setText(loot.name);
