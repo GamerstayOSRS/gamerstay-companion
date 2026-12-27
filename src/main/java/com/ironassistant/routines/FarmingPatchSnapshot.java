@@ -5,7 +5,7 @@ import net.runelite.client.plugins.timetracking.Tab;
 
 /**
  * Beginner-readable view of one RuneLite Time Tracking farming patch.
- * It exposes only the stored prediction and routing fields so Gamerstay Companion does
+ * It exposes only the stored prediction and routing fields so Gamerstay Assistant does
  * not depend on RuneLite's package-private FarmingPatch implementation class.
  */
 public class FarmingPatchSnapshot

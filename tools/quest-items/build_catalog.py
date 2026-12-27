@@ -23,6 +23,9 @@ def describe(row):
 
 
 def flatten(row, consumed=True, force_check=None):
+    # Keep the supply and its IDs, not tactical prayer advice from the source.
+    if row['name'] == 'Prayer potions for Protect from Melee':
+        row = dict(row, name='Prayer potions')
     conditional = row.get('condition') not in (None, 'ManualRequirement')
     if row['kind'] == 'AND' and not conditional and not force_check:
         return [r for child in row['children']

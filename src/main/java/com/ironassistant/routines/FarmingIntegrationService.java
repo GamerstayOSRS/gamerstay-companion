@@ -19,7 +19,7 @@ import com.ironassistant.routines.stored.StoredFarmingTracker;
 
 /**
  * Reads the profile records written by RuneLite Time Tracking. Prediction state
- * belongs to Gamerstay Companion; enabling this plugin never instantiates or injects
+ * belongs to Gamerstay Assistant; enabling this plugin never instantiates or injects
  * Time Tracking's private services.
  */
 @Slf4j

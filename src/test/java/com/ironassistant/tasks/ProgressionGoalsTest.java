@@ -1,6 +1,8 @@
 package com.ironassistant.tasks;
 
 import com.ironassistant.model.AccountSnapshot;
+import com.ironassistant.model.ContainerSnapshot;
+import com.ironassistant.model.ItemStackSnapshot;
 import java.util.*;
 import net.runelite.api.Experience;
 import net.runelite.api.Quest;
@@ -11,6 +13,34 @@ import static org.junit.Assert.*;
 public class ProgressionGoalsTest
 {
     private final RecommendationService service = new RecommendationService();
+    @Test public void supplySummariesUseCurrentLevelsAndExcludeSimilarItems()
+    {
+        AccountSnapshot a = account(35);
+        a.bank = new ContainerSnapshot();
+        a.groupStorage = new ContainerSnapshot();
+        a.inventory.add(new ItemStackSnapshot(0, 0, "Willow seed", 5));
+        a.inventory.add(new ItemStackSnapshot(1, 0, "Babydragon bones", 70));
+        a.equipment.add(new ItemStackSnapshot(0, 0, "Oak plank", 2));
+        a.bank.items.add(new ItemStackSnapshot(0, 0, "Willow sapling", 3));
+        a.bank.items.add(new ItemStackSnapshot(1, 0, "Superior dragon bones", 11));
+        a.bank.items.add(new ItemStackSnapshot(2, 0, "Dragon bones", 7));
+        a.bank.items.add(new ItemStackSnapshot(3, 0, "Curry tree seed", 4));
+        a.groupStorage.items.add(new ItemStackSnapshot(0, 0, "Teak sapling", 8));
+        a.groupStorage.items.add(new ItemStackSnapshot(1, 0, "Oak plank", 10));
+        a.groupStorage.items.add(new ItemStackSnapshot(2, 0, " Blessed   bone shards ", 30));
+        Map<String, String> summaries = new HashMap<>();
+        for (TaskRecommendation task : service.recommend(a)) summaries.put(task.getId(), task.getSummary());
+        assertTrue(summaries.get("farming_45").contains("8 willow, 4 curry and 8 teak"));
+        assertTrue(summaries.get("prayer_70").contains("30 blessed bone shards and 7 dragon bones"));
+        assertTrue(summaries.get("construction_50").contains("from 35 to 50"));
+        assertTrue(summaries.get("construction_50").contains("12 oak planks"));
+        a.groupStorage = null;
+        a.bank.items.clear();
+        for (TaskRecommendation task : service.recommend(a)) summaries.put(task.getId(), task.getSummary());
+        assertTrue(summaries.get("prayer_70").contains("0 blessed bone shards and 0 dragon bones"));
+        assertTrue(summaries.get("farming_45").contains("5 willow, 0 curry and 0 teak"));
+    }
+
     private AccountSnapshot account(int level)
     {
         AccountSnapshot a = new AccountSnapshot(); a.account.combatLevel = 100;

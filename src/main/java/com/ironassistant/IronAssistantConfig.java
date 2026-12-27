@@ -47,7 +47,7 @@ public interface IronAssistantConfig extends Config
     @ConfigItem(
         keyName = "showWorldMapMarker",
         name = "World map destination",
-        description = "Add a Gamerstay Companion marker to the world map for the guided task.",
+        description = "Add a Gamerstay Assistant marker to the world map for the guided task.",
         position = 4
     )
     default boolean showWorldMapMarker()

@@ -1922,7 +1922,7 @@ public class IronAssistantPanel extends PluginPanel
     private JPanel buildTreeRunCard()
     {
         JPanel card = routineCard("Tree / hardwood timer",
-            "Choose what you just planted, then start a reminder. This is deliberately explicit so Gamerstay Companion never guesses which crop or patch you used.");
+            "Choose what you just planted, then start a reminder. This is deliberately explicit so Gamerstay Assistant never guesses which crop or patch you used.");
 
         treeTimerChoice.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
         treeTimerChoice.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -2470,7 +2470,7 @@ public class IronAssistantPanel extends PluginPanel
         }
         if (advice.getType() == QuestItemAdviceType.NO_KNOWN_USE)
         {
-            row.setToolTipText("Curated cleanup rule checked against the bundled future-use catalogue. Review other uses before removing; Gamerstay Companion never drops items.");
+            row.setToolTipText("Curated cleanup rule checked against the bundled future-use catalogue. Review other uses before removing; Gamerstay Assistant never drops items.");
         }
         else if (advice.getType() == QuestItemAdviceType.REVIEW_REMOVE)
         {
@@ -2756,7 +2756,7 @@ public class IronAssistantPanel extends PluginPanel
         JPanel view = new ViewportWidthPanel();
         view.setLayout(new BoxLayout(view, BoxLayout.Y_AXIS));
         view.setBackground(CompanionTheme.BASE);
-        JPanel build = routineCard("Gamerstay Companion", "Build " + CompanionTheme.VERSION
+        JPanel build = routineCard("Gamerstay Assistant", "Build " + CompanionTheme.VERSION
             + "\nRuneLite " + net.runelite.client.RuneLiteProperties.getVersion());
         view.add(build);
         view.add(Box.createVerticalStrut(8));
@@ -3592,7 +3592,7 @@ public class IronAssistantPanel extends PluginPanel
                 gearBox.add(wrappedText(line, color, CompanionTheme.BODY));
                 gearBox.add(Box.createVerticalStrut(4));
             }
-            gearBox.add(wrappedText("Based on the latest items Gamerstay Companion has seen in your bank and Group Storage. Open your bank before Refresh account for the most accurate setup.",
+            gearBox.add(wrappedText("Based on the latest items Gamerstay Assistant has seen in your bank and Group Storage. Open your bank before Refresh account for the most accurate setup.",
                 MUTED, CompanionTheme.BODY));
             body.add(gearBox);
         }

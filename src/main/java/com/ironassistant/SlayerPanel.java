@@ -148,7 +148,7 @@ final class SlayerPanel extends JPanel
             content.removeAll();
             if (v==null || v.run==null)
             {
-                RunColumn empty=card("SLAYER COMPANION");
+                RunColumn empty=card("SLAYER ASSISTANT");
                 text(empty,v==null ? "Waiting for your account" : "No current assignment",TEXT,TITLE);
                 text(empty,"Enable RuneLite’s Slayer plugin and check your enchanted gem or Slayer helm to sync a task.",MUTED,BODY);
             }

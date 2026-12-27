@@ -1,4 +1,4 @@
-# Slayer companion
+# Slayer assistant
 
 Open **Plan → Slayer** after loading the account. Leave RuneLite's built-in Slayer plugin enabled. If the assignment looks stale, check an enchanted gem or Slayer helm and refresh your plan. Turn on **Overlay** for a movable progress, ETA, XP and net GP readout. **Gear & routes** opens the existing equipment, spell and travel controls.
 

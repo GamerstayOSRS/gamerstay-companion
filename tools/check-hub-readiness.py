@@ -14,8 +14,21 @@ parser.add_argument('--hub-jar', type=Path, help='Also check the final JAR from 
 args = parser.parse_args()
 
 root = Path(__file__).resolve().parents[1]
-for source in (root / 'src/main/java').rglob('*.java'):
+runtime = root / 'src/main/java'
+# Conservative tripwires for this plugin, not a general Java parser. Keep
+# reviewing event handlers, game behaviour and data flows separately.
+risky = re.compile(
+    r'\b(?:System\.getenv|Thread\.sleep|[\w.]+\.interrupt|LinkBrowser\.open|Desktop\.getDesktop)\s*\('
+    r'|\b(?:KeyboardFocusManager|ScriptEventBuilder|HttpURLConnection|URLClassLoader|ProcessBuilder)\b'
+    r'|(?:java\.lang\.(?:management|Runtime)|java\.awt\.(?:Robot|Desktop)|java\.net\.http|com\.sun\.jna)\b'
+    r'|[.](?:menuAction|invokeMenuAction|runScript|hopToWorld|setCanSendPackets|setVarcStr|dispatchEvent)\s*\('
+    r'|\bnew\s+(?:[\w.]+\.)?(?:Gson|GsonBuilder|OkHttpClient(?:\.Builder)?|Robot)\s*\(')
+for source in runtime.rglob('*.java'):
     text = source.read_text(encoding='utf-8')
+    match = risky.search(text)
+    assert not match, f'Unexpected runtime API in {source}: {match.group()}'
+    assert not re.search(r'^\s*package\s+net\.runelite\b', text, re.M), source
+    assert 'Gamerstay Companion' not in text, f'Old display name in {source}'
     forbidden = re.search(r'java\.lang\.reflect|Class\.forName\s*\(|\.setAccessible\s*\(|new\s+ProcessBuilder\s*\(|Runtime\.getRuntime\s*\(', text)
     assert forbidden is None, f'Forbidden runtime integration in {source}: {forbidden.group()}'
     retired = re.search(
@@ -40,6 +53,9 @@ assert diaries['schema'] == 1 and len(diaries['diaries']) == 48
 assert len({entry['id'] for entry in diaries['diaries']}) == 48
 assert (root / 'src/main/resources/META-INF/diary-data-NOTICES.txt').is_file()
 resources = root / 'src/main/resources'
+for path in [*runtime.rglob('*.java'), *resources.rglob('*.json')]:
+    assert not re.search(r'\bprotect from (?:melee|magic|missiles)\b', path.read_text(encoding='utf-8'), re.I), (
+        f'Review specific combat prayer wording in {path}')
 icon = (root / 'icon.png').read_bytes()
 assert icon.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack('>II', icon[16:24]) == (48, 48)
 assert icon == (resources / 'com/ironassistant/gamerstay-icon.png').read_bytes()
@@ -54,11 +70,15 @@ listing = dict(pairs)
 assert len(pairs) == len(listing) and all(listing.values()), 'Duplicate or empty plugin property'
 assert set(listing) == {'author', 'displayName', 'build', 'plugins', 'description', 'tags', 'version'}
 assert listing['build'] == 'standard' and listing['author'] == 'Gamerstay'
+assert listing['displayName'] == 'Gamerstay Assistant'
+assert (root / 'README.md').read_text(encoding='utf-8').splitlines()[0].endswith(listing['displayName'])
 entry = listing['plugins'].replace('.', '/')
 plugin = (root / 'src/main/java' / (entry + '.java')).read_text(encoding='utf-8')
 internal = 'gamerstay-companion'
 for field, value in [('internalName', internal), ('name', listing['displayName']), ('description', listing['description'])]:
     assert f'{field} = "{value}"' in plugin, f'Mismatched {field}'
+tags = re.search(r'^\s*tags\s*=\s*\{([^}]*)\}', plugin, re.M)
+assert tags and re.findall(r'"([^"]+)"', tags.group(1)) == listing['tags'].split(','), 'Mismatched plugin tags'
 assert not any(resources.rglob('*.class'))
 assert not (resources / 'runelite_plugin.json').exists(), 'Only the packager writes the listing stub'
 

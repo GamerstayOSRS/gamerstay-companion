@@ -2,6 +2,7 @@ package com.ironassistant;
 
 import com.google.inject.Provides;
 import com.ironassistant.model.AccountSnapshot;
+import com.ironassistant.model.ItemNames;
 import com.ironassistant.progress.ProgressJournal;
 import com.ironassistant.diary.DiaryPlan;
 import com.ironassistant.diary.DiaryReader;
@@ -18,7 +19,6 @@ import com.ironassistant.overlay.IronAssistantBankJunkOverlay;
 import com.ironassistant.overlay.IronAssistantFarmingRunOverlay;
 import com.ironassistant.overlay.IronAssistantItemOverlay;
 import com.ironassistant.overlay.IronAssistantLocationOverlay;
-import com.ironassistant.questitems.QuestItemAdvice;
 import com.ironassistant.questitems.QuestItemPlan;
 import com.ironassistant.questitems.QuestItemService;
 import com.ironassistant.routines.FarmingAccessProfile;
@@ -130,7 +130,7 @@ import net.runelite.client.util.LinkBrowser;
 
 @Slf4j
 @PluginDescriptor(
-    name = "Gamerstay Companion",
+    name = "Gamerstay Assistant",
     internalName = "gamerstay-companion",
     description = "Plan your next goal, check banked supplies and follow farming runs, Slayer tasks and quest requirements.",
     tags = {"gamerstay", "ironman", "group ironman", "planner", "tasks", "farming", "slayer", "quest", "diary", "gear", "bank", "profit"}
@@ -237,10 +237,7 @@ public class IronAssistantPlugin extends Plugin
     private volatile Set<String> excludedFarmingPatchKeys = Collections.emptySet();
     // A map request must never implicitly select a gear loadout.
     private volatile WorldPoint taskDestination;
-    private volatile TaskRecommendation activeTask;
-    private volatile TaskMethod activeMethod;
-    private volatile String activeSlayerLoadoutId;
-    private volatile List<String> activeSlayerLoadoutMatchers = Collections.emptyList();
+    private volatile ItemHighlights.Focus taskFocus;
     private volatile WorldPoint activeFarmingDestination;
     private volatile FarmingRunState activeFarmingRun;
     private volatile FarmStep farmStep;
@@ -259,12 +256,8 @@ public class IronAssistantPlugin extends Plugin
     private volatile List<String> farmingPrepMatchers = Collections.emptyList();
     private volatile boolean farmingPrepFocusActive;
     private volatile QuestItemPlan questItemPlan = QuestItemPlan.empty("Press Refresh quest items after logging in.");
-    private volatile boolean questNeededHighlightActive;
-    private volatile Set<Integer> questNeededHighlightIds = Collections.emptySet();
-    private volatile List<String> questNeededHighlightNames = Collections.emptyList();
-    private volatile boolean bankJunkHighlightActive;
-    private volatile Set<Integer> bankJunkHighlightIds = Collections.emptySet();
-    private volatile List<String> bankJunkHighlightNames = Collections.emptyList();
+    private volatile ItemHighlights.Quest questNeeded = ItemHighlights.Quest.OFF;
+    private volatile ItemHighlights.Quest bankJunk = ItemHighlights.Quest.OFF;
     private volatile boolean gearUpgradeHighlightActive;
     private volatile GearStyle gearUpgradeHighlightStyle = GearStyle.MELEE;
     private volatile List<GearUpgrade> highlightedGear = Collections.emptyList();
@@ -290,8 +283,8 @@ public class IronAssistantPlugin extends Plugin
     @Override
     protected void startUp()
     {
-        itemOverlay = new IronAssistantItemOverlay(this, itemManager);
-        bankJunkOverlay = new IronAssistantBankJunkOverlay(this, itemManager);
+        itemOverlay = new IronAssistantItemOverlay(this);
+        bankJunkOverlay = new IronAssistantBankJunkOverlay(this);
         locationOverlay = new IronAssistantLocationOverlay(client, this);
         farmingRunOverlay = new IronAssistantFarmingRunOverlay(this);
         sessionOverlay = new IronAssistantSessionOverlay(this);
@@ -309,7 +302,7 @@ public class IronAssistantPlugin extends Plugin
 
         panel = new IronAssistantPanel(this);
         navButton = NavigationButton.builder()
-            .tooltip("Gamerstay Companion")
+            .tooltip("Gamerstay Assistant")
             .icon(createIcon())
             .priority(6)
             .panel(panel)
@@ -322,7 +315,7 @@ public class IronAssistantPlugin extends Plugin
         }
         else resetAccountContext();
 
-        log.info("Gamerstay Companion started; sidebar registered.");
+        log.info("Gamerstay Assistant started; sidebar registered.");
     }
 
     @Override
@@ -375,14 +368,13 @@ public class IronAssistantPlugin extends Plugin
         panel = null;
         navButton = null;
         currentSnapshot = null;
+        clearIndependentHighlights();
         lastFarmBank = null;
         cacheUsername = null;
         cacheProfileKey = null;
         loadingPreferences = false;
         farmingIntegrationService.resetContract();
         farmingAccessProfile = null;
-        activeTask = null;
-        activeMethod = null;
         activeFarmingDestination = null;
         farmStep = null;
         activeFarmingRun = null;
@@ -394,12 +386,8 @@ public class IronAssistantPlugin extends Plugin
         farmingPrepMatchers = Collections.emptyList();
         farmingPrepFocusActive = false;
         questItemPlan = QuestItemPlan.empty("Press Refresh quest items after logging in.");
-        questNeededHighlightActive = false;
-        questNeededHighlightIds = Collections.emptySet();
-        questNeededHighlightNames = Collections.emptyList();
-        bankJunkHighlightActive = false;
-        bankJunkHighlightIds = Collections.emptySet();
-        bankJunkHighlightNames = Collections.emptyList();
+        questNeeded = ItemHighlights.Quest.OFF;
+        bankJunk = ItemHighlights.Quest.OFF;
         lastPlayerWorldPoint = null;
         farmingRouteCheckQueued = false;
         lastFarmingRoutePollAtMillis = 0L;
@@ -836,19 +824,12 @@ public class IronAssistantPlugin extends Plugin
             return;
         }
 
-        boolean sameTask = activeTask != null && activeTask.getId().equals(task.getId());
-        boolean sameMethod = (activeMethod == null && method == null)
-            || (activeMethod != null && method != null && activeMethod.getId().equals(method.getId()));
-        String loadoutId = loadout == null ? null : loadout.getId();
-        boolean sameLoadout = (activeSlayerLoadoutId == null && loadoutId == null)
-            || (activeSlayerLoadoutId != null && activeSlayerLoadoutId.equals(loadoutId));
-
-        if (sameTask && sameMethod && sameLoadout)
+        ItemHighlights.Focus previous = taskFocus;
+        if (previous != null && previous.taskId.equals(task.getId())
+            && java.util.Objects.equals(previous.methodId, method == null ? null : method.getId())
+            && java.util.Objects.equals(previous.loadoutId, loadout == null ? null : loadout.getId()))
         {
-            activeTask = null;
-            activeMethod = null;
-            activeSlayerLoadoutId = null;
-            activeSlayerLoadoutMatchers = Collections.emptyList();
+            taskFocus = null;
             updatePanelTasks();
             setPanelStatus("Item highlights cleared: " + task.getTitle());
             return;
@@ -866,16 +847,11 @@ public class IronAssistantPlugin extends Plugin
         activeFarmingPatchConfirmationStatus = "";
         activeFarmingCompostStatus = "";
         activeFarmingDestination = null;
-        activeTask = task;
-        activeMethod = method;
-        activeSlayerLoadoutId = loadoutId;
-        activeSlayerLoadoutMatchers = loadout == null ? Collections.emptyList() : loadout.getGear().stream()
-            .map(com.ironassistant.tasks.GearSuggestion::getItem)
-            .collect(java.util.stream.Collectors.toList());
+        ItemHighlights.Focus focus = new ItemHighlights.Focus(task, method, loadout);
+        taskFocus = focus;
         updatePanelTasks();
 
-        boolean hasMethodItems = method != null && !method.getItemMatchers().isEmpty();
-        if (task.getItemMatchers().isEmpty() && !hasMethodItems && activeSlayerLoadoutMatchers.isEmpty())
+        if (!focus.hasItems())
         {
             setPanelStatus("No item highlights are available yet for: " + task.getTitle());
         }
@@ -929,7 +905,7 @@ public class IronAssistantPlugin extends Plugin
 
             if (!config.useShortestPath())
             {
-                setPanelStatus("Destination marked. Shortest Path is turned off in Gamerstay Companion settings.");
+                setPanelStatus("Destination marked. Shortest Path is turned off in Gamerstay Assistant settings.");
                 return;
             }
 
@@ -952,7 +928,7 @@ public class IronAssistantPlugin extends Plugin
             catch (RuntimeException ex)
             {
                 log.debug("Shortest Path hand-off failed", ex);
-                setPanelStatus("Destination marked, but Gamerstay Companion could not send it to Shortest Path. The map marker still works.");
+                setPanelStatus("Destination marked, but Gamerstay Assistant could not send it to Shortest Path. The map marker still works.");
             }
         });
     }
@@ -1032,7 +1008,7 @@ public class IronAssistantPlugin extends Plugin
             setPanelStatus("Birdhouse ready alert is off in Gamerstay settings.");
             return;
         }
-        notifier.notify("Gamerstay Companion: test birdhouse reminder.");
+        notifier.notify("Gamerstay Assistant: test birdhouse reminder.");
         setPanelStatus("Test sent to RuneLite notifications.");
     }
 
@@ -1041,14 +1017,21 @@ public class IronAssistantPlugin extends Plugin
         clearGuidance(true);
     }
 
-    private void clearGuidance(boolean tellShortestPath)
+    private void clearIndependentHighlights()
     {
         productionHighlightNames = Collections.emptySet();
         productionHighlightProfile = null;
         productionHighlightRecipe = null;
+        gearUpgradeHighlightActive = false;
+        highlightedGear = Collections.emptyList();
+    }
+
+    private void clearGuidance(boolean tellShortestPath)
+    {
+        boolean refreshGear = gearUpgradeHighlightActive;
+        clearIndependentHighlights();
+        if (refreshGear) updatePanelGearOnly();
         clearGuidanceInternal(tellShortestPath);
-        activeTask = null;
-        activeMethod = null;
         activeFarmingDestination = null;
         farmStep = null;
         activeFarmingRun = null;
@@ -1059,12 +1042,8 @@ public class IronAssistantPlugin extends Plugin
         activeFarmingCompostStatus = "";
         farmingPrepMatchers = Collections.emptyList();
         farmingPrepFocusActive = false;
-        questNeededHighlightActive = false;
-        questNeededHighlightIds = Collections.emptySet();
-        questNeededHighlightNames = Collections.emptyList();
-        bankJunkHighlightActive = false;
-        bankJunkHighlightIds = Collections.emptySet();
-        bankJunkHighlightNames = Collections.emptyList();
+        questNeeded = ItemHighlights.Quest.OFF;
+        bankJunk = ItemHighlights.Quest.OFF;
         updatePanelTasks();
         updatePanelQuestItems();
         updatePanelFarming();
@@ -1074,8 +1053,7 @@ public class IronAssistantPlugin extends Plugin
     private void clearGuidanceInternal(boolean tellShortestPath)
     {
         taskDestination = null;
-        activeSlayerLoadoutId = null;
-        activeSlayerLoadoutMatchers = Collections.emptyList();
+        taskFocus = null;
         WorldMapPoint point = activeWorldMapPoint;
         activeWorldMapPoint = null;
         boolean shouldTell = tellShortestPath && config != null && config.useShortestPath();
@@ -1217,19 +1195,20 @@ public class IronAssistantPlugin extends Plugin
 
     String getActiveTaskId()
     {
-        TaskRecommendation task = activeTask;
-        return task == null ? null : task.getId();
+        ItemHighlights.Focus focus = taskFocus;
+        return focus == null ? null : focus.taskId;
     }
 
     String getActiveSlayerLoadoutId()
     {
-        return activeSlayerLoadoutId;
+        ItemHighlights.Focus focus = taskFocus;
+        return focus == null ? null : focus.loadoutId;
     }
 
     String getActiveMethodId()
     {
-        TaskMethod method = activeMethod;
-        return method == null ? null : method.getId();
+        ItemHighlights.Focus focus = taskFocus;
+        return focus == null ? null : focus.methodId;
     }
 
     public WorldPoint getActiveDestination()
@@ -1270,18 +1249,49 @@ public class IronAssistantPlugin extends Plugin
         return run != null && run.containsTab(tab);
     }
 
-    public boolean shouldHighlightItem(String itemName)
+    public enum ItemMarker { NONE, NEEDED, FOCUS }
+
+    // Both widget overlays run for every visible bank item on every frame.
+    // Do not load item definitions unless an active rule actually needs a name.
+    public ItemMarker itemMarker(int itemId)
     {
-        return shouldHighlightItem(-1, itemName);
+        ItemHighlights.Quest keep = questNeeded;
+        ItemHighlights.Focus focus = taskFocus;
+        boolean checkFocus = (focus != null && focus.hasItems()) || gearUpgradeHighlightActive
+            || farmingPrepFocusActive || productionHighlightProfile != null
+            || (activeFarmingRun != null && (farmStep != null || bankTrip != null));
+        if ((!checkFocus && !keep.active()) || !config.highlightTaskItems()) return ItemMarker.NONE;
+        if (keep.matchesId(itemId)) return ItemMarker.NEEDED;
+        if (!checkFocus && !keep.hasNames()) return ItemMarker.NONE;
+
+        String name = itemName(itemId);
+        if (keep.hasNames() && keep.matchesName(name)) return ItemMarker.NEEDED;
+        return checkFocus && matchesFocus(focus, itemId, name) ? ItemMarker.FOCUS : ItemMarker.NONE;
     }
 
-    public boolean shouldHighlightItem(int itemId, String itemName)
+    public boolean shouldMarkBankJunk(int itemId)
     {
-        if (!config.highlightTaskItems())
-        {
-            return false;
-        }
-        if (productionHighlightProfile != null && productionHighlightProfile.equals(getPlanningProfile())
+        ItemHighlights.Quest junk = bankJunk;
+        if (!junk.active() || !config.highlightTaskItems()) return false;
+        return junk.matchesId(itemId) || (junk.hasNames()
+            && junk.matchesName(itemName(itemId)));
+    }
+
+    private String itemName(int id)
+    {
+        net.runelite.api.ItemComposition item = itemManager.getItemComposition(id);
+        return item == null ? null : item.getMembersName();
+    }
+
+    boolean shouldHighlightItem(String itemName)
+    {
+        return config.highlightTaskItems() && matchesFocus(taskFocus, -1, itemName);
+    }
+
+    private boolean matchesFocus(ItemHighlights.Focus focus, int itemId, String itemName)
+    {
+        String profile = productionHighlightProfile;
+        if (profile != null && profile.equals(getPlanningProfile())
             && productionHighlightNames.contains(SupplyLedger.key(itemName))) return true;
         FarmStep step=getActiveFarmStep();
         if (step!=null && step.atPatch && step.highlights(itemName)) return true;
@@ -1298,22 +1308,7 @@ public class IronAssistantPlugin extends Plugin
                 if (item.matchesOwnedItem(itemId, itemName)) return true;
             }
         }
-        if (!activeSlayerLoadoutMatchers.isEmpty())
-        {
-            return matchesAnyItemMatcher(activeSlayerLoadoutMatchers, itemName)
-                || (activeMethod != null && matchesSlayerItemMatcher(activeMethod.getItemMatchers(), itemId, itemName));
-        }
-        return recommendationService.matchesItem(activeTask, activeMethod, itemName)
-            || (activeMethod != null && matchesSlayerItemMatcher(activeMethod.getItemMatchers(), itemId, itemName));
-    }
-
-    private static boolean matchesSlayerItemMatcher(List<String> matchers, int itemId, String itemName)
-    {
-        if (itemId == SlayerTaskService.STEEL_KEY_RING_ITEM_ID && matchesAnyItemMatcher(matchers, "steel key ring"))
-        {
-            return true;
-        }
-        return matchesAnyItemMatcher(matchers, itemName);
+        return focus != null && focus.matches(itemId, itemName);
     }
 
     GearUpgradePlan getGearUpgradePlan(GearStyle style)
@@ -1420,178 +1415,46 @@ public class IronAssistantPlugin extends Plugin
         questItemsDirty = false;
         questItemRefreshTicks = 5;
         questItemPlan = plan;
-        if (questNeededHighlightActive && plan.getKeep().isEmpty())
-        {
-            questNeededHighlightActive = false;
-            questNeededHighlightIds = Collections.emptySet();
-            questNeededHighlightNames = Collections.emptyList();
-        }
-        else if (questNeededHighlightActive)
-        {
-            rebuildQuestNeededMatchers();
-        }
-        if (bankJunkHighlightActive && plan.getNoKnownUse().isEmpty())
-        {
-            bankJunkHighlightActive = false;
-            bankJunkHighlightIds = Collections.emptySet();
-            bankJunkHighlightNames = Collections.emptyList();
-        }
-        else if (bankJunkHighlightActive)
-        {
-            rebuildBankJunkMatchers();
-        }
+        if (questNeeded.active()) questNeeded = new ItemHighlights.Quest(plan.getKeep());
+        if (bankJunk.active()) bankJunk = new ItemHighlights.Quest(plan.getNoKnownUse());
         updatePanelQuestItems();
     }
 
     void toggleQuestNeededHighlights()
     {
-        QuestItemPlan plan = questItemPlan;
-        if (questNeededHighlightActive)
-        {
-            questNeededHighlightActive = false;
-            questNeededHighlightIds = Collections.emptySet();
-            questNeededHighlightNames = Collections.emptyList();
-            updatePanelQuestItems();
-            setPanelStatus("Needed-item markers cleared. Quest-junk markers were left unchanged.");
-            return;
-        }
-
-        if (plan == null || plan.getKeep().isEmpty())
-        {
-            questNeededHighlightActive = false;
-            questNeededHighlightIds = Collections.emptySet();
-            questNeededHighlightNames = Collections.emptyList();
-            updatePanelQuestItems();
-            setPanelStatus("No owned quest-needed items are available to mark. Missing items stay listed under Missing soon because there is no bank item to highlight yet.");
-            return;
-        }
-
-        questNeededHighlightActive = true;
-        rebuildQuestNeededMatchers();
+        boolean clearing = questNeeded.active();
+        questNeeded = clearing ? ItemHighlights.Quest.OFF : new ItemHighlights.Quest(questItemPlan.getKeep());
         updatePanelQuestItems();
-        setPanelStatus("Marking owned items that unfinished quests still need. Green check = keep for a future quest.");
-    }
-
-    private void rebuildQuestNeededMatchers()
-    {
-        QuestItemPlan plan = questItemPlan;
-        Set<Integer> ids = new LinkedHashSet<>();
-        List<String> names = new ArrayList<>();
-        if (plan != null)
-        {
-            for (QuestItemAdvice item : plan.getKeep())
-            {
-                ids.addAll(item.getItemIds());
-                if (item.getItemIds().isEmpty() && item.getItemName() != null && !item.getItemName().trim().isEmpty())
-                {
-                    names.add(item.getItemName());
-                }
-            }
-        }
-        questNeededHighlightIds = Collections.unmodifiableSet(ids);
-        questNeededHighlightNames = Collections.unmodifiableList(names);
-    }
-
-    public boolean shouldMarkQuestNeeded(int itemId, String itemName)
-    {
-        if (!questNeededHighlightActive || !config.highlightTaskItems())
-        {
-            return false;
-        }
-        if (itemId > 0 && questNeededHighlightIds.contains(itemId))
-        {
-            return true;
-        }
-        return exactQuestItemName(questNeededHighlightNames, itemName);
+        if (clearing) setPanelStatus("Needed-item markers cleared. Quest-junk markers were left unchanged.");
+        else if (questNeeded.active()) setPanelStatus("Green check = keep for an unfinished quest.");
+        else setPanelStatus("No owned quest-needed items to mark. See Missing soon for items to collect.");
     }
 
     boolean isQuestNeededHighlightActive()
     {
-        return questNeededHighlightActive;
+        return questNeeded.active();
     }
 
     void clearQuestItemHighlights()
     {
-        questNeededHighlightActive = false;
-        questNeededHighlightIds = Collections.emptySet();
-        questNeededHighlightNames = Collections.emptyList();
-        bankJunkHighlightActive = false;
-        bankJunkHighlightIds = Collections.emptySet();
-        bankJunkHighlightNames = Collections.emptyList();
+        questNeeded = ItemHighlights.Quest.OFF;
+        bankJunk = ItemHighlights.Quest.OFF;
         updatePanelQuestItems();
     }
 
     void toggleBankJunkHighlights()
     {
-        QuestItemPlan plan = questItemPlan;
-        if (plan == null || plan.getNoKnownUse().isEmpty())
-        {
-            bankJunkHighlightActive = false;
-            bankJunkHighlightIds = Collections.emptySet();
-            bankJunkHighlightNames = Collections.emptyList();
-            updatePanelQuestItems();
-            setPanelStatus("No audited bank junk is currently known for this account.");
-            return;
-        }
-
-        bankJunkHighlightActive = !bankJunkHighlightActive;
-        if (bankJunkHighlightActive)
-        {
-            rebuildBankJunkMatchers();
-            setPanelStatus("Marking audited no-known-use quest leftovers in the bank. Red X = review for cleanup; Gamerstay Companion never removes items.");
-        }
-        else
-        {
-            bankJunkHighlightIds = Collections.emptySet();
-            bankJunkHighlightNames = Collections.emptyList();
-            setPanelStatus("Quest-junk markers cleared. Needed-item markers were left unchanged.");
-        }
+        boolean clearing = bankJunk.active();
+        bankJunk = clearing ? ItemHighlights.Quest.OFF : new ItemHighlights.Quest(questItemPlan.getNoKnownUse());
         updatePanelQuestItems();
+        if (clearing) setPanelStatus("Quest-junk markers cleared. Needed-item markers were left unchanged.");
+        else if (bankJunk.active()) setPanelStatus("Red X = no known remaining quest use. Review before removing.");
+        else setPanelStatus("No audited bank junk is currently known for this account.");
     }
 
     boolean isBankJunkHighlightActive()
     {
-        return bankJunkHighlightActive;
-    }
-
-    private void rebuildBankJunkMatchers()
-    {
-        QuestItemPlan plan = questItemPlan;
-        Set<Integer> ids = new LinkedHashSet<>();
-        List<String> names = new ArrayList<>();
-        if (plan != null)
-        {
-            for (QuestItemAdvice item : plan.getNoKnownUse())
-            {
-                ids.addAll(item.getItemIds());
-                if (item.getItemIds().isEmpty() && item.getItemName() != null && !item.getItemName().trim().isEmpty())
-                {
-                    names.add(item.getItemName());
-                }
-            }
-        }
-        bankJunkHighlightIds = Collections.unmodifiableSet(ids);
-        bankJunkHighlightNames = Collections.unmodifiableList(names);
-    }
-
-    public boolean shouldMarkBankJunk(int itemId, String itemName)
-    {
-        if (!bankJunkHighlightActive || !config.highlightTaskItems())
-        {
-            return false;
-        }
-        if (itemId > 0 && bankJunkHighlightIds.contains(itemId))
-        {
-            return true;
-        }
-        return exactQuestItemName(bankJunkHighlightNames, itemName);
-    }
-
-    private static boolean exactQuestItemName(List<String> names, String itemName)
-    {
-        if (itemName == null) return false;
-        for (String name : names) if (itemName.trim().equalsIgnoreCase(name.trim())) return true;
-        return false;
+        return bankJunk.active();
     }
 
     boolean isQuestGroupStorageIncluded()
@@ -1916,8 +1779,8 @@ public class IronAssistantPlugin extends Plugin
             // prefer an empty patch, then any remaining Guild patch of the right
             // type. This matters for the two Farming Guild allotments.
             int score = 0;
-            String crop = normalizeItemName(patch.getCrop());
-            String target = normalizeItemName(contractName).replace(" tree", "").replace(" weed", "");
+            String crop = ItemNames.normalize(patch.getCrop());
+            String target = ItemNames.normalize(contractName).replace(" tree", "").replace(" weed", "");
             if (!crop.isEmpty() && (crop.contains(target) || target.contains(crop.replace(" tree", "").replace(" weed", ""))))
             {
                 score += 100;
@@ -1950,7 +1813,7 @@ public class IronAssistantPlugin extends Plugin
         }
         items.add(new FarmingRunPrepItem("Save for contract: " + rec.getPreferredSeedName(), rec.getPreferredSeedName(),
             rec.getSeedsPerPatch(), countOwnedExact(rec.getPreferredSeedName()), contractInPlan,
-            "Save this for the Farming Guild contract patch; Gamerstay Companion will not assign it to an earlier stop"));
+            "Save this for the Farming Guild contract patch; Gamerstay Assistant will not assign it to an earlier stop"));
     }
 
     private void addBasicFarmingPrepItems(List<FarmingRunPrepItem> items, Tab tab, int patchCount,
@@ -2078,8 +1941,8 @@ public class IronAssistantPlugin extends Plugin
             String preferredName = preferred == null ? "" : preferred.getPreferredSeedName();
             String matcher = saplings ? saplingNameForSeed(preferredName) : preferredName;
             items.add(new FarmingRunPrepItem(saplings ? "More saplings needed" : "More seeds needed", matcher, remaining, 0, true,
-                saplings ? "Gamerstay Companion already uses your next-best available saplings first"
-                    : "Gamerstay Companion already uses your next-best available seeds first"));
+                saplings ? "Gamerstay Assistant already uses your next-best available saplings first"
+                    : "Gamerstay Assistant already uses your next-best available seeds first"));
         }
 
         if (saplings)
@@ -2150,7 +2013,7 @@ public class IronAssistantPlugin extends Plugin
 
     private int countOwnedContains(String matcher)
     {
-        String needle = normalizeItemName(matcher);
+        String needle = ItemNames.normalize(matcher);
         int total = 0;
         AccountSnapshot snapshot = currentSnapshot;
         if (snapshot != null)
@@ -2164,7 +2027,7 @@ public class IronAssistantPlugin extends Plugin
 
     private int countOwnedExact(String name)
     {
-        String target = normalizeItemName(name);
+        String target = ItemNames.normalize(name);
         long total = 0;
         AccountSnapshot snapshot = currentSnapshot;
         if (snapshot != null)
@@ -2192,7 +2055,7 @@ public class IronAssistantPlugin extends Plugin
         int total = 0;
         for (com.ironassistant.model.ItemStackSnapshot item : items)
         {
-            if (item != null && normalizeItemName(item.name).contains(needle)) total += Math.max(0, item.quantity);
+            if (item != null && ItemNames.normalize(item.name).contains(needle)) total += Math.max(0, item.quantity);
         }
         return total;
     }
@@ -2203,26 +2066,9 @@ public class IronAssistantPlugin extends Plugin
         long total = 0;
         for (com.ironassistant.model.ItemStackSnapshot item : items)
         {
-            if (item != null && normalizeItemName(item.name).equals(target)) total += Math.max(0, item.quantity);
+            if (item != null && ItemNames.normalize(item.name).equals(target)) total += Math.max(0, item.quantity);
         }
         return (int)Math.min(Integer.MAX_VALUE, total);
-    }
-
-    private static String normalizeItemName(String value)
-    {
-        return value == null ? "" : value.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
-    }
-
-    private static boolean matchesAnyItemMatcher(List<String> matchers, String itemName)
-    {
-        String item = normalizeItemName(itemName);
-        if (item.isEmpty() || matchers == null) return false;
-        for (String matcher : matchers)
-        {
-            String m = normalizeItemName(matcher);
-            if (!m.isEmpty() && item.contains(m)) return true;
-        }
-        return false;
     }
 
     private static String saplingNameForSeed(String seed)
@@ -2319,13 +2165,11 @@ public class IronAssistantPlugin extends Plugin
         taskDisplayOrder = Collections.emptyList();
         excludedFarmingPatchKeys = Collections.emptySet();
         farmingAccessProfile = null;
-        gearUpgradeHighlightActive = false;
-        highlightedGear = Collections.emptyList();
         farmingIntegrationService.resetContract();
         cancelBirdhouseNotification();
         lastBirdhouseAlert = 0L;
         questItemPlan = QuestItemPlan.empty("Log in to scan this account's quest items.");
-        // Account loading must not clear a route from another plugin when Gamerstay Companion has no focus.
+        // Account loading must not clear a route from another plugin when Gamerstay Assistant has no focus.
         clearGuidance(taskDestination != null || activeFarmingDestination != null || activeWorldMapPoint != null);
         SwingUtilities.invokeLater(() ->
         {
@@ -2374,16 +2218,10 @@ public class IronAssistantPlugin extends Plugin
         scheduleBirdhouseNotification(false);
         bankCache = null;
         groupStorageCache = null;
-        activeTask = null;
-        activeMethod = null;
         clearGuidanceInternal(false);
         questItemPlan = QuestItemPlan.empty("Press Refresh quest items to scan this account.");
-        questNeededHighlightActive = false;
-        questNeededHighlightIds = Collections.emptySet();
-        questNeededHighlightNames = Collections.emptyList();
-        bankJunkHighlightActive = false;
-        bankJunkHighlightIds = Collections.emptySet();
-        bankJunkHighlightNames = Collections.emptyList();
+        questNeeded = ItemHighlights.Quest.OFF;
+        bankJunk = ItemHighlights.Quest.OFF;
         updatePanelQuestItems();
         queueStorage("login/" + generation, () ->
         {
@@ -3008,7 +2846,7 @@ public class IronAssistantPlugin extends Plugin
             if (expiredTitle != null)
             {
                 setPanelStatus("Session time reached: " + expiredTitle + ". Finish when ready or add 5 minutes.");
-                if (config.sessionTimeAlert()) notifier.notify("Gamerstay Companion: time budget reached for " + expiredTitle + ".");
+                if (config.sessionTimeAlert()) notifier.notify("Gamerstay Assistant: time budget reached for " + expiredTitle + ".");
             }
             if (refreshPanel || expiredTitle != null)
             {
@@ -3263,7 +3101,7 @@ public class IronAssistantPlugin extends Plugin
         if (reservation == null || reservation.patch == null || reservation.recommendation == null)
         {
             return "Crop: " + contractName + " • Target: Farming Guild " + type
-                + "\nNext: Visit the Farming Guild so RuneLite can refresh the contract patch. Gamerstay Companion will not guess an unverified exact tile.";
+                + "\nNext: Visit the Farming Guild so RuneLite can refresh the contract patch. Gamerstay Assistant will not guess an unverified exact tile.";
         }
 
         FarmingPatchSnapshot patch = reservation.patch;
@@ -3335,7 +3173,7 @@ public class IronAssistantPlugin extends Plugin
         }
 
         guideToFarmingContractArea("Active Farming Contract: " + contractName
-            + ". Gamerstay Companion could not safely identify an exact contract-patch route, so it is routing to the Farming Guild contract area instead of guessing.");
+            + ". Gamerstay Assistant could not safely identify an exact contract-patch route, so it is routing to the Farming Guild contract area instead of guessing.");
     }
 
     private List<FarmingPatchSnapshot> getAllFarmingPatchSnapshots()
@@ -3590,7 +3428,7 @@ public class IronAssistantPlugin extends Plugin
         updatePanelFarming();
         setPanelStatus(farmingIntegrationService.isTimeTrackingActive()
             ? "Farming patches updated from RuneLite Time Tracking."
-            : "Showing the last Farming data Gamerstay Companion saved. Enable RuneLite Time Tracking for live updates.");
+            : "Showing the last Farming data Gamerstay Assistant saved. Enable RuneLite Time Tracking for live updates.");
     }
 
     private void updatePanelFarming()
@@ -3737,7 +3575,7 @@ public class IronAssistantPlugin extends Plugin
                 {
                     continue;
                 }
-                remaining.put(normalizeItemName(item), available - quantity);
+                remaining.put(ItemNames.normalize(item), available - quantity);
                 chosen = new FarmingPlantingAssignment(patch.getTab(), patch.getTitle(), item,
                     option.getCropName(), quantity, true, false);
                 break;
@@ -3760,14 +3598,14 @@ public class IronAssistantPlugin extends Plugin
     private int plantingStockRemaining(Map<String, Integer> remaining, String item,
                                        String reservedItem, int reservedQuantity, Map<String,Integer> stock)
     {
-        String key = normalizeItemName(item);
+        String key = ItemNames.normalize(item);
         Integer cached = remaining.get(key);
         if (cached != null)
         {
             return cached;
         }
         int available = stock.getOrDefault(key,0);
-        if (!key.isEmpty() && key.equals(normalizeItemName(reservedItem)))
+        if (!key.isEmpty() && key.equals(ItemNames.normalize(reservedItem)))
         {
             available = Math.max(0, available - reservedQuantity);
         }
@@ -3840,7 +3678,7 @@ public class IronAssistantPlugin extends Plugin
             catch (RuntimeException ex)
             {
                 log.debug("NER lookup hand-off failed", ex);
-                setPanelStatus("NER is active, but Gamerstay Companion could not open " + itemName + ".");
+                setPanelStatus("NER is active, but Gamerstay Assistant could not open " + itemName + ".");
             }
         });
     }
@@ -3930,8 +3768,6 @@ public class IronAssistantPlugin extends Plugin
         farmingPrepFocusActive=false;
         farmingPrepMatchers=Collections.emptyList();
         clearGuidanceInternal(true);
-        activeTask = null;
-        activeMethod = null;
         activeFarmingRun = new FarmingRunState(preset, includeEmpty, route, 0, System.currentTimeMillis()).depart(count,payments);
         farmingRouteCheckQueued = false;
         lastFarmingRoutePollAtMillis = 0L;
@@ -4276,7 +4112,7 @@ public class IronAssistantPlugin extends Plugin
             updateWorldMapMarker(destination, label, "Smart Farming");
             if (!config.useShortestPath())
             {
-                setPanelStatus(reason + ": stop " + number + "/" + total + " is " + label + ". Shortest Path is turned off in Gamerstay Companion settings.");
+                setPanelStatus(reason + ": stop " + number + "/" + total + " is " + label + ". Shortest Path is turned off in Gamerstay Assistant settings.");
                 return;
             }
 
@@ -4287,13 +4123,13 @@ public class IronAssistantPlugin extends Plugin
                 data.put("target", destination);
                 eventBus.post(new PluginMessage(SHORTEST_PATH_NAMESPACE, SHORTEST_PATH_PATH, data));
                 setPanelStatus(shortestPathActive
-                    ? "Stop " + number + "/" + total + ": routing to " + label + ". Gamerstay Companion waits until you handle this patch before moving on."
+                    ? "Stop " + number + "/" + total + ": routing to " + label + ". Gamerstay Assistant waits until you handle this patch before moving on."
                     : "Patch marked on the map, but Shortest Path is not active.");
             }
             catch (RuntimeException ex)
             {
                 log.debug("Smart Farming Shortest Path hand-off failed", ex);
-                setPanelStatus("Patch marked on the map, but Gamerstay Companion could not send it to Shortest Path.");
+                setPanelStatus("Patch marked on the map, but Gamerstay Assistant could not send it to Shortest Path.");
             }
         });
     }
@@ -4308,8 +4144,6 @@ public class IronAssistantPlugin extends Plugin
         activeFarmingPlantingAssignments = Collections.emptyList();
         activeFarmingPatchConfirmationStatus = "";
         activeFarmingCompostStatus = "";
-        activeTask = null;
-        activeMethod = null;
         activeFarmingDestination = FARMING_GUILD_CONTRACT_AREA;
         final String label = "Farming Guild contract area";
 
@@ -4318,7 +4152,7 @@ public class IronAssistantPlugin extends Plugin
             updateWorldMapMarker(FARMING_GUILD_CONTRACT_AREA, label, "Farming Contract");
             if (!config.useShortestPath())
             {
-                setPanelStatus(message + " The destination is marked on the map; Shortest Path is turned off in Gamerstay Companion settings.");
+                setPanelStatus(message + " The destination is marked on the map; Shortest Path is turned off in Gamerstay Assistant settings.");
                 return;
             }
             try
@@ -4333,7 +4167,7 @@ public class IronAssistantPlugin extends Plugin
             catch (RuntimeException ex)
             {
                 log.debug("Farming Contract Shortest Path hand-off failed", ex);
-                setPanelStatus(message + " The destination is marked, but Gamerstay Companion could not send it to Shortest Path.");
+                setPanelStatus(message + " The destination is marked, but Gamerstay Assistant could not send it to Shortest Path.");
             }
         });
     }
@@ -4354,8 +4188,6 @@ public class IronAssistantPlugin extends Plugin
         activeFarmingPlantingAssignments = Collections.emptyList();
         activeFarmingPatchConfirmationStatus = "";
         activeFarmingCompostStatus = "";
-        activeTask = null;
-        activeMethod = null;
         activeFarmingDestination = patch.getDestination();
         final WorldPoint destination = patch.getDestination();
         final String label = patch.getTitle() + " farming patch";
@@ -4366,7 +4198,7 @@ public class IronAssistantPlugin extends Plugin
             updateWorldMapMarker(destination, label, "Smart Farming");
             if (!config.useShortestPath())
             {
-                setPanelStatus("Patch marked on the map: " + label + ". Shortest Path is turned off in Gamerstay Companion settings.");
+                setPanelStatus("Patch marked on the map: " + label + ". Shortest Path is turned off in Gamerstay Assistant settings.");
                 return;
             }
             try
@@ -4381,7 +4213,7 @@ public class IronAssistantPlugin extends Plugin
             catch (RuntimeException ex)
             {
                 log.debug("Smart Farming Shortest Path hand-off failed", ex);
-                setPanelStatus("Patch marked on the map, but Gamerstay Companion could not send it to Shortest Path.");
+                setPanelStatus("Patch marked on the map, but Gamerstay Assistant could not send it to Shortest Path.");
             }
         });
     }
@@ -4429,7 +4261,7 @@ public class IronAssistantPlugin extends Plugin
         }
 
         WorldMapPoint point = new WorldMapPoint(destination, createMapMarker());
-        point.setTooltip("Gamerstay Companion: " + taskTitle);
+        point.setTooltip("Gamerstay Assistant: " + taskTitle);
         point.setName(destinationLabel == null ? taskTitle : destinationLabel);
         point.setSnapToEdge(true);
         point.setJumpOnClick(true);
@@ -4507,7 +4339,7 @@ public class IronAssistantPlugin extends Plugin
         updatePanelTimers();
         if (config.birdhouseReadyAlert())
         {
-            notifier.notify("Gamerstay Companion: birdhouses ready on Fossil Island.");
+            notifier.notify("Gamerstay Assistant: birdhouses ready on Fossil Island.");
             setPanelStatus("Birdhouses ready. Time for a Fossil Island run.");
         }
     }

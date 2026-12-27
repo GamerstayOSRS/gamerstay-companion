@@ -4,7 +4,7 @@ package com.ironassistant.routines;
  * Bank-aware planting advice for a Farming patch.
  *
  * The recommendation intentionally keeps two ideas separate:
- * - preferred: the crop Gamerstay Companion would ideally choose for the account;
+ * - preferred: the crop Gamerstay Assistant would ideally choose for the account;
  * - best available: the strongest sensible unlocked option currently detected
  *   in inventory, bank, or Group Storage.
  */

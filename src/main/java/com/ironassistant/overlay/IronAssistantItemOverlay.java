@@ -8,11 +8,10 @@ import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import net.runelite.api.widgets.WidgetItem;
-import net.runelite.client.game.ItemManager;
 import net.runelite.client.ui.overlay.WidgetItemOverlay;
 
 /**
- * Item marker overlay for ordinary Gamerstay Companion focus plus quest-needed items.
+ * Item marker overlay for ordinary Gamerstay Assistant focus plus quest-needed items.
  * Quest-needed items are intentionally visually distinct from task/farming focus.
  */
 public class IronAssistantItemOverlay extends WidgetItemOverlay
@@ -24,12 +23,11 @@ public class IronAssistantItemOverlay extends WidgetItemOverlay
     private static final Color NEEDED_CHECK = new Color(132, 255, 151, 250);
 
     private final IronAssistantPlugin plugin;
-    private final ItemManager itemManager;
+    private static final BasicStroke OUTLINE = new BasicStroke(2f);
 
-    public IronAssistantItemOverlay(IronAssistantPlugin plugin, ItemManager itemManager)
+    public IronAssistantItemOverlay(IronAssistantPlugin plugin)
     {
         this.plugin = plugin;
-        this.itemManager = itemManager;
         showOnInventory();
         showOnBank();
         showOnEquipment();
@@ -38,13 +36,9 @@ public class IronAssistantItemOverlay extends WidgetItemOverlay
     @Override
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem widgetItem)
     {
-        String itemName = itemManager.getItemComposition(itemId).getMembersName();
-        boolean needed = plugin.shouldMarkQuestNeeded(itemId, itemName);
-        boolean focused = plugin.shouldHighlightItem(itemId, itemName);
-        if (!needed && !focused)
-        {
-            return;
-        }
+        IronAssistantPlugin.ItemMarker marker = plugin.itemMarker(itemId);
+        if (marker == IronAssistantPlugin.ItemMarker.NONE) return;
+        boolean needed = marker == IronAssistantPlugin.ItemMarker.NEEDED;
 
         Rectangle bounds = widgetItem.getCanvasBounds();
         if (bounds == null)
@@ -58,7 +52,7 @@ public class IronAssistantItemOverlay extends WidgetItemOverlay
         graphics.setColor(fill);
         graphics.fillRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, 6, 6);
         graphics.setColor(border);
-        graphics.setStroke(new BasicStroke(2f));
+        graphics.setStroke(OUTLINE);
         graphics.drawRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, 6, 6);
 
         if (needed)

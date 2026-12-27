@@ -134,7 +134,7 @@ final class RoadmapCatalog
         level(n, Skill.CRAFTING, 32, false);
         level(n, Skill.MAGIC, 33, false);
         level(n, Skill.STRENGTH, 40, false);
-        n.combat.add("Able to survive 5 hits from Vanstrom Klause (level 169) or use Protect from Melee to negate all his damage.");
+        n.combat.add("Survive 5 hits from Vanstrom Klause (level 169).");
         n = add(nodes, "DEATH_PLATEAU");
         n = add(nodes, "DEATH_TO_THE_DORGESHUUN");
         deps(n, "THE_LOST_TRIBE");

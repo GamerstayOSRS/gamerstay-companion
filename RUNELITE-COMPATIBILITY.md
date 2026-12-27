@@ -1,6 +1,6 @@
 # RuneLite compatibility
 
-The development launcher uses `latest.release`. The v0.30.0-RC5 local compatibility target is RuneLite **1.13.10**, JDK **11** and Gradle **8.10**. [Build checks](CONTRIBUTING.md) exercise the plugin loader, sidebar and resources headlessly. Live account behavior and Windows launcher startup need separate checks.
+The development launcher uses `latest.release`. The v0.30.0-RC6 local compatibility target is RuneLite **1.13.10**, JDK **11** and Gradle **8.10**. [Build checks](CONTRIBUTING.md) exercise the plugin loader, sidebar and resources headlessly. Live account behavior and Windows launcher startup need separate checks.
 
 ## Keeping startup independent
 

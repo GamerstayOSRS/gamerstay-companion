@@ -7,7 +7,7 @@ import net.runelite.client.config.ConfigManager;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Keeps lightweight Gamerstay Companion routine timers. Birdhouse planting is read
+ * Keeps lightweight Gamerstay Assistant routine timers. Birdhouse planting is read
  * from RuneLite's default Time Tracking configuration. Farming timers are
  * explicit one-click timers so we do not guess patch/crop state.
  */

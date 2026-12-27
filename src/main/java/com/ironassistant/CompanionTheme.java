@@ -8,7 +8,7 @@ import javax.swing.plaf.basic.BasicTabbedPaneUI;
 /** Local styles only: never change the client look and feel or other plugins. */
 final class CompanionTheme
 {
-    static final String VERSION = "0.30.0-RC5";
+    static final String VERSION = "0.30.0-RC6";
     static final Color BASE = new Color(0x141B23), SECTION = new Color(0x1A242F),
         CARD = new Color(0x202D39), EDGE = new Color(0x374654), CONTROL = new Color(0x2A3948),
         TEXT = new Color(0xF2F6F8), MUTED = new Color(0xB2C3D0), ACTIVE = new Color(0x183C40),
@@ -155,9 +155,22 @@ final class CompanionTheme
         top.setOpaque(false);
         ImageIcon mascot = new ImageIcon(net.runelite.client.util.ImageUtil.resizeImage(
             net.runelite.client.util.ImageUtil.loadImageResource(IronAssistantPanel.class,"gamerstay-icon.png"),22,22));
-        JLabel wordmark = new JLabel("Gamerstay", mascot, JLabel.LEFT);
-        wordmark.setFont(TITLE);
-        wordmark.setForeground(TEXT);
+        // Keep room for the character name in the narrow sidebar.
+        JLabel title = new JLabel("Gamerstay");
+        title.setFont(TITLE);
+        title.setForeground(TEXT);
+        JLabel subtitle = new JLabel("ASSISTANT");
+        subtitle.setFont(LABEL.deriveFont(10f));
+        subtitle.setForeground(MINT);
+        JPanel name = new JPanel(new GridLayout(2, 1));
+        name.setOpaque(false);
+        name.add(title);
+        name.add(subtitle);
+        JPanel wordmark = new JPanel(new BorderLayout(5, 0));
+        wordmark.setOpaque(false);
+        wordmark.add(new JLabel(mascot), BorderLayout.WEST);
+        wordmark.add(name);
+        wordmark.getAccessibleContext().setAccessibleName("Gamerstay Assistant");
         account.setForeground(MUTED);
         account.setFont(BODY);
         account.setHorizontalAlignment(JLabel.RIGHT);

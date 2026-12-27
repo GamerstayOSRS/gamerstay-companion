@@ -216,7 +216,7 @@ public class FarmingPlantingRecommendationService
                 // If this same crop is needed for an active Farming Contract,
                 // keep one planting's worth in reserve at non-Guild patches.
                 // This prevents an earlier herb stop from consuming the only
-                // seed Gamerstay Companion just told the player to save for the Guild.
+                // seed Gamerstay Assistant just told the player to save for the Guild.
                 if (contractCandidate != null && candidate == contractCandidate)
                 {
                     available = Math.max(0, available - contractCandidate.seedsPerPatch);
@@ -426,7 +426,7 @@ public class FarmingPlantingRecommendationService
         if (tab == Tab.SPECIAL)
         {
             String where = patch == null || patch.getTitle() == null ? "this Special patch" : patch.getTitle();
-            return "Gamerstay Companion cannot identify the exact Special patch at " + where
+            return "Gamerstay Assistant cannot identify the exact Special patch at " + where
                 + " while it is empty or unknown. Check the patch, NER, or the Wiki before choosing a seed.";
         }
         return "No planting suggestion is available for this patch type yet.";

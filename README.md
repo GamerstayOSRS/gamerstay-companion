@@ -1,8 +1,8 @@
-# ![Gamerstay helmet](icon.png) Gamerstay Companion
+# ![Gamerstay helmet](icon.png) Gamerstay Assistant
 
-**What can I do with the time and supplies I have?** Gamerstay Companion suggests a goal, shows what your character already has, and keeps the next step in the RuneLite sidebar. It works for regular accounts, Ironmen and Group Ironmen.
+**What can I do with the time and supplies I have?** Gamerstay Assistant suggests a goal, shows what your character already has, and keeps the next step in the RuneLite sidebar. It works for regular accounts, Ironmen and Group Ironmen.
 
-**v0.30.0-RC5 · Release candidate · Not yet listed on the Plugin Hub**
+**v0.30.0-RC6 · Release candidate · Not yet listed on the Plugin Hub**
 
 [Release checks and data access](RELEASE-REVIEW.md) · [How recommendations work](RECOMMENDATIONS.md)
 
@@ -16,7 +16,9 @@
 
 **Plan → More** opens Supplies, Profit tracker, Refresh account and Clear focus. Each task has a **•••** menu for its available shortcuts. Find both build numbers under **Data → Storage**.
 
-![The five tabs, live Slayer stats, and Gear and routes](previews/sidebar-225px.png)
+![Gamerstay Assistant showing recommendations, a quest roadmap, a weapon goal and Slayer loot](previews/sidebar-225px.png)
+
+These examples use simulated characters and drops.
 
 [Wide sidebar preview](previews/sidebar-340px.png) · [Feature guide](FEATURES.md)
 
@@ -36,7 +38,7 @@ Enable **Time Tracking** for patch observations and **Slayer** for assignment de
 
 Use JDK 11 and the included Gradle wrapper. From this folder run `./gradlew run` on macOS/Linux or `.\gradlew.bat run` in Windows PowerShell. For Jagex Accounts use [RuneLite's developer sign-in panel](JAGEX-ACCOUNT-LOGIN.md). The separate Windows test ZIP also includes a double-click launcher.
 
-**Upgrading from RC1–RC4, v0.29, v0.28 or v0.27:** Your settings, task order and farming exclusions use the same keys and files. No migration is necessary.
+**Upgrading from RC1–RC5, v0.29, v0.28 or v0.27:** The new name is shown in RuneLite. Your settings, task order and farming exclusions use the same keys and files. No migration is necessary.
 
 **Coming directly from v0.26:** Before rearranging tasks or changing locations, use **Data → Storage → Import preferences**. Choose the appropriate character folder under `%USERPROFILE%\.runelite\iron-assistant`. Import `task_order.json` and `farming_locations.json` separately if present. Character folders use lowercase and underscores for spaces. Open your bank and optional Group Storage once to rebuild counts. Existing choices and old files are kept.
 

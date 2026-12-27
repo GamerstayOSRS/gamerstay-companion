@@ -1,6 +1,6 @@
 package com.ironassistant.routines;
 
-/** One unlocked planting option ordered by Gamerstay Companion's utility preference. */
+/** One unlocked planting option ordered by Gamerstay Assistant's utility preference. */
 public final class FarmingPlantingOption
 {
     private final String seedName;

@@ -5,7 +5,7 @@ The bundled catalogue contains **208 quest and subquest entries** and **278 dire
 
 Requirement facts were reviewed from [Quest Helper](https://github.com/Zoinkwiz/quest-helper), commit `75b623a6bc14237831fddc10b44765c0910a4eb0`, on 2026-09-26. The relevant sources are `QuestHelperQuest`, each helper's `getGeneralRequirements`, declared skill/access requirements and combat summaries. Quest Helper's redistribution notice is included in `licenses/quest-helper-LICENSE`.
 
-The final data is explicit Java in `roadmap/RoadmapCatalog.java`; the plugin never downloads data or loads Quest Helper classes for this feature. It works with Quest Helper disabled. This keeps the new feature independent of the [Plugin Hub restriction on reflection](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features#forbidden-language-features). Older integrations elsewhere in Gamerstay Companion still require their own submission review.
+The final data is explicit Java in `roadmap/RoadmapCatalog.java`; the plugin never downloads data or loads Quest Helper classes for this feature. It works with Quest Helper disabled. This keeps the new feature independent of the [Plugin Hub restriction on reflection](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features#forbidden-language-features). Older integrations elsewhere in Gamerstay Assistant still require their own submission review.
 
 ## How a plan is calculated
 - Walk unfinished prerequisite branches in dependency order for each selected goal. Shared prerequisites appear once and retain all associated goals.

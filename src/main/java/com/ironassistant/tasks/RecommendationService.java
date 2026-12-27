@@ -2,7 +2,7 @@ package com.ironassistant.tasks;
 
 import com.ironassistant.model.AccountSnapshot;
 import com.ironassistant.roadmap.AccountQuestGoals;
-import com.ironassistant.model.ContainerSnapshot;
+import com.ironassistant.model.ItemNames;
 import com.ironassistant.model.ItemStackSnapshot;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -51,12 +51,22 @@ public class RecommendationService
         boolean farmingRunsUnlocked = farming >= 9;
         boolean farmingContractsUnlocked = farming >= 45;
 
-        if (farming > 0 && farming < 45)
+        boolean planTrees = farming > 0 && farming < 45;
+        boolean planPrayer = prayer > 0 && prayer < 70;
+        boolean planHouse = construction > 0 && construction < 50;
+        GoalSupplies stock = new GoalSupplies();
+        if (planTrees || planPrayer || planHouse)
         {
-            long willow = count(snapshot, "willow seed") + count(snapshot, "willow sapling");
-            long curry = count(snapshot, "curry tree seed") + count(snapshot, "curry sapling");
-            long teak = count(snapshot, "teak seed") + count(snapshot, "teak sapling");
-            String supplies = "You have " + willow + " willow, " + curry + " curry and " + teak + " teak seeds/saplings.";
+            stock.add(snapshot.inventory);
+            stock.add(snapshot.equipment);
+            if (snapshot.bank != null) stock.add(snapshot.bank.items);
+            if (snapshot.groupStorage != null) stock.add(snapshot.groupStorage.items);
+        }
+
+        if (planTrees)
+        {
+            String supplies = "You have " + stock.willow + " willow, " + stock.curry + " curry and "
+                + stock.teak + " teak seeds/saplings.";
 
             TaskMethod trees = TaskMethod.builder("trees", "Tree runs - easiest / passive")
                 .summary("Plant trees, leave them to grow, then come back later for a large Farming XP drop. This is the lowest-effort way to finish 45 if you are not in a hurry.")
@@ -216,14 +226,11 @@ public class RecommendationService
                 .build());
         }
 
-        if (prayer > 0 && prayer < 70)
+        if (planPrayer)
         {
-            long shards = count(snapshot, "blessed bone shards");
-            long dragonBones = count(snapshot, "dragon bones");
-
             TaskMethod shardsMethod = TaskMethod.builder("shards", "Use blessed bone shards")
-                .summary("You already have a large stack of blessed bone shards. Convert them into Prayer XP through the Varlamore shard offering method when you want to cash in part of the banked XP.")
-                .goodFor("Best use of the large shard stack already sitting in your bank.")
+                .summary("Collect blessed bone shards and offer them in Varlamore for Prayer XP.")
+                .goodFor("A way to use shards gathered while training other skills.")
                 .wiki(WIKI + "Blessed_bone_shards")
                 .steps(
                     "Withdraw a manageable amount of blessed bone shards and the required offering supplies for the Libation Bowl method.",
@@ -236,7 +243,7 @@ public class RecommendationService
                 .build();
 
             TaskMethod dragonMethod = TaskMethod.builder("dragon_bones", "Use banked dragon bones")
-                .summary("Your dragon bones are another chunk of stored Prayer XP. Use a safe method when you want predictable progress, or keep banking them for a larger session later.")
+                .summary("Save dragon bones for Prayer training. Use a safe method when you want predictable progress, or keep banking them for a larger session later.")
                 .goodFor("Good when you want a straightforward Prayer session without learning a new combat grind.")
                 .wiki(WIKI + "Prayer_training")
                 .steps(
@@ -263,8 +270,8 @@ public class RecommendationService
                 .build();
 
             tasks.add(TaskRecommendation.builder("prayer_70", "Build toward 70 Prayer", TaskCategory.SKILLING)
-                .summary("70 Prayer is your long-term target for Piety. You have " + shards + " blessed bone shards and " + dragonBones + " dragon bones banked.")
-                .whyNow("Your melee stats are already strong enough that Piety will eventually be a very noticeable upgrade.")
+                .summary("70 Prayer is your long-term target for Piety. Tracked supplies: " + stock.shards + " blessed bone shards and " + stock.dragonBones + " dragon bones.")
+                .whyNow("Piety improves melee accuracy, damage and defence once you meet its other requirements.")
                 .payoff("70 Prayer is part of unlocking Piety after the relevant quest requirement.")
                 .wiki(WIKI + "Prayer_training")
                 .priority(TaskPriority.MEDIUM)
@@ -278,9 +285,8 @@ public class RecommendationService
                 .build());
         }
 
-        if (construction > 0 && construction < 50)
+        if (planHouse)
         {
-            long oakPlanks = count(snapshot, "oak plank");
             TaskMethod larders = TaskMethod.builder("oak_larders", "Oak larders - simple XP")
                 .summary("Build and remove oak larders repeatedly in your POH using oak planks. It is simple, fast and resource-heavy.")
                 .goodFor("Best if you already have enough oak planks and want the level quickly.")
@@ -310,7 +316,7 @@ public class RecommendationService
                 .build();
 
             tasks.add(TaskRecommendation.builder("construction_50", "Reach 50 Construction", TaskCategory.SKILLING)
-                .summary("Raise your POH from 40 to 50 Construction. You have about " + oakPlanks + " oak planks in your bank.")
+                .summary("Train Construction from " + construction + " to 50. Tracked supplies: " + stock.oakPlanks + " oak planks.")
                 .whyNow("Construction gradually turns your house into a transport and restoration hub. 50 is a useful near-term breakpoint without committing to a huge grind.")
                 .payoff("More useful POH rooms/furniture and a better base for later teleport/restoration upgrades.")
                 .wiki(WIKI + "Construction_training")
@@ -494,73 +500,29 @@ public class RecommendationService
                     .wiki(WIKI + "The_Gauntlet/Strategies").build()).build());
     }
 
-    public long count(AccountSnapshot snapshot, String matcher)
+    // Only valid for this recommendation pass. Never reuse counts across scans or profiles.
+    private static final class GoalSupplies
     {
-        String needle = normalize(matcher);
-        long total = 0;
-        total += countList(snapshot.inventory, needle);
-        total += countList(snapshot.equipment, needle);
-        total += countContainer(snapshot.bank, needle);
-        total += countContainer(snapshot.groupStorage, needle);
-        return total;
-    }
+        long willow, curry, teak, shards, dragonBones, oakPlanks;
 
-    public boolean matchesItem(TaskRecommendation task, TaskMethod method, String itemName)
-    {
-        if (task == null || itemName == null)
+        void add(List<ItemStackSnapshot> items)
         {
-            return false;
-        }
-        String normalized = normalize(itemName);
-        if (matchesAny(task.getItemMatchers(), normalized))
-        {
-            return true;
-        }
-        return method != null && matchesAny(method.getItemMatchers(), normalized);
-    }
-
-    public boolean matchesItem(TaskRecommendation task, String itemName)
-    {
-        return matchesItem(task, null, itemName);
-    }
-
-    private boolean matchesAny(List<String> matchers, String normalizedItemName)
-    {
-        for (String matcher : matchers)
-        {
-            if (normalizedItemName.contains(normalize(matcher)))
+            if (items == null) return;
+            for (ItemStackSnapshot item : items)
             {
-                return true;
+                if (item == null || item.name == null || item.quantity <= 0) continue;
+                // Match the whole name: babydragon bones and superior dragon bones are separate items.
+                switch (ItemNames.normalize(item.name))
+                {
+                    case "willow seed": case "willow sapling": willow += item.quantity; break;
+                    case "curry tree seed": case "curry sapling": curry += item.quantity; break;
+                    case "teak seed": case "teak sapling": teak += item.quantity; break;
+                    case "blessed bone shards": shards += item.quantity; break;
+                    case "dragon bones": dragonBones += item.quantity; break;
+                    case "oak plank": oakPlanks += item.quantity; break;
+                }
             }
         }
-        return false;
-    }
-
-    private long countContainer(ContainerSnapshot container, String needle)
-    {
-        return container == null ? 0 : countList(container.items, needle);
-    }
-
-    private long countList(List<ItemStackSnapshot> items, String needle)
-    {
-        if (items == null)
-        {
-            return 0;
-        }
-        long total = 0;
-        for (ItemStackSnapshot item : items)
-        {
-            if (item != null && item.name != null && normalize(item.name).contains(needle))
-            {
-                total += item.quantity;
-            }
-        }
-        return total;
-    }
-
-    private static String normalize(String value)
-    {
-        return value.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
     }
 
     private static int level(AccountSnapshot snapshot, String key)

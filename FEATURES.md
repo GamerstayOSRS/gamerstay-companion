@@ -1,4 +1,4 @@
-# Gamerstay Companion feature guide
+# Gamerstay Assistant feature guide
 
 ## Sidebar and Slayer
 
@@ -149,12 +149,12 @@ For the fullest experience, enable/install:
 - **Quest Helper** — optional walkthroughs; neither Roadmap nor Quest Items needs it
 - **Not Enough Runes (NER)** — optional item/recipe/use lookup integrations
 
-Gamerstay Companion does not try to replace those plugins. It uses their strengths and adds Ironman-specific account planning around them.
+Gamerstay Assistant does not try to replace those plugins. It uses their strengths and adds Ironman-specific account planning around them.
 
 ## Fair play and privacy
-Gamerstay Companion reads, analyzes, recommends, highlights, routes, tracks, and notifies. It does **not** click, move, attack, switch prayers, equip, withdraw, plant, harvest, type, drop, destroy, or otherwise perform gameplay input for the player.
+Gamerstay Assistant reads, analyzes, recommends, highlights, routes, tracks, and notifies. It does **not** click, move, attack, switch prayers, equip, withdraw, plant, harvest, type, drop, destroy, or otherwise perform gameplay input for the player.
 
-There is no custom Gamerstay Companion server. Account snapshots stay in memory. Bank and Group Storage scans, daily completions, task order and farming exclusions use separate character folders in RuneLite's plugin data directory. **Refresh boss KC** is off by default. If enabled, it uses your character name to query official Hiscores through RuneLite on login and plan refresh. The roadmap goals, Slayer target choices, hunt history, progress journal, profit ledger, session, saved production batches and supply plans use RuneLite's per-character profile settings and follow RuneLite's own configuration-sync behavior if you use that service. The plugin does not send plans to teammates.
+There is no custom Gamerstay Assistant server. Account snapshots stay in memory. Bank and Group Storage scans, daily completions, task order and farming exclusions use separate character folders in RuneLite's plugin data directory. **Refresh boss KC** is off by default. If enabled, it uses your character name to query official Hiscores through RuneLite on login and plan refresh. The roadmap goals, Slayer target choices, hunt history, progress journal, profit ledger, session, saved production batches and supply plans use RuneLite's per-character profile settings and follow RuneLite's own configuration-sync behavior if you use that service. The plugin does not send plans to teammates.
 
 ## Recommendation limits
 Slayer rankings are estimates, not a DPS simulation. Choose the representative target variant you intend to fight; bosses, superiors and unlisted variants can differ. Weakness percentages apply to matching elemental spells, not to a staff's name, Ancient ice spells, Iban Blast or powered spells. Rune counts use observed loose runes in inventory/equipment and the last bank scan; rune pouch contents, tome pages, Group Storage and charges are excluded. Autocast support, membership, unknown item requirements, special sets and unusual weapon effects still need checking. Missing audited ammunition or unsupported/unfunded spell setups cannot win over a complete alternative. See **COMBAT-DATA.md**.

@@ -217,6 +217,11 @@ public class PlanningAccountLifecycleTest
         plugin.updateGearHighlightStyle(com.ironassistant.gear.GearStyle.MAGIC);
         assertFalse(plugin.shouldHighlightItem("Rune crossbow"));
         assertFalse(plugin.isGearUpgradeHighlightActive());
+        plugin.toggleGearUpgradeHighlights(com.ironassistant.gear.GearStyle.RANGED);
+        assertTrue(plugin.isGearUpgradeHighlightActive());
+        plugin.clearGuidance();
+        assertFalse(plugin.isGearUpgradeHighlightActive());
+        assertFalse(plugin.shouldHighlightItem("Rune crossbow"));
     }
 
     @Test public void slayerRouteAndItemHighlightsAreIndependent() throws Exception
@@ -377,14 +382,82 @@ public class PlanningAccountLifecycleTest
         put("questItemPlan", plan);
         when(((IronAssistantConfig)get("config")).highlightTaskItems()).thenReturn(true);
         plugin.toggleQuestNeededHighlights();
-        assertTrue(plugin.shouldMarkQuestNeeded(4615, "Letter"));
-        assertFalse(plugin.shouldMarkQuestNeeded(12345, "Letter"));
-        assertFalse(plugin.shouldMarkQuestNeeded(12345, "Invitation letter"));
+        var manager = mock(net.runelite.client.game.ItemManager.class);
+        put("itemManager", manager);
+        assertEquals(IronAssistantPlugin.ItemMarker.NEEDED, plugin.itemMarker(4615));
+        assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(12345));
+        verifyNoInteractions(manager);
+    }
+
+    @Test public void bankOverlaySkipsIdleLookupsAndRespectsQuestPriorityAndClearFocus() throws Exception
+    {
+        var settings = (IronAssistantConfig)get("config");
+        when(settings.highlightTaskItems()).thenReturn(true);
+        var manager = mock(net.runelite.client.game.ItemManager.class);
+        put("itemManager", manager);
+        for (int id = 1; id <= 1000; id++)
+        {
+            assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(id));
+            assertFalse(plugin.shouldMarkBankJunk(id));
+        }
+        verifyNoInteractions(manager);
+        var keep = new com.ironassistant.questitems.QuestItemAdvice(
+            com.ironassistant.questitems.QuestItemAdviceType.KEEP, "Letter", 1, 1,
+            List.of(4615), List.of("The Golem"), "Keep", "Test", null);
+        var junk = new com.ironassistant.questitems.QuestItemAdvice(
+            com.ironassistant.questitems.QuestItemAdviceType.NO_KNOWN_USE, "Old key", 1, 1,
+            List.of(), List.of(), "Review", "Test", null);
+        put("questItemPlan", new QuestItemPlan(true, "Test", List.of(), List.of(keep), List.of(),
+            List.of(), List.of(), List.of(junk), List.of(), List.of(), 1));
+        plugin.toggleQuestNeededHighlights();
+        plugin.toggleBankJunkHighlights();
+        plugin.toggleFocusTask(TaskRecommendation.builder("letter", "Letters", TaskCategory.PVM).items("letter").build(), null);
+        assertEquals(IronAssistantPlugin.ItemMarker.NEEDED, plugin.itemMarker(4615));
+        verifyNoInteractions(manager);
+        var item = mock(net.runelite.api.ItemComposition.class);
+        when(manager.getItemComposition(1234)).thenReturn(item);
+        when(item.getMembersName()).thenReturn(" Old KEY ");
+        assertTrue(plugin.shouldMarkBankJunk(1234));
+        when(item.getMembersName()).thenReturn("Old key ring");
+        assertFalse(plugin.shouldMarkBankJunk(1234));
+        when(item.getMembersName()).thenReturn("Letter");
+        assertEquals(IronAssistantPlugin.ItemMarker.FOCUS, plugin.itemMarker(1234));
+        clearInvocations(manager);
+        when(settings.highlightTaskItems()).thenReturn(false);
+        assertFalse(plugin.shouldMarkBankJunk(1234));
+        assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(4615));
+        plugin.clearGuidance();
+        when(settings.highlightTaskItems()).thenReturn(true);
+        assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(1234));
+        assertFalse(plugin.shouldMarkBankJunk(1234));
+        verifyNoInteractions(manager);
+    }
+
+    @Test public void selectedLoadoutOverridesGenericGearAndKeepsKeyRingAccess() throws Exception
+    {
+        when(((IronAssistantConfig)get("config")).highlightTaskItems()).thenReturn(true);
+        var assignment = TaskRecommendation.builder("dragons", "Dragons", TaskCategory.PVM).items("Scimitar").build();
+        var route = com.ironassistant.tasks.TaskMethod.builder("taverley", "Taverley")
+            .items("steel key ring", "Anti-dragon shield").build();
+        var gear = new com.ironassistant.tasks.GearSuggestion("Weapon", "Rune   crossbow", "", true, false);
+        var loadout = new com.ironassistant.tasks.CombatLoadout("ranged", "Ranged", "Ranged", List.of(gear));
+        plugin.toggleFocusTask(assignment, route, loadout);
+        assertTrue(plugin.shouldHighlightItem("Rune crossbow"));
+        assertFalse(plugin.shouldHighlightItem("Dragon scimitar"));
+        assertTrue(plugin.shouldHighlightItem("Anti-dragon shield"));
+        var manager = mock(net.runelite.client.game.ItemManager.class);
+        put("itemManager", manager);
+        var keyRing = mock(net.runelite.api.ItemComposition.class);
+        when(manager.getItemComposition(SlayerTaskService.STEEL_KEY_RING_ITEM_ID)).thenReturn(keyRing);
+        assertEquals(IronAssistantPlugin.ItemMarker.FOCUS, plugin.itemMarker(SlayerTaskService.STEEL_KEY_RING_ITEM_ID));
+        plugin.toggleFocusTask(assignment, route, null);
+        assertTrue(plugin.shouldHighlightItem("Dragon scimitar"));
+        assertFalse(plugin.shouldHighlightItem("Rune crossbow"));
     }
 
     @Test public void logoutClearsAccountDataAndRejectsStalePlannerActions() throws Exception
     {
-        put("activeTask", task);
+        plugin.toggleFocusTask(task, null);
         put("bankCache", new ContainerSnapshot("bank", Instant.now().toString()));
         logout();
         SwingUtilities.invokeAndWait(() -> { });
@@ -644,7 +717,7 @@ public class PlanningAccountLifecycleTest
         call("updateSessionTimer", new Class<?>[]{boolean.class}, false);
         assertEquals(SessionTimerView.Phase.TIME_UP, plugin.getSessionTimerView().phase());
         assertEquals(next, service.load("rsprofile.a").entries.get(0).id);
-        verify((Notifier) get("notifier"), times(1)).notify("Gamerstay Companion: time budget reached for Train Ranged.");
+        verify((Notifier) get("notifier"), times(1)).notify("Gamerstay Assistant: time budget reached for Train Ranged.");
     }
 
     @Test public void worldHopResumesTheClockButLogoutRequiresManualResume() throws Exception

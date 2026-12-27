@@ -1,6 +1,14 @@
-# Gamerstay Companion · Release candidate review
+# Gamerstay Assistant · Release candidate review
 
-Scope: 0.30.0-RC5, public author **Gamerstay**, internal name **gamerstay-companion**. This is a maintainer review. [RuneLite's review](https://github.com/runelite/runelite/wiki/Plugin-Hub-Review) and [feature policy](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features) apply to the submitted commit. Recheck them before submitting.
+Scope: 0.30.0-RC6, public author **Gamerstay**, internal name **gamerstay-companion**. This is a maintainer review. [RuneLite's review](https://github.com/runelite/runelite/wiki/Plugin-Hub-Review) and [feature policy](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features) apply to the submitted commit. Recheck them before submitting.
+
+## RC6 review notes
+
+Gamerstay Assistant is the display name. The existing `gamerstay-companion` Hub ID, repository URL, data directory and `ironassistant` setting keys stay the same. There is no migration and no second plugin.
+
+The review covered the [Jagex client guidelines](https://secure.runescape.com/m=news/third-party-client-guidelines?oldschool=1) and [RuneLite restrictions](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features). The planner presents equipment, spell weaknesses and requirements. It does not detect boss mechanics, predict attacks, give live prayer instructions or suggest where to stand in a fight. Destinations mark travel locations. Farm auto-advance updates the itinerary and route, not player movement. The session overlay's menu changes the planner only.
+
+Two static quest descriptions were trimmed to remove specific combat prayer instructions. The quest-item converter keeps supply counts and IDs, and the pinned source export stays outside the plugin. The source checker flags regressions in runtime code and bundled catalogues. It does not replace manual review.
 
 ## Data access
 
@@ -19,9 +27,11 @@ Start with the [plugin entry point and event handlers](src/main/java/com/ironass
 - Guidance consists of panels, item highlights, status overlays, reminders, route markers and messages. The player travels, fights, uses items and banks manually. The review checked runtime source for input synthesis, menu invocation, process launches, reflection, arbitrary file access and writes to other plugins' configuration. Test fixtures and local packaging scripts are separate from runtime.
 - Profit reuses calculated item rows when only time or status changes. Paused ledgers do not rebuild on idle ticks. A missing inventory is a break in observation, never a zero-value inventory. Failed saves warn and retry; changes still unsaved at logout may be lost.
 - Account reads have generation guards. A failed first snapshot retries at ten-tick intervals; ordinary XP ticks do not rebuild goals. A character switch clears the prior filter and daily state before showing the new plan.
-- Java 11 runtime target. Gradle supplies compile-time RuneLite and Lombok dependencies. Test tools and Windows launcher files do not go in the runtime JAR. See [source attributions](THIRD-PARTY.md), [icon provenance](BRANDING.md) and [verification procedure](CONTRIBUTING.md). The readiness checker checks the bundled notices and compares packaged resources with source. No new external runtime dependency in RC5.
+- Java 11 runtime target. Gradle supplies compile-time RuneLite and Lombok dependencies. Test tools and Windows launcher files do not go in the runtime JAR. See [source attributions](THIRD-PARTY.md), [icon provenance](BRANDING.md) and [verification procedure](CONTRIBUTING.md). The readiness checker checks the bundled notices and compares packaged resources with source. No new external runtime dependency in RC6.
 
 ## Repeatable checks and boundaries
+
+RC6 counts goal supplies in one pass per snapshot when needed. [Item matchers](src/main/java/com/ironassistant/ItemHighlights.java) are prepared on selection. Tests visit 1,000 item IDs with both overlays idle, check that no item definitions are requested, and exercise duplicate names, key-ring access, loadout changes and clearing highlights. The packaged tests also check the Construction level and separate regular dragon bones from other bone types.
 
 RC5 pairs RuneLite’s ServerNpcLoot and NpcLootReceived reports for recognized assignment NPCs near Slayer credit. Server reports take priority over the estimate from NPC deaths. A test replays an item spawn and NPC despawn through RuneLite’s LootManager with and without a matching server report. It stores at most 256 item types each for the current and most recently completed assignment in the character’s existing slayerHuntV1 configuration. Older results retain only the existing summaries. No additional network requests or files are needed. Tests replay drops on either side of credit, switches between profiles and repeat assignments, plus sidebar navigation at both widths.
 

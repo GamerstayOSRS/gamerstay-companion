@@ -180,7 +180,7 @@ public class PluginStartupTest
     private IronAssistantPlugin loadAndStart() throws Exception
     {
         List<Plugin> loaded = manager.loadPlugins(Collections.singletonList(IronAssistantPlugin.class), null);
-        assertEquals("RuneLite must instantiate Gamerstay Companion", 1, loaded.size());
+        assertEquals("RuneLite must instantiate Gamerstay Assistant", 1, loaded.size());
         Plugin plugin = loaded.get(0);
         SwingUtilities.invokeAndWait(() ->
         {
@@ -195,7 +195,7 @@ public class PluginStartupTest
     {
         ArgumentCaptor<NavigationButton> button = ArgumentCaptor.forClass(NavigationButton.class);
         verify(toolbar).addNavigation(button.capture());
-        assertEquals("Gamerstay Companion", button.getValue().getTooltip());
+        assertEquals("Gamerstay Assistant", button.getValue().getTooltip());
         assertNotNull(button.getValue().getPanel());
         assertEquals(24, button.getValue().getIcon().getWidth());
         assertEquals(24, button.getValue().getIcon().getHeight());

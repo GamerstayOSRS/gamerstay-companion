@@ -6,7 +6,6 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import net.runelite.api.widgets.WidgetItem;
-import net.runelite.client.game.ItemManager;
 import net.runelite.client.ui.overlay.WidgetItemOverlay;
 
 /**
@@ -20,23 +19,18 @@ public class IronAssistantBankJunkOverlay extends WidgetItemOverlay
     private static final Color CROSS = new Color(255, 120, 120, 245);
 
     private final IronAssistantPlugin plugin;
-    private final ItemManager itemManager;
+    private static final BasicStroke OUTLINE = new BasicStroke(2f);
 
-    public IronAssistantBankJunkOverlay(IronAssistantPlugin plugin, ItemManager itemManager)
+    public IronAssistantBankJunkOverlay(IronAssistantPlugin plugin)
     {
         this.plugin = plugin;
-        this.itemManager = itemManager;
         showOnBank();
     }
 
     @Override
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem widgetItem)
     {
-        String itemName = itemManager.getItemComposition(itemId).getMembersName();
-        if (!plugin.shouldMarkBankJunk(itemId, itemName))
-        {
-            return;
-        }
+        if (!plugin.shouldMarkBankJunk(itemId)) return;
 
         Rectangle bounds = widgetItem.getCanvasBounds();
         if (bounds == null)
@@ -47,7 +41,7 @@ public class IronAssistantBankJunkOverlay extends WidgetItemOverlay
         graphics.setColor(FILL);
         graphics.fillRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, 6, 6);
 
-        graphics.setStroke(new BasicStroke(2f));
+        graphics.setStroke(OUTLINE);
         graphics.setColor(BORDER);
         graphics.drawRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, 6, 6);
 

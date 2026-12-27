@@ -1,6 +1,6 @@
 # Quest Items — v0.20.0-alpha1
 
-Quest Items works without Quest Helper installed. Gamerstay Companion reads its own bundled catalogue and the current account snapshot through public RuneLite APIs. It does not inspect another plugin's classes, settings or private fields, and adds no runtime dependency or network data fetch.
+Quest Items works without Quest Helper installed. Gamerstay Assistant reads its own bundled catalogue and the current account snapshot through public RuneLite APIs. It does not inspect another plugin's classes, settings or private fields, and adds no runtime dependency or network data fetch.
 
 ## What the player sees
 
