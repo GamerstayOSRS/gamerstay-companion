@@ -57,8 +57,25 @@ public final class ProfitPrices
             ItemComposition baseItem = items.getItemComposition(base);
             if (baseItem != null && baseItem.getName() != null) { id = base; item = baseItem; name = item.getName(); }
         }
-        ProfitState.Quote q = new ProfitState.Quote(); q.id = id; q.name = name; q.divisor = divisor;
+        ProfitState.Quote q = quote(id, item, name);
+        q.divisor = divisor;
         q.unit = drink && dose.matches() ? "dose" : "item";
+        Resolved value = new Resolved(q, units); resolved.put(rawId,value); return value;
+    }
+
+    /** Count a dropped potion as one bottle, not a change in carried doses. */
+    public ProfitState.Quote dropQuote(int rawId)
+    {
+        int id = items.canonicalize(rawId);
+        ItemComposition item = items.getItemComposition(id);
+        if (item == null || item.getPlaceholderTemplateId() != -1 || item.getName() == null
+            || "null".equals(item.getName())) return null;
+        return quote(id, item, item.getName());
+    }
+
+    private ProfitState.Quote quote(int id, ItemComposition item, String name)
+    {
+        ProfitState.Quote q = new ProfitState.Quote(); q.id = id; q.name = name;
         if (id == ItemID.COINS || id == ItemID.PLATINUM)
         {
             long value = id == ItemID.COINS ? 1 : 1000;
@@ -72,7 +89,7 @@ public final class ProfitPrices
             // General-store starting buyback estimate; stock and shop exceptions vary.
             q.shop = q.cashValueKnown ? Math.max(0, (long)item.getPrice() * 2 / 5) : 0;
         }
-        Resolved value = new Resolved(q, units); resolved.put(rawId,value); return value;
+        return q;
     }
     private static boolean action(ItemComposition item, String name)
     {

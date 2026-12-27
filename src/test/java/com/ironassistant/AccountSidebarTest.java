@@ -289,7 +289,7 @@ public class AccountSidebarTest
         if (view instanceof Container) for (Component child : ((Container) view).getComponents()) checkLayout(child);
     }
 
-    private static void capture(IronAssistantPanel panel, String name, String page)
+    static void capture(IronAssistantPanel panel, String name, String page)
     {
         for (int width : new int[]{225, 340})
         {

@@ -15,6 +15,8 @@ Run `./gradlew checkPackagedPlugin --tests '*AccountSidebarTest'` to render Plan
 
 Run the normal check task above. The three-character test in PlanningAccountLifecycleTest uses real temporary profile files, login callbacks and the production recommendation engine. PlanScrollRefreshTest exercises the Swing sidebar; ProfitServiceTest and ProfitPanelTest cover reconnects, recovering unreadable data and account isolation. These also run against the packaged JAR. See [release review](RELEASE-REVIEW.md) for limits and a short live test.
 
+Run `./gradlew checkPackagedPlugin --tests '*SlayerLootPanelTest'` to render Live and Task loot at 225 and 340 pixels in the same preview directory. The mock Bloodveld assignment includes an unpriced drop and checks scroll position when returning to Live.
+
 ## Local Plugin Hub build
 
 From a **clean local Git commit** on Linux with JDK 11 on PATH, git, Python 3, curl, tar and zstd, run:

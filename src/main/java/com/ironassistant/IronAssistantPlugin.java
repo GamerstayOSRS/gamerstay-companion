@@ -109,6 +109,7 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
+import net.runelite.client.events.ServerNpcLoot;
 import net.runelite.client.events.RuneScapeProfileChanged;
 import net.runelite.client.events.PluginMessage;
 import net.runelite.client.hiscore.HiscoreClient;
@@ -184,6 +185,8 @@ public class IronAssistantPlugin extends Plugin
     @Inject private OverlayManager overlayManager;
     @Inject private WorldMapPointManager worldMapPointManager;
     @Inject private ItemManager itemManager;
+    // Its singleton registers the server loot event source even without the Loot Tracker panel.
+    @Inject private net.runelite.client.game.LootManager lootManager;
     @Inject private ProfitService profitService;
     @Inject private ProfitCollector profitCollector;
     @Inject private ProfitPrices profitPrices;
@@ -3026,6 +3029,16 @@ public class IronAssistantPlugin extends Plugin
     {
         SlayerHunt.View v = hunt == null ? null : hunt.view();
         return v != null && v.profile.equals(getPlanningProfile()) ? v : null;
+    }
+
+    // Use the server report only. Listening for ground spawns or the Loot
+    // Tracker's rebroadcast as well would count the same kill twice.
+    @Subscribe
+    public void onServerNpcLoot(ServerNpcLoot event)
+    {
+        if (hunt == null || client.getGameState() != GameState.LOGGED_IN) return;
+        String profile = getPlanningProfile();
+        if (profile != null) hunt.observeLoot(profile, event, profitPrices);
     }
 
     void huntSettings(String profile, SlayerHunt.Focus focus, Boolean overlay, Boolean paused)

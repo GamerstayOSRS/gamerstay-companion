@@ -57,6 +57,10 @@ public class ProfitObservationTest
     {
         item(2434,"Prayer potion(4)",10001,200,"Drink");item(139,"Prayer potion(3)",8000,150,"Drink");
         item(141,"Prayer potion(2)",6000,100,"Drink");item(143,"Prayer potion(1)",4000,50,"Drink");
+        ProfitState.Quote drop=prices.dropQuote(139);
+        assertEquals("Prayer potion(3)",drop.name);
+        assertEquals(1,drop.divisor);
+        assertEquals(8000,drop.ge);
         state.ironman=false;inventory(new Item(2434,1));container(InventoryID.EQUIPMENT);observe();
         inventory(new Item(139,1));observe();
         assertEquals(1,state.session.items.size());assertEquals(1,state.session.items.get(2434).spent);

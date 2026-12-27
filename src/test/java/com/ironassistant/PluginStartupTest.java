@@ -80,6 +80,7 @@ public class PluginStartupTest
                 bind(ConfigManager.class).toProvider(() -> config);
                 bind(ClientToolbar.class).toProvider(() -> toolbar);
                 bind(ItemManager.class).toProvider(() -> items);
+                fake(net.runelite.client.game.NpcUtil.class);
                 bind(Gson.class).toInstance(new Gson());
                 bind(EventBus.class).toInstance(new EventBus());
                 fake(Scheduler.class);

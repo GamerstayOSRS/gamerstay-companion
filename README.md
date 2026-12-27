@@ -2,7 +2,7 @@
 
 **What can I do with the time and supplies I have?** Gamerstay Companion suggests a goal, shows what your character already has, and keeps the next step in the RuneLite sidebar. It works for regular accounts, Ironmen and Group Ironmen.
 
-**v0.30.0-RC3 · Release candidate · Not yet listed on the Plugin Hub**
+**v0.30.0-RC4 · Release candidate · Not yet listed on the Plugin Hub**
 
 [Release checks and data access](RELEASE-REVIEW.md) · [How recommendations work](RECOMMENDATIONS.md)
 
@@ -10,7 +10,7 @@
 
 1. **Open your bank** and, if relevant, Group Storage. Open **Plan → Today** to see recommendations for your account. Choose a task to see why it helps and which supplies are missing.
 2. For a quick farm run, choose **Runs → Farm run → Lazy Farming → Minimum effort**. Review up to three stops. Use **Prepare run** at the bank, withdraw the missing items, then press **Depart**.
-3. For a Slayer assignment, open **Plan → Slayer**. Check the target variant, compare usable gear and spells, and open the route. The optional overlay shows the remaining assignment, time estimate and net GP.
+3. For a Slayer assignment, open **Plan → Slayer**. Check the target variant, compare usable gear and spells, and open the route. Open **Task loot** for the drops and prices from that assignment, including items you left on the ground. The optional overlay shows the remaining assignment, time estimate and net GP.
 
 **Trees and herbs in one run:** Choose **Runs → Farm run → Trees + herbs**, optionally include fruit trees, and press **Prepare run**. The packing list covers the next trip. When it is time to bank, restock and press **Resume** to return to your next patch. [Banking and inventory guide](FARMING-RUNS.md#trees--herbs) · [Sample trip](previews/mixed-225px.png)
 

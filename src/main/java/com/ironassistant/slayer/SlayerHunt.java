@@ -9,6 +9,8 @@ import net.runelite.api.*;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.client.events.ServerNpcLoot;
+import net.runelite.client.game.ItemStack;
 
 /** Single writer on client thread. Only detached summaries reach Swing and the overlay. */
 @Singleton
@@ -57,6 +59,7 @@ public final class SlayerHunt
         boolean overlay, paused;
         Result run;
         ProfitState prices;
+        TaskLoot loot, lastLoot;
         List<Result> history = new ArrayList<>();
     }
 
@@ -68,6 +71,7 @@ public final class SlayerHunt
         public final Focus focus;
         public final Result run;
         public final ProfitView prices;
+        public final TaskLoot.View loot, lastLoot;
         public final List<Result> history;
         View(SlayerHunt h)
         {
@@ -76,6 +80,8 @@ public final class SlayerHunt
             run=s.run==null ? null : s.run.copy();
             streak=h.streak; points=h.points;
             prices=h.prices;
+            loot=s.loot==null ? null : s.loot.view();
+            lastLoot=s.lastLoot==null ? null : s.lastLoot.view();
             List<Result> recent=new ArrayList<>();
             for (Result result:s.history) recent.add(result.copy());
             history=Collections.unmodifiableList(recent);
@@ -104,6 +110,24 @@ public final class SlayerHunt
     private int taskId, taskArea, bossId, originalCount;
     private ProfitView prices=ProfitView.EMPTY;
     private volatile View view;
+    // A server report may lead or follow the Slayer counter by several ticks.
+    // Pending reports belong exclusively to this synced assignment.
+    private static final int DROP_TICKS = 4;
+    private int creditWindow;
+    private final ArrayDeque<PendingDrop> pending = new ArrayDeque<>();
+
+    private static final class PendingDrop
+    {
+        final List<ItemStack> items;
+        final ProfitPrices prices;
+        int remaining = DROP_TICKS;
+
+        PendingDrop(Collection<ItemStack> items, ProfitPrices prices)
+        {
+            this.items = new ArrayList<>(items);
+            this.prices = prices;
+        }
+    }
 
     @Inject public SlayerHunt(ConfigManager config, Gson gson) { this.config=config; this.gson=gson; }
     public View view() { return view; }
@@ -120,7 +144,12 @@ public final class SlayerHunt
             state=saved;
         }
         profile=id;
-        if (state.run!=null) updatePrices();
+        if (state.run!=null)
+        {
+            updatePrices();
+            // Older profiles have carried totals but no record of NPC drops.
+            if (state.loot==null) state.loot=new TaskLoot(state.run.name,prices.basis);
+        }
     }
 
     private void save()
@@ -134,6 +163,7 @@ public final class SlayerHunt
 
     public void suspend()
     {
+        clearDropWindow();
         ledger.rebase(); suspended=true; live=false; until=0;
         if (profile!=null && (view==null || !"Syncing".equals(view.status))) view=new View(this);
     }
@@ -168,15 +198,54 @@ public final class SlayerHunt
         Result r=state.run;
         if (r.left==0 && r.credits>0)
         {
+            state.lastLoot=state.loot;
             r.net=ProfitView.compact(prices.net)+" · "+prices.basis.label+(prices.unknownItems>0 ? "*" : "");
             state.history.add(0,r);
             if (state.history.size()>16) state.history.remove(16);
         }
-        state.run=null; state.prices=null; prices=ProfitView.EMPTY;
+        state.run=null; state.prices=null; state.loot=null; prices=ProfitView.EMPTY;
         dirty=true; suspend();
     }
 
     private void updatePrices() { prices=new ProfitView(profile,state.prices,false,""); }
+
+    public void observeLoot(String id, ServerNpcLoot event, ProfitPrices resolver)
+    {
+        if (profile==null || !profile.equals(id) || suspended || state.paused || state.run==null
+            || event.getComposition()==null || event.getItems()==null || event.getItems().isEmpty()
+            || !SlayerLootSource.matches(state.run.name,event.getComposition().getName())) return;
+        if (creditWindow>0)
+        {
+            state.loot.add(event.getItems(),resolver);
+            dirty=true;
+            view=new View(this);
+        }
+        else if (state.run.left>0 && pending.size()<64)
+        {
+            pending.addLast(new PendingDrop(event.getItems(),resolver));
+        }
+    }
+
+    private void clearDropWindow()
+    {
+        pending.clear();
+        creditWindow=0;
+    }
+
+    private void syncDrops(boolean credited)
+    {
+        if (credited)
+        {
+            creditWindow=DROP_TICKS;
+            for (PendingDrop drop:pending) state.loot.add(drop.items,drop.prices);
+            pending.clear();
+        }
+        else
+        {
+            if (creditWindow>0) creditWindow--;
+            if (!pending.isEmpty()) pending.removeIf(drop -> --drop.remaining<=0);
+        }
+    }
 
     public void tick(Client c, SlayerStatus s, Map<Integer,ProfitLedger.Holding> items, boolean transfer, ProfitBasis basis)
     {
@@ -211,7 +280,8 @@ public final class SlayerHunt
                 Map<Integer,ProfitLedger.Holding> items, boolean transfer, ProfitBasis basis)
     {
         Result r=state.run;
-        boolean same=r!=null && r.sameAssignment(s,master);
+        // A fresh assignment can have the same monster, area, master and initial count.
+        boolean same=r!=null && r.sameAssignment(s,master) && left<=r.left;
         if (left<0 || xp<0 || (left>0 && !s.hasTask()))
         {
             suspend();
@@ -249,6 +319,7 @@ public final class SlayerHunt
             state.prices.ironman=basis!=ProfitBasis.GE;
             if (state.prices.ironman) state.prices.ironBasis=basis;
             updatePrices();
+            state.loot=new TaskLoot(r.name,prices.basis);
             suspend(); dirty=true;
         }
 
@@ -274,8 +345,9 @@ public final class SlayerHunt
             boolean matching=enemy!=null && enemy.getName()!=null && left>0 &&
                 enemy.getName().toLowerCase(Locale.ROOT).contains(
                     SlayerTaskProfileRegistry.canonicalWikiPage(r.name).replace('_',' ').toLowerCase(Locale.ROOT));
-            if (transfer || state.paused) until=0;
+            if (transfer || state.paused) { until=0; clearDropWindow(); }
             else if (left>0 && (delta>0 || gained>0 || matching && fighting>0)) until=now+30000;
+            if (!transfer && !state.paused) syncDrops(delta>0 || left>0 && gained>0);
             live=!state.paused && !transfer && (now<until || delta>0);
             if (live && !suspended && (left>0 || delta>0))
             {

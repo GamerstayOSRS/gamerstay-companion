@@ -4,6 +4,7 @@
 
 - Shared account header and five main tabs across Plan, Runs, Quest, Gear and Data. Compact task cards, clearer priority and progress, highlighted active sections and more space for detail pages. Includes sample sidebar captures in previews/.
 - **Plan → Slayer** shows assignment progress, goal-aware advice, supported monster variants, gear and routes, active XP rates, remaining time, loot, supplies and net GP. The movable overlay is off by default.
+- **[Task loot](SLAYER.md#task-loot)** lists reported drops for the current and last completed assignment by stack value. The Live total is independent of carried gains and the Profit session.
 - Per-character focus, pause, overlay and recent finishes. The previous XP-drop-per-kill estimate has been retired. The assignment counter supplies observed progress, including multi-credit kills.
 - Choosing icy blue dragons shows manual travel to Tapoyauik instead of a route to the regular Taverley room. An assigned area overrides the suggestion. See SLAYER.md for details and limits.
 

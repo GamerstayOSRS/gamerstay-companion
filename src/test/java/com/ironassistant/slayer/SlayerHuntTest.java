@@ -5,6 +5,11 @@ import com.ironassistant.model.*;
 import com.ironassistant.profit.*;
 import java.util.*;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.api.ItemComposition;
+import net.runelite.api.NPCComposition;
+import net.runelite.client.game.ItemManager;
+import net.runelite.client.game.ItemStack;
+import net.runelite.client.events.ServerNpcLoot;
 import org.junit.*;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
@@ -17,9 +22,31 @@ public class SlayerHuntTest
     private final Map<Integer,ProfitLedger.Holding> items=new HashMap<>();
     private long time=100000;
     private int xp=50000;
+    private final ItemManager manager=mock(ItemManager.class);
+    private final ProfitPrices resolver=new ProfitPrices(manager);
+
+    private ServerNpcLoot drops(String name, ItemStack... items)
+    {
+        NPCComposition npc=mock(NPCComposition.class);
+        when(npc.getName()).thenReturn(name);
+        return new ServerNpcLoot(npc,new ArrayList<>(Arrays.asList(items)));
+    }
+
+    private void price(int id,String name,long ge)
+    {
+        ItemComposition item=mock(ItemComposition.class);
+        when(item.getName()).thenReturn(name);
+        when(item.getPlaceholderTemplateId()).thenReturn(-1);
+        when(manager.getItemComposition(id)).thenReturn(item);
+        when(manager.canonicalize(id)).thenReturn(id);
+        when(manager.getItemPriceWithSource(id,false)).thenReturn(ge);
+    }
 
     @Before public void start()
     {
+        price(536,"Dragon bones",2000);
+        price(995,"Coins",1);
+        price(2468,"Untradeable drop",0);
         Map<String,String> saved=new HashMap<>();
         when(config.getConfiguration(eq("ironassistant"),anyString(),eq("slayerHuntV1")))
             .thenAnswer(i->saved.get(i.getArgument(1)));
@@ -154,6 +181,119 @@ public class SlayerHuntTest
         assertEquals(1,hunt.view().history.size());
         assertEquals(3,hunt.view().history.get(0).credits);
         assertEquals(315,hunt.view().history.get(0).xp);
+    }
+
+    @Test public void lootEitherSideOfCreditUsesDetachedStacksAndNeverCountsPickupsTwice()
+    {
+        ServerNpcLoot e=drops("Baby blue dragon",new ItemStack(536,1),new ItemStack(995,210));
+        hunt.observeLoot("a",e,resolver);
+        e.getItems().clear(); // RuneLite reuses the report collection.
+        assertTrue(hunt.view().loot.rows.isEmpty());
+        tick(79,105,false);
+        TaskLoot.View first=hunt.view().loot;
+        assertEquals(2210,first.value.intValueExact());
+        assertEquals(0,hunt.view().prices.gained.intValueExact());
+        when(manager.canonicalize(537)).thenReturn(536);
+        hunt.observeLoot("a",drops("Vorkath",new ItemStack(537,3),new ItemStack(2468,1)),resolver);
+        assertEquals(1,first.rows.get(0).quantity);
+        TaskLoot.View actual=hunt.view().loot;
+        assertEquals(4,actual.rows.get(0).quantity);
+        assertEquals(3,actual.rows.size());
+        assertEquals(1,actual.unpriced);
+        assertEquals(8210,actual.value.intValueExact());
+        setItems(14);
+        tick(79,0,false);
+        assertSame(actual,hunt.view().loot);
+        assertEquals(800,hunt.view().prices.gained.intValueExact());
+        setItems(0);
+        tick(79,0,true);
+        assertSame(actual,hunt.view().loot);
+    }
+
+    @Test public void pricingFailureKeepsItemCountAndDoesNotLoseTheNextDrop()
+    {
+        tick(79,105,false);
+        when(manager.canonicalize(2468)).thenThrow(new IllegalStateException("unavailable"));
+        hunt.observeLoot("a",drops("Blue dragon",new ItemStack(2468,3),new ItemStack(995,10)),resolver);
+        TaskLoot.View loot=hunt.view().loot;
+        assertEquals(10,loot.value.intValueExact());
+        assertEquals(1,loot.unpriced);
+        assertEquals(3,loot.rows.get(1).quantity);
+        assertEquals("Item #2468",loot.rows.get(1).name);
+    }
+
+    @Test public void rejectsOffTaskPausedStaleAndOtherCharacterLoot()
+    {
+        ServerNpcLoot blue=drops("Blue dragon",new ItemStack(536,1));
+        hunt.observeLoot("a",blue,resolver);
+        for (int i=0;i<8;i++) tick(80,0,false);
+        tick(79,105,false);
+        hunt.observeLoot("b",blue,resolver);
+        hunt.observeLoot("a",drops("Black dragon",new ItemStack(536,3)),resolver);
+        hunt.settings("a",null,null,true);
+        hunt.observeLoot("a",blue,resolver);
+        tick(78,105,false);
+        hunt.settings("a",null,null,false);
+        tick(78,0,false);
+        hunt.observeLoot("a",blue,resolver);
+        hunt.suspend();
+        tick(78,0,false);
+        tick(77,105,false);
+        assertTrue(hunt.view().loot.rows.isEmpty());
+        hunt.observeLoot("a",blue,resolver);
+        hunt.connect("b"); tick(77,0,false);
+        assertTrue(hunt.view().loot.rows.isEmpty());
+        assertNull(hunt.view().lastLoot);
+        hunt.connect("a"); tick(77,0,false);
+        assertEquals(2000,hunt.view().loot.value.intValueExact());
+        assertEquals(1,hunt.view().loot.rows.get(0).quantity);
+    }
+
+    @Test public void lastKillPersistsAndSameMonsterGetsANewList()
+    {
+        ServerNpcLoot e=drops("Blue dragon",new ItemStack(536,2));
+        tick(1,105,false);
+        tick(0,105,false);
+        hunt.observeLoot("a",e,resolver);
+        for (int i=0;i<14;i++) tick(0,0,false);
+        assertNull(hunt.view().loot);
+        assertEquals(4000,hunt.view().lastLoot.value.intValueExact());
+        hunt.observeLoot("a",e,resolver);
+        hunt.disconnect();
+        hunt.connect("a"); tick(100,0,false);
+        assertEquals(4000,hunt.view().lastLoot.value.intValueExact());
+        assertTrue(hunt.view().loot.rows.isEmpty());
+        tick(99,105,false);
+        hunt.observeLoot("a",e,resolver);
+        tick(100,0,false);
+        assertTrue(hunt.view().loot.rows.isEmpty());
+        assertEquals(4000,hunt.view().lastLoot.value.intValueExact());
+    }
+
+    @Test public void pendingDropsCannotLeakThroughReplacementOrCancellation()
+    {
+        hunt.observeLoot("a",drops("Blue dragon",new ItemStack(536,99)),resolver);
+        status.taskName="Black dragons";
+        tick(80,0,false); tick(79,110,false);
+        assertTrue(hunt.view().loot.rows.isEmpty());
+        hunt.observeLoot("a",drops("King Black Dragon",new ItemStack(536,1)),resolver);
+        assertEquals(1,hunt.view().loot.rows.size());
+        tick(0,0,false);
+        assertNull(hunt.view().loot);
+        assertNull(hunt.view().lastLoot);
+    }
+
+    @Test public void aliasesAndWholeWordsCoverCommonAssignments()
+    {
+        assertTrue(SlayerLootSource.matches("Bloodveld","Mutated Bloodveld"));
+        assertTrue(SlayerLootSource.matches("Scabarites","Locust rider"));
+        assertTrue(SlayerLootSource.matches("Ankou","Ankou"));
+        assertTrue(SlayerLootSource.matches("Greater demons","K'ril Tsutsaroth"));
+        assertTrue(SlayerLootSource.matches("Aberrant spectres","Deviant spectre"));
+        assertTrue(SlayerLootSource.matches("Elves","Iorwerth Archer"));
+        assertFalse(SlayerLootSource.matches("Rats","Pirate"));
+        assertFalse(SlayerLootSource.matches("Blue dragons","Green dragon"));
+        assertFalse(SlayerLootSource.matches("Ankou",null));
     }
 
     @Test public void prayerUsesBankAndHonorsLocation()

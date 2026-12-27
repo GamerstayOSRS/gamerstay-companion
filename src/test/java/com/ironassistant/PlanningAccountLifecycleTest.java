@@ -91,6 +91,42 @@ public class PlanningAccountLifecycleTest
         restoreIdentity();
     }
 
+    @Test public void serverDropsReachOnlyTheLoggedInAssignment() throws Exception
+    {
+        var active = new com.ironassistant.slayer.SlayerHunt(config, new Gson());
+        active.connect("rsprofile.a");
+        put("hunt", active);
+        var manager = mock(net.runelite.client.game.ItemManager.class);
+        var coins = mock(net.runelite.api.ItemComposition.class);
+        when(coins.getName()).thenReturn("Coins");
+        when(coins.getPlaceholderTemplateId()).thenReturn(-1);
+        when(manager.canonicalize(995)).thenReturn(995);
+        when(manager.getItemComposition(995)).thenReturn(coins);
+        put("profitPrices", new com.ironassistant.profit.ProfitPrices(manager));
+
+        var status = new com.ironassistant.slayer.SlayerStatus();
+        status.taskName = "Ankou";
+        status.initialAmount = 10;
+        for (int left : new int[] {10, 9})
+        {
+            status.amount = left;
+            when(client.getVarpValue(net.runelite.api.gameval.VarPlayerID.SLAYER_COUNT)).thenReturn(left);
+            active.tick(client, status, Collections.emptyMap(), false, com.ironassistant.profit.ProfitBasis.SHOP);
+        }
+        var events = new net.runelite.client.eventbus.EventBus();
+        events.register(plugin);
+        var npc = mock(net.runelite.api.NPCComposition.class);
+        when(npc.getName()).thenReturn("Ankou");
+        var drop = new net.runelite.client.events.ServerNpcLoot(npc,
+            List.of(new net.runelite.client.game.ItemStack(995, 420)));
+        events.post(drop);
+        assertEquals(420, plugin.getHunt().loot.value.intValueExact());
+        when(config.getRSProfileKey()).thenReturn("rsprofile.b");
+        events.post(drop);
+        assertNull(plugin.getHunt());
+        assertEquals(420, active.view().loot.value.intValueExact());
+    }
+
     @Test public void weaponHighlightsOnlyFollowUsableItemsForTheSelectedStyle() throws Exception
     {
         when(((IronAssistantConfig) get("config")).highlightTaskItems()).thenReturn(true);

@@ -19,10 +19,14 @@ final class SlayerPanel extends JPanel
     private final JCheckBox overlay=new JCheckBox("Overlay");
     private final RunColumn content=new RunColumn();
     private final RefreshScrollPane scroll=new RefreshScrollPane(content);
+    private final CardLayout pages=new CardLayout();
+    private final JPanel views=new JPanel(pages);
+    private final SlayerLootPanel taskLoot=new SlayerLootPanel();
+    private final JButton livePage=button("Live"), lootPage=button("Task loot");
     private View shown;
     private TaskRecommendation shownTask;
     private boolean updating;
-    private JLabel status, remaining, estimate, active;
+    private JLabel status, remaining, estimate, active, dropValue;
     private JTextArea points, totals, unknown;
     private JTextArea verdict, reason, note, comparison, target, weakness, setup, fallback;
     private JButton useTarget;
@@ -69,11 +73,32 @@ final class SlayerPanel extends JPanel
         pause.addActionListener(e->{
             if (shown!=null) plugin.huntSettings(shown.profile,null,null,!shown.paused);
         });
-        head.add(settings,BorderLayout.SOUTH);
+        JPanel navigation=new JPanel(new GridLayout(2,1,0,4));
+        navigation.setOpaque(false);
+        navigation.add(settings);
+        JPanel strip=new JPanel(new GridLayout(1,2,3,0));
+        strip.setOpaque(false);
+        strip.add(livePage);
+        strip.add(lootPage);
+        navigation.add(strip);
+        head.add(navigation,BorderLayout.SOUTH);
         add(head,BorderLayout.NORTH);
         scroll.getViewport().setBackground(BASE);
         scroll.getViewport().setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
-        add(scroll);
+        views.add(scroll,"live");
+        views.add(taskLoot,"loot");
+        add(views);
+        livePage.addActionListener(e->showLoot(false));
+        lootPage.addActionListener(e->showLoot(true));
+        showLoot(false);
+    }
+
+    private void showLoot(boolean visible)
+    {
+        livePage.setSelected(!visible);
+        lootPage.setSelected(visible);
+        if (visible) taskLoot.refresh(shown);
+        pages.show(views,visible ? "loot" : "live");
     }
 
     private boolean valid(TaskRecommendation task)
@@ -91,8 +116,16 @@ final class SlayerPanel extends JPanel
         boolean sameRun=shown!=null && v!=null && shown.profile.equals(v.profile) &&
             shown.prices.sessionId.equals(v.prices.sessionId) && shown.run!=null && v.run!=null;
         boolean rebuild=!sameRun || (shown.run.left==0)!=(v.run.left==0);
+        boolean profileChanged=shown!=null && (v==null || !shown.profile.equals(v.profile));
         shownTask=task;
         shown=v;
+        if (profileChanged) showLoot(false);
+        if (profileChanged || lootPage.isSelected()) taskLoot.refresh(v);
+        boolean hasLoot=v!=null && (v.loot!=null || v.lastLoot!=null);
+        lootPage.setEnabled(hasLoot);
+        if (!hasLoot && lootPage.isSelected()) showLoot(false);
+        String label=v!=null && v.loot==null && v.lastLoot!=null ? "Last loot" : "Task loot";
+        if (!label.equals(lootPage.getText())) lootPage.setText(label);
         updating=true;
         focus.setEnabled(v!=null);
         overlay.setEnabled(v!=null);
@@ -144,6 +177,7 @@ final class SlayerPanel extends JPanel
         main.add(progress);
         main.add(Box.createVerticalStrut(5));
         estimate=counter(main,MINT);
+        dropValue=counter(main,GOLD);
         points=text(main,"",MUTED,BODY);
         if (v.run.left>0)
         {
@@ -175,7 +209,7 @@ final class SlayerPanel extends JPanel
         creditRate=metric(grid,"Credits/h");
         combatRate=metric(grid,"Combat XP/h");
         net=metric(grid,"Net GP");
-        loot=metric(grid,"Loot");
+        loot=metric(grid,"Carried gains");
         used=metric(grid,"Used");
         stats.add(grid);
         stats.add(Box.createVerticalStrut(5));
@@ -195,6 +229,12 @@ final class SlayerPanel extends JPanel
         progress.setMaximum(r.total);
         progress.setValue(r.total-r.left);
         update(estimate,r.left==0 ? "Done" : "ETA  ·  "+r.eta());
+        if (v.loot!=null)
+        {
+            update(dropValue,"Task drops  ·  "+ProfitView.compact(v.loot.value).replace("+","")+" gp"
+                +(v.loot.unpriced>0 || v.loot.incomplete ? "*" : ""));
+            dropValue.setToolTipText("Open Task loot for items and prices. * Partial value; includes drops left on the ground.");
+        }
         update(points,v.points+" points  ·  "+v.streak+" standard streak");
         if (r.left>0)
         {
