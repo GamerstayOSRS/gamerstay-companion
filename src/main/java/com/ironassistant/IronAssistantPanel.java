@@ -129,9 +129,10 @@ public class IronAssistantPanel extends PluginPanel
 
     private final JComboBox<GearStyle> gearStyleChoice = new JComboBox<>(GearStyle.values());
     private final JTextArea gearStatus = CompanionTheme.passiveText("Press Refresh account to analyze your combat gear.");
-    private final JPanel gearUpgradeList = new ViewportWidthPanel();
+    private final JPanel gearUpgradeList = new RunColumn();
+    private GearUpgradePlan displayedGear;
     private final JButton gearRefreshButton = CompanionTheme.button("Refresh account");
-    private final JButton gearHighlightButton = CompanionTheme.button("Highlight owned upgrades");
+    private final JButton gearHighlightButton = CompanionTheme.button("Highlight owned gear");
 
     private final JLabel birdhouseTimerLabel = new JLabel("Not set");
     private final JLabel herbTimerLabel = new JLabel("Not set");
@@ -1963,8 +1964,9 @@ public class IronAssistantPanel extends PluginPanel
     private JPanel collapsibleSection(String key, String heading, JPanel content)
     {
         boolean runSection = key.startsWith("smart-") || key.equals("contract-details");
-        JPanel outer = runSection ? new RunColumn() : new JPanel();
-        if (!runSection) outer.setLayout(new BoxLayout(outer, BoxLayout.Y_AXIS));
+        boolean column = runSection || key.startsWith("gear-");
+        JPanel outer = column ? new RunColumn() : new JPanel();
+        if (!column) outer.setLayout(new BoxLayout(outer, BoxLayout.Y_AXIS));
         outer.setOpaque(false);
         outer.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(1, 0, 0, 0, CompanionTheme.EDGE),
@@ -2493,15 +2495,12 @@ public class IronAssistantPanel extends PluginPanel
 
     private JPanel buildGearPanel()
     {
-        ViewportWidthPanel body = new ViewportWidthPanel();
-        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
+        RunColumn body = new RunColumn();
+        body.setOpaque(true);
         body.setBackground(CompanionTheme.BASE);
         body.setBorder(BorderFactory.createEmptyBorder(2, 2, 8, 2));
 
         body.add(wrappedText("Gear upgrades", GOLD, CompanionTheme.TITLE.deriveFont(15f)));
-        body.add(Box.createVerticalStrut(3));
-        body.add(wrappedText("Compare owned gear and your next upgrades by combat style.",
-            CompanionTheme.MUTED, CompanionTheme.BODY));
         body.add(Box.createVerticalStrut(8));
 
         gearStyleChoice.setFont(CompanionTheme.BODY);
@@ -2532,7 +2531,6 @@ public class IronAssistantPanel extends PluginPanel
         body.add(gearStatus);
         body.add(Box.createVerticalStrut(7));
 
-        gearUpgradeList.setLayout(new BoxLayout(gearUpgradeList, BoxLayout.Y_AXIS));
         gearUpgradeList.setOpaque(false);
         gearUpgradeList.setAlignmentX(Component.LEFT_ALIGNMENT);
         gearUpgradeList.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
@@ -2573,17 +2571,27 @@ public class IronAssistantPanel extends PluginPanel
             plan = GearUpgradePlan.empty(style, "Press Refresh account to analyze your combat gear.");
         }
 
+        boolean highlighting = plugin.isGearUpgradeHighlightActive();
+        gearHighlightButton.setText(highlighting ? "Clear highlights" : "Highlight owned gear");
+        gearHighlightButton.setEnabled(!plan.getEquipNow().isEmpty() || highlighting);
+
+        // XP ticks and inventory changes often produce the very same plan.
+        // Preserve the scroll position and the user's expanded sections.
+        if (plan.equals(displayedGear)) return;
+        displayedGear = plan;
         setTextIfChanged(gearStatus, plan.getStatus());
-        gearHighlightButton.setText(plugin.isGearUpgradeHighlightActive()
-            ? "Unhighlight upgrades" : "Highlight owned upgrades");
-        gearHighlightButton.setEnabled(!plan.getEquipNow().isEmpty() || plugin.isGearUpgradeHighlightActive());
 
         gearUpgradeList.removeAll();
-        gearUpgradeList.add(gearUpgradeSection("gear-equip-now", "Owned improvements", plan.getEquipNow(),
-            "No clear owned improvement beats the recognized comparison item in the curated " + style.getLabel().toLowerCase(Locale.ROOT) + " paths."));
+        if (plan.getWeaponGoal() != null)
+        {
+            gearUpgradeList.add(weaponGoalCard(plan.getWeaponGoal()));
+            gearUpgradeList.add(Box.createVerticalStrut(7));
+        }
+        gearUpgradeList.add(gearUpgradeSection("gear-equip-now", "Owned upgrades", plan.getEquipNow(),
+            "No clear upgrade found. Open your bank to refresh owned gear."));
         gearUpgradeList.add(Box.createVerticalStrut(7));
-        gearUpgradeList.add(gearUpgradeSection("gear-next", "Next realistic upgrades", plan.getNextTargets(),
-            "No nearby curated milestone was found. Check Later upgrades or keep progressing your account."));
+        gearUpgradeList.add(gearUpgradeSection("gear-next", "Other goals", plan.getNextTargets(),
+            "No other nearby upgrades found."));
         gearUpgradeList.add(Box.createVerticalStrut(7));
         gearUpgradeList.add(gearUpgradeSection("gear-later", "Later upgrades", plan.getLater(),
             "No longer-term curated milestones in this style yet."));
@@ -2594,10 +2602,46 @@ public class IronAssistantPanel extends PluginPanel
         gearUpgradeList.repaint();
     }
 
+    private JPanel weaponGoalCard(GearUpgrade goal)
+    {
+        boolean complete = goal.getState() == GearUpgrade.State.PATH_COMPLETE;
+        boolean locked = goal.getState() == GearUpgrade.State.OWNED_LOCKED;
+        RunColumn card = new RunColumn();
+        card.setOpaque(true);
+        card.setBackground(CARD);
+        card.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createMatteBorder(0, 3, 0, 0, complete ? GREEN : GOLD),
+            BorderFactory.createEmptyBorder(8, 8, 8, 8)));
+        card.add(wrappedText("WEAPON GOAL", complete ? GREEN : GOLD, CompanionTheme.LABEL));
+        card.add(Box.createVerticalStrut(3));
+        card.add(wrappedText(goal.getTargetItem(), CompanionTheme.TEXT, CompanionTheme.TITLE.deriveFont(14f)));
+        if (complete || locked)
+            card.add(wrappedText(complete ? "Owned • Path complete" : "Owned • Unlock next", complete ? GREEN : GOLD, CompanionTheme.LABEL));
+        else if (!goal.getCurrentItem().isEmpty() && !goal.isComparisonUncertain())
+            card.add(wrappedText("From: " + goal.getCurrentItem(), MUTED, CompanionTheme.BODY));
+        card.add(Box.createVerticalStrut(5));
+        card.add(wrappedText(goal.getReason(), CompanionTheme.TEXT, CompanionTheme.BODY));
+        if (!complete)
+        {
+            String requirement = goal.isReady() ? "Wield: " + goal.getRequirement()
+                : "Need: " + String.join(" • ", goal.getBlockers());
+            card.add(wrappedText(requirement, goal.isReady() ? GREEN : GOLD, CompanionTheme.LABEL));
+        }
+        if (!goal.getSource().isEmpty())
+            card.add(wrappedText("Get: " + goal.getSource(), MUTED, CompanionTheme.BODY));
+        if (goal.isComparisonUncertain())
+            card.add(wrappedText("Equipped weapon unranked. This is a style goal only.", MUTED, CompanionTheme.BODY));
+        JButton wiki = CompanionTheme.button("Weapon guide");
+        wiki.setToolTipText("Open the Old School RuneScape Wiki");
+        wiki.addActionListener(e -> plugin.openWikiUrl(goal.getWikiUrl(), goal.getTargetItem()));
+        card.add(Box.createVerticalStrut(6));
+        card.add(wiki);
+        return card;
+    }
+
     private JPanel gearUpgradeSection(String key, String title, List<GearUpgrade> upgrades, String emptyText)
     {
-        JPanel content = new JPanel();
-        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+        JPanel content = new RunColumn();
         content.setOpaque(false);
         if (upgrades == null || upgrades.isEmpty())
         {
@@ -2623,8 +2667,7 @@ public class IronAssistantPanel extends PluginPanel
 
     private JPanel gearUpgradeRow(GearUpgrade upgrade)
     {
-        JPanel row = new JPanel();
-        row.setLayout(new BoxLayout(row, BoxLayout.Y_AXIS));
+        JPanel row = new RunColumn();
         row.setOpaque(false);
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
@@ -2792,7 +2835,10 @@ public class IronAssistantPanel extends PluginPanel
         refreshRoutineLabels();
         supplyPlanner.refresh();
         refreshSession();
+        displayedGear = null;
         gearUpgradeList.removeAll();
+        gearHighlightButton.setEnabled(false);
+        gearHighlightButton.setText("Highlight owned gear");
         gearStatus.setText("Log in to analyze this account's gear.");
     }
 

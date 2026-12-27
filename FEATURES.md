@@ -116,7 +116,9 @@ Open **Quest → Roadmap**:
 
 ### Gear
 The Gear tab is a curated Ironman upgrade advisor rather than a BIS/DPS calculator.
-- Melee / Ranged / Magic views
+- **Weapon goal** stays above other upgrades for Melee, Ranged and Magic. The path uses your equipped items, inventory and last bank and Group Storage scans. Refresh storage after trading or moving gear.
+- A weapon you already own can show a level, quest, repair or charging step. Drop requirements are separate from wield requirements. The last tracked weapon stays visible as **Path complete**.
+- Goals are suggestions for the selected style, not a universal ranking. Unrecognised equipped weapons are not marked for replacement. Check ammunition and remaining charges in game. For a task-specific setup use **Plan → Slayer**.
 - owned improvements already visible in your account storage
 - next realistic upgrade milestones
 - requirements/readiness and normal acquisition source

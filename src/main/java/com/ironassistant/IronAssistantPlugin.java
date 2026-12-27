@@ -263,7 +263,7 @@ public class IronAssistantPlugin extends Plugin
     private volatile List<String> bankJunkHighlightNames = Collections.emptyList();
     private volatile boolean gearUpgradeHighlightActive;
     private volatile GearStyle gearUpgradeHighlightStyle = GearStyle.MELEE;
-    private volatile List<String> gearUpgradeHighlightNames = Collections.emptyList();
+    private volatile List<GearUpgrade> highlightedGear = Collections.emptyList();
     private volatile FarmingAccessProfile farmingAccessProfile;
     private WorldMapPoint activeWorldMapPoint;
     private ScheduledFuture<?> birdhouseNotificationTask;
@@ -1287,9 +1287,12 @@ public class IronAssistantPlugin extends Plugin
         {
             return true;
         }
-        if (gearUpgradeHighlightActive && matchesAnyItemMatcher(gearUpgradeHighlightNames, itemName))
+        if (gearUpgradeHighlightActive)
         {
-            return true;
+            for (GearUpgrade item : highlightedGear)
+            {
+                if (item.matchesOwnedItem(itemId, itemName)) return true;
+            }
         }
         if (!activeSlayerLoadoutMatchers.isEmpty())
         {
@@ -1325,7 +1328,7 @@ public class IronAssistantPlugin extends Plugin
         if (gearUpgradeHighlightActive && chosen == gearUpgradeHighlightStyle)
         {
             gearUpgradeHighlightActive = false;
-            gearUpgradeHighlightNames = Collections.emptyList();
+            highlightedGear = Collections.emptyList();
             updatePanelGearOnly();
             setPanelStatus("Gear upgrade highlights cleared.");
             return;
@@ -1333,26 +1336,19 @@ public class IronAssistantPlugin extends Plugin
 
         gearUpgradeHighlightStyle = chosen;
         GearUpgradePlan plan = gearUpgradeService.analyze(currentSnapshot, chosen);
-        List<String> matchers = new ArrayList<>();
-        for (GearUpgrade upgrade : plan.getEquipNow())
-        {
-            if (upgrade != null && upgrade.getItemMatcher() != null && !upgrade.getItemMatcher().trim().isEmpty())
-            {
-                matchers.add(upgrade.getItemMatcher());
-            }
-        }
-        if (matchers.isEmpty())
+        List<GearUpgrade> upgrades = plan.getEquipNow();
+        if (upgrades.isEmpty())
         {
             gearUpgradeHighlightActive = false;
-            gearUpgradeHighlightNames = Collections.emptyList();
+            highlightedGear = Collections.emptyList();
             updatePanelGearOnly();
             setPanelStatus("No clear owned " + chosen.getLabel().toLowerCase(Locale.ROOT) + " upgrades to highlight right now.");
             return;
         }
-        gearUpgradeHighlightNames = Collections.unmodifiableList(matchers);
+        highlightedGear = upgrades;
         gearUpgradeHighlightActive = true;
         updatePanelGearOnly();
-        setPanelStatus("Highlighted " + matchers.size() + " owned " + chosen.getLabel().toLowerCase(Locale.ROOT) + " upgrade" + (matchers.size() == 1 ? "" : "s") + ".");
+        setPanelStatus("Highlighted " + upgrades.size() + " owned " + chosen.getLabel().toLowerCase(Locale.ROOT) + " upgrade" + (upgrades.size() == 1 ? "" : "s") + ".");
     }
 
     void updateGearHighlightStyle(GearStyle style)
@@ -1374,19 +1370,8 @@ public class IronAssistantPlugin extends Plugin
             return;
         }
         GearUpgradePlan plan = gearUpgradeService.analyze(currentSnapshot, gearUpgradeHighlightStyle);
-        List<String> matchers = new ArrayList<>();
-        for (GearUpgrade upgrade : plan.getEquipNow())
-        {
-            if (upgrade != null && upgrade.getItemMatcher() != null && !upgrade.getItemMatcher().trim().isEmpty())
-            {
-                matchers.add(upgrade.getItemMatcher());
-            }
-        }
-        gearUpgradeHighlightNames = Collections.unmodifiableList(matchers);
-        if (matchers.isEmpty())
-        {
-            gearUpgradeHighlightActive = false;
-        }
+        highlightedGear = plan.getEquipNow();
+        gearUpgradeHighlightActive = !highlightedGear.isEmpty();
     }
 
     private void updatePanelGearOnly()
@@ -2331,7 +2316,7 @@ public class IronAssistantPlugin extends Plugin
         excludedFarmingPatchKeys = Collections.emptySet();
         farmingAccessProfile = null;
         gearUpgradeHighlightActive = false;
-        gearUpgradeHighlightNames = Collections.emptyList();
+        highlightedGear = Collections.emptyList();
         farmingIntegrationService.resetContract();
         cancelBirdhouseNotification();
         lastBirdhouseAlert = 0L;

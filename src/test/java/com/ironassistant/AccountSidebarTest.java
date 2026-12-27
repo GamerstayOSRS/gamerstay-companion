@@ -1,6 +1,9 @@
 package com.ironassistant;
 
 import com.ironassistant.model.AccountSnapshot;
+import com.ironassistant.model.ItemStackSnapshot;
+import com.ironassistant.gear.GearStyle;
+import com.ironassistant.gear.GearUpgradeService;
 import com.ironassistant.roadmap.QuestRoadmapReader;
 import com.ironassistant.roadmap.Roadmap;
 import com.ironassistant.routines.FarmingPatchSnapshot;
@@ -105,7 +108,7 @@ public class AccountSidebarTest
         return List.of(start, mid, late, cape, start);
     }
 
-    @Test public void progressionChangesBothTabsAndReturnsToFirstProfile() throws Exception
+    @Test public void progressionChangesTabsAndReturnsToFirstProfile() throws Exception
     {
         SwingUtilities.invokeAndWait(() -> {
             LookAndFeel previous = UIManager.getLookAndFeel();
@@ -115,7 +118,11 @@ public class AccountSidebarTest
                 IronAssistantPlugin plugin = FarmingRunLayoutTest.plugin(FarmingPatchSnapshot.State.GROWING);
                 when(plugin.isRoadmapHideCompleted()).thenReturn(true);
                 IronAssistantPanel panel = new IronAssistantPanel(plugin);
-                try { exercise(panel, plugin); }
+                try
+                {
+                    exercise(panel, plugin);
+                    exerciseGear(panel, plugin);
+                }
                 finally { panel.shutdown(); }
             }
             finally
@@ -203,6 +210,55 @@ public class AccountSidebarTest
             }
             search.setText("desert");
             scroll.getVerticalScrollBar().setValue(100);
+        }
+    }
+
+    private void exerciseGear(IronAssistantPanel panel, IronAssistantPlugin plugin)
+    {
+        JTabbedPane tabs = field(panel, "tabs");
+        JComboBox<GearStyle> styles = field(panel, "gearStyleChoice");
+        JPanel list = field(panel, "gearUpgradeList");
+        GearUpgradeService service = new GearUpgradeService();
+        List<Profile> profiles = samples();
+        Profile mid = profiles.get(1);
+        mid.data.equipment.add(new ItemStackSnapshot(3, 4151, "Abyssal whip", 1));
+        mid.data.inventory.add(new ItemStackSnapshot(0, 9185, "Rune crossbow", 1));
+        mid.data.inventory.add(new ItemStackSnapshot(1, 12924, "Toxic blowpipe (empty)", 1));
+        Profile late = profiles.get(2);
+        late.data.equipment.add(new ItemStackSnapshot(3, 11907, "Trident of the seas", 1));
+        Profile cape = profiles.get(3);
+        cape.data.equipment.add(new ItemStackSnapshot(3, 27275, "Tumeken's shadow", 1));
+
+        String[] expected = {"Mithril scimitar", "Osmumten's fang", "Toxic blowpipe (empty)",
+            "Trident of the swamp", "Tumeken's shadow", "Staff of fire"};
+        int n = 0;
+        for (Profile p : List.of(profiles.get(0), mid, mid, late, cape, profiles.get(0)))
+        {
+            String name = p.data.account.username;
+            when(plugin.getPlanningProfile()).thenReturn(name);
+            doAnswer(i -> service.analyze(p.data, i.getArgument(0)))
+                .when(plugin).getGearUpgradePlan(any(GearStyle.class));
+            panel.setSnapshot(name, p.data.account.combatLevel, p.data.account.totalLevel, List.of(), Set.of(), null, null);
+            tabs.setSelectedIndex(3);
+            GearStyle style = n < 2 ? GearStyle.MELEE : n == 2 ? GearStyle.RANGED : GearStyle.MAGIC;
+            if (styles.getSelectedItem() != style) styles.setSelectedItem(style);
+            capture(panel, name, "gear-" + style.name().toLowerCase(Locale.ROOT));
+            JPanel card = (JPanel) list.getComponent(0);
+            assertTrue(card.isVisible());
+            assertEquals("WEAPON GOAL", ((JTextArea) card.getComponent(0)).getText());
+            assertEquals(expected[n++], ((JTextArea) card.getComponent(2)).getText());
+            // The early-game list can fit entirely in an 850px window.
+            panel.setSize(225, 470);
+            for (int k = 0; k < 4; k++) layout(panel);
+            JScrollPane scroll = (JScrollPane) SwingUtilities.getAncestorOfClass(JScrollPane.class, list);
+            scroll.getVerticalScrollBar().setValue(90);
+            int position = scroll.getVerticalScrollBar().getValue();
+            assertTrue(position > 0);
+            panel.setSnapshot(name, p.data.account.combatLevel, p.data.account.totalLevel, List.of(), Set.of(), null, null);
+            layout(panel);
+            assertSame(card, list.getComponent(0));
+            assertEquals(position, scroll.getVerticalScrollBar().getValue());
+            scroll.getVerticalScrollBar().setValue(0);
         }
     }
 

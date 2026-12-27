@@ -2,7 +2,7 @@
 
 **What can I do with the time and supplies I have?** Gamerstay Companion suggests a goal, shows what your character already has, and keeps the next step in the RuneLite sidebar. It works for regular accounts, Ironmen and Group Ironmen.
 
-**v0.30.0-RC2 · Release candidate · Not yet listed on the Plugin Hub**
+**v0.30.0-RC3 · Release candidate · Not yet listed on the Plugin Hub**
 
 [Release checks and data access](RELEASE-REVIEW.md) · [How recommendations work](RECOMMENDATIONS.md)
 
@@ -27,7 +27,7 @@
 | Plan | Choose a goal, time a session, compare [Slayer loadouts](SLAYER.md) or track [profit](PROFIT-TRACKER.md) at GE, High Alch or shop prices. |
 | Runs | Check your contract, prepare [farm runs](FARMING-RUNS.md), see protection costs and track birdhouses. |
 | Quest | Hide completed quests, follow a [roadmap](ROADMAP-DATA.md), check [quest items](QUEST-ITEM-DATA.md) or review [diary rewards](DIARY-DATA.md). |
-| Gear | Compare owned upgrades with the equipment your character can use. Review conditional unlocks in game. |
+| Gear | Pick Melee, Ranged or Magic for a weapon goal. See what to train, where to get it and which owned upgrades you can equip. |
 | Data | Review the progress journal and import older preferences. |
 
 Enable **Time Tracking** for patch observations and **Slayer** for assignment details. **Shortest Path** provides optional routing. **Quest Helper** is optional for walkthroughs. Gamerstay provides guidance; you make the moves, withdrawals and combat decisions.

@@ -30,7 +30,6 @@ public class GearUpgradeService
     private static final int HEAD = 0;
     private static final int CAPE = 1;
     private static final int NECK = 2;
-    private static final int WEAPON = 3;
     private static final int BODY = 4;
     private static final int OFFHAND = 5;
     private static final int LEGS = 7;
@@ -60,6 +59,7 @@ public class GearUpgradeService
         List<GearUpgrade> next = new ArrayList<>();
         List<GearUpgrade> later = new ArrayList<>();
 
+        GearUpgrade weaponGoal = WeaponPath.forStyle(chosen).analyze(snapshot, equipNow);
         for (Path path : paths.getOrDefault(chosen, Collections.emptyList()))
         {
             evaluatePath(snapshot, path, equipNow, next, later);
@@ -80,11 +80,8 @@ public class GearUpgradeService
             next = new ArrayList<>(next.subList(0, 5));
         }
 
-        String status = "Curated " + chosen.getLabel().toLowerCase(Locale.ROOT)
-            + " milestones • " + equipNow.size() + " owned upgrade"
-            + (equipNow.size() == 1 ? "" : "s") + " ready • " + next.size() + " realistic target"
-            + (next.size() == 1 ? "" : "s");
-        return new GearUpgradePlan(chosen, equipNow, next, later, status);
+        String status = equipNow.size() + " ready • " + next.size() + " other goal" + (next.size() == 1 ? "" : "s");
+        return new GearUpgradePlan(chosen, weaponGoal, equipNow, next, later, status);
     }
 
     private void evaluatePath(AccountSnapshot snapshot, Path path,
@@ -283,13 +280,13 @@ public class GearUpgradeService
         return gap;
     }
 
-    private static int level(AccountSnapshot snapshot, String skill)
+    static int level(AccountSnapshot snapshot, String skill)
     {
-        AccountSnapshot.SkillSnapshot value = snapshot.skills.get(skill.toLowerCase(Locale.ROOT));
+        AccountSnapshot.SkillSnapshot value = snapshot.skills == null ? null : snapshot.skills.get(skill.toLowerCase(Locale.ROOT));
         return value == null ? 0 : value.level;
     }
 
-    private static boolean questFinished(AccountSnapshot snapshot, String quest)
+    static boolean questFinished(AccountSnapshot snapshot, String quest)
     {
         if (snapshot.quests == null || snapshot.quests.finished == null) return false;
         for (String finished : snapshot.quests.finished)
@@ -299,12 +296,12 @@ public class GearUpgradeService
         return false;
     }
 
-    private static String normalize(String value)
+    static String normalize(String value)
     {
         return value == null ? "" : value.toLowerCase(Locale.ROOT).replace('’', '\'').trim();
     }
 
-    private static String title(String value)
+    static String title(String value)
     {
         if (value == null || value.isEmpty()) return "Skill";
         return Character.toUpperCase(value.charAt(0)) + value.substring(1);
@@ -313,11 +310,6 @@ public class GearUpgradeService
     private static List<Path> meleePaths()
     {
         List<Path> out = new ArrayList<>();
-        out.add(new Path("Weapon", WEAPON, 100,
-            tier("Rune scimitar", 5, "Reliable early melee weapon.", "Smithing or monster drops", "Rune_scimitar", skills("attack", 40)).baseline(),
-            tier("Dragon scimitar", 45, "A major general-purpose melee weapon milestone before later Slayer weapons.", "Ape Atoll weapon shop after Monkey Madness I", "Dragon_scimitar", skills("attack", 60), "Monkey Madness I"),
-            tier("Zombie axe", 55, "Strong midgame crush/slash option and a substantial step above early dragon weapons for many targets.", "Armoured zombies after Defender of Varrock access", "Zombie_axe", skills("attack", 65), "Defender of Varrock"),
-            tier("Abyssal whip", 80, "Core fast melee weapon for a large part of Ironman progression.", "Abyssal demons", "Abyssal_whip", skills("attack", 70, "slayer", 85))));
         out.add(new Path("Off-hand", OFFHAND, 95,
             tier("Rune kiteshield", 5, "Basic defensive off-hand.", "Smithing or drops", "Rune_kiteshield", skills("defence", 40)).baseline(),
             tier("Rune defender", 20, "Strong offensive defender milestone.", "Warriors' Guild cyclopes", "Rune_defender", skills("attack", 40, "defence", 40)).baseline(),
@@ -365,9 +357,6 @@ public class GearUpgradeService
             tier("Green d'hide chaps", 5, "Reliable early ranged leg armour.", "Crafting or shops", "Green_d%27hide_chaps", skills("ranged", 40)).baseline(),
             tier("Black d'hide chaps", 35, "Strong, accessible ranged leg upgrade.", "Crafting, clues or monster drops", "Black_d%27hide_chaps", skills("ranged", 70)),
             tier("Karil's leatherskirt", 45, "Strong Barrows ranged leg armour.", "Barrows", "Karil%27s_leatherskirt", skills("ranged", 70, "defence", 70))));
-        out.add(new Path("Weapon", WEAPON, 85,
-            tier("Magic shortbow", 5, "Fast general ranged weapon for early/mid progression.", "Fletching or hard clues", "Magic_shortbow", skills("ranged", 50)).baseline(),
-            tier("Rune crossbow", 60, "Important Ironman ranged weapon milestone with access to strong enchanted bolt options.", "Crazy archaeologist, smithing or fletching route", "Rune_crossbow", skills("ranged", 61))));
         out.add(new Path("Gloves", GLOVES, 55,
             tierAliases("Rune gloves", Arrays.asList("rune gloves"), 5, "Useful all-style gloves.", "Culinaromancer's Chest", "Rune_gloves", Collections.emptyMap()).baseline(),
             tier("Barrows gloves", 50, "Excellent ranged gloves until much later specialized upgrades.", "Complete Recipe for Disaster", "Barrows_gloves", Collections.emptyMap(), "Recipe for Disaster")));
@@ -377,10 +366,6 @@ public class GearUpgradeService
     private static List<Path> magicPaths()
     {
         List<Path> out = new ArrayList<>();
-        out.add(new Path("Weapon", WEAPON, 90,
-            tier("Iban's staff", 25, "Excellent early questing/bossing magic weapon because Iban Blast hits hard before powered staves.", "Underground Pass", "Iban%27s_staff", skills("magic", 50), "Underground Pass"),
-            tierAliases("Trident of the seas", Arrays.asList("trident of the seas", "trident of the seas (full)"), 75,
-                "Major powered-staff milestone that frees you from manual spell casting for many PvM encounters.", "Kraken cave monsters", "Trident_of_the_seas", skills("magic", 75, "slayer", 87))));
         out.add(new Path("Body", BODY, 60,
             tier("Mystic robe top", 10, "Core accessible magic accuracy body.", "Magic Guild / Slayer drops", "Mystic_robe_top", skills("magic", 40, "defence", 20)),
             tier("Ahrim's robetop", 45, "Strong Barrows magic armour milestone.", "Barrows", "Ahrim%27s_robetop", skills("magic", 70, "defence", 70))));

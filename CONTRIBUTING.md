@@ -11,7 +11,7 @@ Use JDK 11. Keep `ironassistant` configuration keys and the `gamerstay-companion
 
 ## Solo regression checks
 
-Run `./gradlew checkPackagedPlugin --tests '*AccountSidebarTest'` to render the Plan and Quest tabs to `build/reports/account-previews/` at widths of 225 and 340 pixels. Use `gradlew.bat` on Windows. The test uses one real sidebar, four simulated profiles and the production quest and recommendation services. It switches back to the first character, checks the visible task IDs, filters, scroll positions and wrapped text, and writes 16 PNGs. These are offscreen renders, not screenshots of live accounts.
+Run `./gradlew checkPackagedPlugin --tests '*AccountSidebarTest'` to render Plan, Quest and Gear to `build/reports/account-previews/` at widths of 225 and 340 pixels. Use `gradlew.bat` on Windows. The test uses one real sidebar, four simulated profiles and the production quest, recommendation and gear services. It switches back to the first character, checks the visible task IDs, filters, weapon goals, scroll positions and wrapped text, and writes 28 PNGs. These are offscreen renders, not screenshots of live accounts.
 
 Run the normal check task above. The three-character test in PlanningAccountLifecycleTest uses real temporary profile files, login callbacks and the production recommendation engine. PlanScrollRefreshTest exercises the Swing sidebar; ProfitServiceTest and ProfitPanelTest cover reconnects, recovering unreadable data and account isolation. These also run against the packaged JAR. See [release review](RELEASE-REVIEW.md) for limits and a short live test.
 

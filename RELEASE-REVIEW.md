@@ -1,6 +1,6 @@
 # Gamerstay Companion · Release candidate review
 
-Scope: 0.30.0-RC2, public author **Gamerstay**, internal name **gamerstay-companion**. This is a maintainer review. [RuneLite's review](https://github.com/runelite/runelite/wiki/Plugin-Hub-Review) and [feature policy](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features) apply to the submitted commit. Recheck them before submitting.
+Scope: 0.30.0-RC3, public author **Gamerstay**, internal name **gamerstay-companion**. This is a maintainer review. [RuneLite's review](https://github.com/runelite/runelite/wiki/Plugin-Hub-Review) and [feature policy](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features) apply to the submitted commit. Recheck them before submitting.
 
 ## Data access
 
@@ -17,9 +17,11 @@ Scope: 0.30.0-RC2, public author **Gamerstay**, internal name **gamerstay-compan
 - Guidance consists of panels, item highlights, status overlays, reminders, route markers and messages. The player travels, fights, uses items and banks manually. The review checked runtime source for input synthesis, menu invocation, process launches, reflection, arbitrary file access and writes to other plugins' configuration. Test fixtures and local packaging scripts are separate from runtime.
 - Profit reuses calculated item rows when only time or status changes. Paused ledgers do not rebuild on idle ticks. A missing inventory is a break in observation, never a zero-value inventory. Failed saves warn and retry; changes still unsaved at logout may be lost.
 - Account reads have generation guards. A failed first snapshot retries at ten-tick intervals; ordinary XP ticks do not rebuild goals. A character switch clears the prior filter and daily state before showing the new plan.
-- Java 11 runtime target. Gradle supplies compile-time RuneLite and Lombok dependencies. Test tools and Windows launcher files do not go in the runtime JAR. See [source attributions](THIRD-PARTY.md), [icon provenance](BRANDING.md) and [verification procedure](CONTRIBUTING.md). The readiness checker checks the bundled notices and compares packaged resources with source. No new external runtime dependency in RC2.
+- Java 11 runtime target. Gradle supplies compile-time RuneLite and Lombok dependencies. Test tools and Windows launcher files do not go in the runtime JAR. See [source attributions](THIRD-PARTY.md), [icon provenance](BRANDING.md) and [verification procedure](CONTRIBUTING.md). The readiness checker checks the bundled notices and compares packaged resources with source. No new external runtime dependency in RC3.
 
 ## Repeatable checks and boundaries
+
+RC3 adds weapon goals to Gear. The path reads existing snapshots, uses base levels and exact weapon names, and opens a fixed OSRS Wiki article only when the player clicks the guide. No additional networking, saved data, game actions or client hooks. The sidebar reuses unchanged plans. The packaged checks exercise style changes, returning to a previous profile, item variants, wield and quest gates, highlights and scrolling. For a live check, open the bank then switch between all three styles. Check a known weapon and its next goal before and after changing equipment.
 
 RC2 adds an offscreen sidebar replay across four simulated characters. Quest progress counts completed catalogue entries (including stages and miniquests), not quest points. Changing characters with Quest open now reloads that character's saved goals. An all-complete catalogue and an account with every remaining quest already selected have different empty states. No new saved keys or external services.
 

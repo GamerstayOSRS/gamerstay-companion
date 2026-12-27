@@ -5,13 +5,16 @@ import java.util.Collections;
 import java.util.List;
 
 /** One curated Ironman gear upgrade suggestion. */
+@lombok.EqualsAndHashCode
 public class GearUpgrade
 {
     public enum State
     {
         EQUIP_NOW,
         NEXT_TARGET,
-        LATER
+        LATER,
+        OWNED_LOCKED,
+        PATH_COMPLETE
     }
 
     private final String slot;
@@ -63,5 +66,17 @@ public class GearUpgrade
     public boolean isReady()
     {
         return blockers.isEmpty();
+    }
+
+    public boolean matchesOwnedItem(int itemId, String name)
+    {
+        if (state != State.EQUIP_NOW || itemMatcher.isEmpty()) return false;
+        String item = GearUpgradeService.normalize(name);
+        String matcher = GearUpgradeService.normalize(itemMatcher);
+        if ("Weapon".equals(slot))
+        {
+            return itemId != net.runelite.api.gameval.ItemID.BROKENIBANSTAFF && item.equals(matcher);
+        }
+        return item.contains(matcher);
     }
 }

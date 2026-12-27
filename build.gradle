@@ -28,7 +28,7 @@ dependencies {
 }
 
 group = 'com.ironassistant'
-version = '0.30.0-RC2'
+version = '0.30.0-RC3'
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
@@ -71,6 +71,7 @@ tasks.register('checkPackagedPlugin', Test) {
         includeTestsMatching 'com.ironassistant.PlanScrollRefreshTest'
         includeTestsMatching 'com.ironassistant.PlanningAccountLifecycleTest'
         includeTestsMatching 'com.ironassistant.AccountSidebarTest'
+        includeTestsMatching 'com.ironassistant.GearUpgradeServiceTest'
         includeTestsMatching 'com.ironassistant.ProfitPanelTest'
         includeTestsMatching 'com.ironassistant.profit.ProfitServiceTest'
         includeTestsMatching 'com.ironassistant.overlay.ProfitOverlayTest'

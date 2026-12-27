@@ -91,6 +91,23 @@ public class PlanningAccountLifecycleTest
         restoreIdentity();
     }
 
+    @Test public void weaponHighlightsOnlyFollowUsableItemsForTheSelectedStyle() throws Exception
+    {
+        when(((IronAssistantConfig) get("config")).highlightTaskItems()).thenReturn(true);
+        put("gearUpgradeService", new com.ironassistant.gear.GearUpgradeService());
+        put("currentSnapshot", snapshot);
+        snapshot.skills.put("ranged", new AccountSnapshot.SkillSnapshot(74, 82, 0));
+        snapshot.inventory.add(new com.ironassistant.model.ItemStackSnapshot(0, 9185, "Rune crossbow", 1));
+        snapshot.inventory.add(new com.ironassistant.model.ItemStackSnapshot(1, 12926, "Toxic blowpipe", 1));
+        plugin.toggleGearUpgradeHighlights(com.ironassistant.gear.GearStyle.RANGED);
+        assertTrue(plugin.shouldHighlightItem("Rune crossbow"));
+        assertFalse(plugin.shouldHighlightItem("Rune crossbow (u)"));
+        assertFalse(plugin.shouldHighlightItem("Toxic blowpipe"));
+        plugin.updateGearHighlightStyle(com.ironassistant.gear.GearStyle.MAGIC);
+        assertFalse(plugin.shouldHighlightItem("Rune crossbow"));
+        assertFalse(plugin.isGearUpgradeHighlightActive());
+    }
+
     @Test public void slayerRouteAndItemHighlightsAreIndependent() throws Exception
     {
         IronAssistantConfig settings = (IronAssistantConfig) get("config");
