@@ -26,6 +26,8 @@ The snapshot refreshes on login, manual Refresh and the existing quest-update sc
 
 The global display preference `roadmapHideCompleted` defaults to true and hides only quests positively observed finished. Hidden saved goals are retained and count toward the limit; uncheck the filter to manage them.
 
+The progress bar counts all completed catalogue entries, including miniquests and individual stages. It is independent of the search filter and selected goals. It does not measure quest points or certify quest cape eligibility. When every unfinished entry is already selected, the picker stays hidden until a slot is available and there is a matching entry to add.
+
 Only the selected goal IDs are saved in `unlockRoadmapV1`, using explicit per-character profile keys. At most three goals are retained. Invalid/newer saved data and conflicting goal edits are kept for review. Queued callbacks and displayed controls are guarded against account changes.
 
 Session entries use stable `quest:<RuneLite enum>` or `skill:<name>:<level>` keys. Re-saving a bookmark preserves personal notes, queue order, time budget and the current countdown. Finishing a Session step is manual; it does not mark a game quest complete. A bookmark may outlive its originating goal, and **Open roadmap** opens the account's current goal selection.

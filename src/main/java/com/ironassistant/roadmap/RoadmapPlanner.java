@@ -79,7 +79,9 @@ public final class RoadmapPlanner
         plan.training.sort(Comparator.comparingInt((Training t) -> t.goals.size()).reversed()
             .thenComparingLong(t -> t.nextXp).thenComparing(t -> t.skill));
         plan.available = true;
-        plan.status = plan.steps.size() + " quests left · " + plan.training.size() + " skills to train";
+        int remaining = plan.steps.size(), skills = plan.training.size();
+        plan.status = remaining + (remaining == 1 ? " quest" : " quests") + " left · "
+            + skills + (skills == 1 ? " skill" : " skills") + " to train";
         return plan;
     }
 

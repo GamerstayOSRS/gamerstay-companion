@@ -201,7 +201,7 @@ public class RecommendationService
                 .build();
 
             tasks.add(TaskRecommendation.builder("ranged_70", "Train Ranged toward 70", TaskCategory.SKILLING)
-                .summary("Your Ranged level is behind your melee and Magic. Bring it toward 70 so more midgame PvM and quest combat feels comfortable.")
+                .summary("Ranged " + ranged + " → 70. Train on suitable Slayer tasks or work on quest combat.")
                 .whyNow("Ranged becomes increasingly important for bosses and mixed-style PvM. You can train it at the same time as Slayer instead of doing a separate grind.")
                 .payoff("A more balanced combat account and easier access to future PvM progression.")
                 .wiki(WIKI + "Ranged_training")

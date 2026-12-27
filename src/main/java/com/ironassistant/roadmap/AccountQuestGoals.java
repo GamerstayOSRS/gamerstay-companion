@@ -96,7 +96,9 @@ public final class AccountQuestGoals
             String title = training ? skill + " " + required + " for " + next.name : (next.started ? "Continue " : "Work toward ") + next.name;
             TaskRecommendation.Builder task = TaskRecommendation.builder(id, title, training ? TaskCategory.SKILLING : TaskCategory.QUESTING)
                 .summary(training ? skill + " " + current + " → " + required + ". Clear this skill requirement for " + next.name + "."
-                    : "Next prerequisite toward " + target.name + ". Open Roadmap to review the remaining checks.")
+                    : next == target ? (next.started ? "Already started. Check your next step in the roadmap."
+                        : "Quest prerequisites met. Check the roadmap for other requirements.")
+                    : "Complete this step toward " + target.name + ". Check the roadmap for remaining requirements.")
                 .whyNow(next.started ? "You have already started " + next.name + "."
                     : "The recorded quest prerequisites for " + next.name + " are complete; this step moves you toward " + target.name + ".")
                 .payoff(goal[1]).wiki(url).questGoal(goal[0]).today(true)

@@ -8,7 +8,7 @@ import javax.swing.plaf.basic.BasicTabbedPaneUI;
 /** Local styles only: never change the client look and feel or other plugins. */
 final class CompanionTheme
 {
-    static final String VERSION = "0.30.0-RC1";
+    static final String VERSION = "0.30.0-RC2";
     static final Color BASE = new Color(0x141B23), SECTION = new Color(0x1A242F),
         CARD = new Color(0x202D39), EDGE = new Color(0x374654), CONTROL = new Color(0x2A3948),
         TEXT = new Color(0xF2F6F8), MUTED = new Color(0xB2C3D0), ACTIVE = new Color(0x183C40),

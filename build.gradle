@@ -28,7 +28,7 @@ dependencies {
 }
 
 group = 'com.ironassistant'
-version = '0.30.0-RC1'
+version = '0.30.0-RC2'
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
@@ -65,10 +65,12 @@ tasks.register('checkPackagedPlugin', Test) {
     testClassesDirs = sourceSets.test.output.classesDirs
     classpath = files(sourceSets.test.output, artifact, configurations.testRuntimeClasspath)
     systemProperty 'gamerstay.candidate', artifact.absolutePath
+    systemProperty 'gamerstay.previews', layout.buildDirectory.dir('reports/account-previews').get().asFile.absolutePath
     filter {
         includeTestsMatching 'com.ironassistant.PluginStartupTest'
         includeTestsMatching 'com.ironassistant.PlanScrollRefreshTest'
         includeTestsMatching 'com.ironassistant.PlanningAccountLifecycleTest'
+        includeTestsMatching 'com.ironassistant.AccountSidebarTest'
         includeTestsMatching 'com.ironassistant.ProfitPanelTest'
         includeTestsMatching 'com.ironassistant.profit.ProfitServiceTest'
         includeTestsMatching 'com.ironassistant.overlay.ProfitOverlayTest'

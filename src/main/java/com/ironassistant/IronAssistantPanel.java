@@ -2767,6 +2767,7 @@ public class IronAssistantPanel extends PluginPanel
         renderQuestItemPlan(false);
         tasks = Collections.emptyList();
         ideaPage = 0; todayTaskIds = Collections.emptySet();
+        taskScroll.getVerticalScrollBar().setValue(0);
         category.setSelectedItem(TaskCategory.TODAY);
         completed = Collections.emptySet();
         activeTaskId = null;
@@ -2849,6 +2850,11 @@ public class IronAssistantPanel extends PluginPanel
             // onLoggedIn has already queued the new profile's timers before this snapshot.
             clearAccount(false);
             displayedProfile = profile;
+            if (profile != null && tabs.getSelectedIndex() == 2 && roadmapPanel.isVisible())
+            {
+                refreshRoadmap();
+                plugin.requestRoadmap(true);
+            }
         }
         if (!java.util.Objects.equals(accountLabel.getText(),username)) accountLabel.setText(username);
         String accountInfo = "Combat " + combat + " · Total " + total;

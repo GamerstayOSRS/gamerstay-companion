@@ -1,12 +1,12 @@
 package com.ironassistant;
 
 import com.ironassistant.roadmap.Roadmap;
+import com.ironassistant.roadmap.RoadmapStore;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Objects;
 import javax.swing.BorderFactory;
@@ -17,6 +17,7 @@ import javax.swing.JComboBox;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
@@ -36,6 +37,10 @@ final class RoadmapPanel extends JPanel
     private final JButton add;
     private final JCheckBox hideCompleted;
     private final JTextArea pickerStatus = text("", MUTED);
+    private final JTextArea progress = text("", GREEN);
+    private final JProgressBar completed = new JProgressBar();
+    private final JPanel picker = column();
+    private final JScrollPane scroll;
     private Roadmap.Plan shown = new Roadmap.Plan();
     private String profile;
     private String suggestedGoal;
@@ -56,20 +61,30 @@ final class RoadmapPanel extends JPanel
         JTextArea heading = text("Quest roadmap", GOLD);
         heading.setFont(CompanionTheme.TITLE.deriveFont(15f));
         body.add(heading);
-        body.add(text("Select goals to see shared requirements and next steps.", MUTED));
+        body.add(progress);
+        completed.setAlignmentX(Component.LEFT_ALIGNMENT);
+        completed.setMinimumSize(new Dimension(0, 6));
+        completed.setPreferredSize(new Dimension(100, 6));
+        completed.setMaximumSize(new Dimension(Integer.MAX_VALUE, 6));
+        completed.setBackground(CompanionTheme.CONTROL);
+        completed.setForeground(GREEN);
+        completed.getAccessibleContext().setAccessibleName("Completed roadmap entries");
+        body.add(completed);
+        body.add(Box.createVerticalStrut(5));
         body.add(hideCompleted);
         body.add(goals);
         body.add(Box.createVerticalStrut(6));
-        body.add(text("Find a quest or miniquest", MUTED));
+        picker.add(text("Find a quest or miniquest", MUTED));
         size(search); size(choices); size(section);
         search.setToolTipText("Search the bundled quest catalogue.");
-        body.add(search); body.add(Box.createVerticalStrut(4)); body.add(choices); body.add(pickerStatus);
+        picker.add(search); picker.add(Box.createVerticalStrut(4)); picker.add(choices); picker.add(pickerStatus);
         add = button("Add goal", () -> act(() ->
         {
             Roadmap.Choice selected = (Roadmap.Choice) choices.getSelectedItem();
             if (selected != null) plugin.changeRoadmapGoal(shown, selected.id, true);
         }));
-        body.add(add);
+        picker.add(add);
+        body.add(picker);
         body.add(Box.createVerticalStrut(4));
         body.add(button("Refresh roadmap", () -> { message.setText(""); plugin.requestRoadmap(true); }));
         body.add(Box.createVerticalStrut(6));
@@ -80,7 +95,7 @@ final class RoadmapPanel extends JPanel
         body.add(message);
         body.add(Box.createVerticalStrut(7));
         body.add(text("Base levels only. Boosts and future rewards are excluded. Quest data: Sep 2026.", MUTED));
-        JScrollPane scroll = new JScrollPane(body);
+        scroll = new JScrollPane(body);
         scroll.setBorder(BorderFactory.createEmptyBorder());
         scroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scroll.getViewport().setBackground(CompanionTheme.BASE);
@@ -106,6 +121,7 @@ final class RoadmapPanel extends JPanel
     void clear()
     {
         suggestedGoal = null;
+        scroll.getVerticalScrollBar().setValue(0);
         profile = null; shown = new Roadmap.Plan(); search.setText(""); section.setSelectedIndex(0); message.setText(""); render();
     }
     void refresh()
@@ -121,6 +137,20 @@ final class RoadmapPanel extends JPanel
     {
         goals.removeAll();
         Roadmap.Plan expected = shown;
+        int total = shown.choices.size();
+        int finished = (int) shown.choices.stream().filter(choice -> choice.complete).count();
+        boolean counted = shown.available && total > 0;
+        boolean allDone = counted && finished == total;
+        completed.setVisible(counted);
+        progress.setVisible(counted);
+        completed.setMaximum(total);
+        completed.setValue(finished);
+        progress.setText(finished + " / " + total + " entries complete");
+        progress.setToolTipText("Includes miniquests and individual quest stages, not a quest point count.");
+        completed.setToolTipText(progress.getToolTipText());
+        boolean allSelected = counted && hideCompleted.isSelected()
+            && shown.choices.stream().allMatch(c -> c.complete || shown.targets.contains(c.id));
+        picker.setVisible(!allSelected && shown.targets.size() < RoadmapStore.MAX_GOALS);
         int hiddenGoals = 0;
         for (String id : shown.targets)
         {
@@ -131,8 +161,14 @@ final class RoadmapPanel extends JPanel
             remove.setEnabled(shown.editable); row.add(remove); goals.add(row); goals.add(Box.createVerticalStrut(5));
         }
         if (hiddenGoals > 0) goals.add(text(hiddenGoals + (hiddenGoals == 1 ? " completed goal hidden." : " completed goals hidden.")
-            + " Uncheck the filter to view or remove " + (hiddenGoals == 1 ? "it." : "them."), MUTED));
+            + " Uncheck to manage.", MUTED));
+        if (allDone) goals.add(text("All quests and miniquests in this catalogue are complete. Check Plan for other goals.", GREEN));
+        else if (allSelected) goals.add(text("All remaining quests are on your roadmap.", MUTED));
+        else if (shown.targets.size() >= RoadmapStore.MAX_GOALS)
+            goals.add(text("All three slots are full. Remove a goal to add another.", MUTED));
         status.setText(shown.status);
+        status.setVisible(!allDone);
+        section.setVisible(!allDone && !shown.steps.isEmpty());
         section.setEnabled(shown.available);
         fillChoices();
         renderResults();
@@ -151,10 +187,11 @@ final class RoadmapPanel extends JPanel
                 choices.addItem(choice);
                 if (choice.id.equals(preferredId)) { choices.setSelectedItem(choice); suggestedGoal = null; }
             }
-        if (add != null) add.setEnabled(shown != null && shown.editable && shown.available && shown.targets.size() < 3 && choices.getItemCount() > 0);
+        if (add != null) add.setEnabled(shown != null && shown.editable && shown.available && shown.targets.size() < RoadmapStore.MAX_GOALS && choices.getItemCount() > 0);
         choices.setEnabled(shown != null && shown.available);
         pickerStatus.setText(shown != null && shown.available && choices.getItemCount() == 0
             ? (hideCompleted.isSelected() ? "No matching unfinished quests to add." : "No matching quests to add.") : "");
+        pickerStatus.setVisible(!pickerStatus.getText().isEmpty());
     }
     private void renderResults()
     {
@@ -163,7 +200,12 @@ final class RoadmapPanel extends JPanel
         for (String warning : shown.warnings) results.add(text(warning, GOLD));
         if (!hideCompleted.isSelected()) for (String goal : shown.completedGoals) results.add(text("✓ Goal complete: " + goal, GREEN));
         int selected = section.getSelectedIndex();
-        if (selected == 2)
+        if (shown.steps.isEmpty())
+        {
+            if (shown.available && !shown.targets.isEmpty() && !shown.choices.stream().allMatch(c -> c.complete))
+                results.add(text("Your selected goals are complete.", GREEN));
+        }
+        else if (selected == 2)
         {
             for (Roadmap.Training training : shown.training) results.add(trainingCard(training));
             if (shown.available && !shown.targets.isEmpty() && shown.training.isEmpty()) results.add(text("No known skill gaps in the remaining chain.", MUTED));
@@ -176,16 +218,17 @@ final class RoadmapPanel extends JPanel
         {
             int ready = 0;
             for (Roadmap.Step step : shown.steps) if (step.canWorkOn() && ready++ < 2) results.add(questCard(step));
-            if (ready > 2) results.add(text((ready - 2) + " more quests have their checked requirements met. See All remaining quests.", MUTED));
+            if (ready > 2) results.add(text((ready - 2) + (ready == 3 ? " more quest meets" : " more quests meet")
+                + " the checks. See All remaining quests.", MUTED));
             int count = 0;
             for (Roadmap.Training training : shown.training) if (count++ < 2) results.add(trainingCard(training));
-            if (count > 2) results.add(text((count - 2) + " more skills have milestones. See Training goals.", MUTED));
+            if (count > 2) results.add(text((count - 2) + (count == 3 ? " more skill has" : " more skills have")
+                + " milestones. See Training goals.", MUTED));
             if (ready == 0 && !shown.steps.isEmpty())
             {
                 results.add(text("Quest gates to resolve", GOLD));
                 for (int i = 0; i < Math.min(3, shown.steps.size()); i++) results.add(questCard(shown.steps.get(i)));
             }
-            if (shown.available && !shown.targets.isEmpty() && shown.steps.isEmpty()) results.add(text("Your selected goals are complete.", GREEN));
         }
         results.revalidate(); results.repaint();
     }
