@@ -4,6 +4,20 @@ permissions:
   contents: read
 
 jobs:
+  review-size:
+    name: Estimate review size
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check production Java against the project budget
+        run: |
+          python3 -m venv "$RUNNER_TEMP/review-size"
+          "$RUNNER_TEMP/review-size/bin/python" -m pip install --only-binary=:all: tiktoken==0.14.0
+          "$RUNNER_TEMP/review-size/bin/python" tools/check-review-size.py
+
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

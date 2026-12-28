@@ -9,6 +9,12 @@ Use JDK 11. Keep `ironassistant` configuration keys and the `gamerstay-companion
 3. Run `./gradlew checkCombatWindow` (on Linux CI: `xvfb-run -a ./gradlew checkCombatWindow`). The replay uses the packaged JAR and changes XP, the assignment count, and remaining casts for 24 frames each on Slayer and Gear & routes. It checks intermediate scroll events, the position of a visible control and its identity. On machines without a display it paints offscreen. This does not exercise a game server or a GPU.
 4. Launch with `./gradlew run` for a live check. Record client version, where you clicked, expected and actual results. Remove private account details. Do not attach credentials, bank files or full client logs.
 
+## Review size
+
+Run `python3 -m pip install tiktoken==0.14.0` in a Python virtual environment and then `python3 tools/check-review-size.py`. The first run downloads the tokenizer vocabulary; counting runs locally. This is a development tool only, independent of the plugin and Gradle.
+
+GitHub Actions reports an estimate for all Java files under `src/main/java`, using `o200k_base` after removing comments. The project budget of 195,000 tokens leaves a margin below the [200,000-token limit in RuneLite’s comment](https://github.com/runelite/plugin-hub/pull/23272#issuecomment-8128977405). The estimate excludes tests, resources and documentation. RuneLite determines its own count and review outcome.
+
 ## Solo regression checks
 
 Run `./gradlew checkPackagedPlugin --tests '*AccountSidebarTest'` to render Plan, Slayer and Gear to `build/reports/account-previews/` at widths of 225 and 340 pixels. Use `gradlew.bat` on Windows. The test uses one real sidebar, four simulated profiles and the production quest, recommendation and gear services. It switches back to the first character, checks the visible task IDs, filters, weapon goals, scroll positions and wrapped text, and, together with SlayerLootPanelTest, writes 28 PNGs. These are offscreen renders, not screenshots of live accounts.

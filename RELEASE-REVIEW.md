@@ -4,6 +4,8 @@ Scope: 0.30.0-RC7, public author **Gamerstay**, internal name **gamerstay-compan
 
 ## RC7 review notes
 
+The [original size warning](https://github.com/runelite/plugin-hub/pull/23272#issuecomment-8128977405) predates RC7. The [same local estimate](CONTRIBUTING.md#review-size) gives 294,987 tokens for [RC6](https://github.com/GamerstayOSRS/gamerstay-companion/tree/3a615e9dc010eec4f35facbb533315e3d7948ede) and 191,603 for [RC7](https://github.com/GamerstayOSRS/gamerstay-companion/tree/6777c204021e07c9167a27429a6a8195c72193d6). The [Plugin Hub build for RC7](https://github.com/runelite/plugin-hub/actions/runs/52200473886) passed. The build and local size estimate do not determine approval.
+
 Gamerstay Assistant is the display name. The existing `gamerstay-companion` Hub ID, repository URL, data directory and `ironassistant` setting keys stay the same. There is no migration and no second plugin.
 
 The review covered the [Jagex client guidelines](https://secure.runescape.com/m=news/third-party-client-guidelines?oldschool=1) and [RuneLite restrictions](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features). The planner presents equipment, spell weaknesses and requirements. It does not detect boss mechanics, predict attacks, give live prayer instructions or suggest where to stand in a fight. Destinations mark travel locations. Farm auto-advance updates the itinerary and route, not player movement. The session overlay's menu changes the planner only.
