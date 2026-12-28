@@ -1,20 +1,24 @@
 # Gamerstay Assistant · Release candidate review
 
-Scope: 0.30.0-RC6, public author **Gamerstay**, internal name **gamerstay-companion**. This is a maintainer review. [RuneLite's review](https://github.com/runelite/runelite/wiki/Plugin-Hub-Review) and [feature policy](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features) apply to the submitted commit. Recheck them before submitting.
+Scope: 0.30.0-RC7, public author **Gamerstay**, internal name **gamerstay-companion**. This is a maintainer review. [RuneLite's review](https://github.com/runelite/runelite/wiki/Plugin-Hub-Review) and [feature policy](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features) apply to the submitted commit. Recheck them before submitting.
 
-## RC6 review notes
+## RC7 review notes
 
 Gamerstay Assistant is the display name. The existing `gamerstay-companion` Hub ID, repository URL, data directory and `ironassistant` setting keys stay the same. There is no migration and no second plugin.
 
 The review covered the [Jagex client guidelines](https://secure.runescape.com/m=news/third-party-client-guidelines?oldschool=1) and [RuneLite restrictions](https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features). The planner presents equipment, spell weaknesses and requirements. It does not detect boss mechanics, predict attacks, give live prayer instructions or suggest where to stand in a fight. Destinations mark travel locations. Farm auto-advance updates the itinerary and route, not player movement. The session overlay's menu changes the planner only.
 
-Two static quest descriptions were trimmed to remove specific combat prayer instructions. The quest-item converter keeps supply counts and IDs, and the pinned source export stays outside the plugin. The source checker flags regressions in runtime code and bundled catalogues. It does not replace manual review.
+RC7 removes the Quest tab, diary planner, quest-item scan and bank cleanup overlay. [Quest suggestions](ROADMAP-DATA.md) remain in Plan. Session bookmarks retain notes and timers. The automatic farm run, patch predictions and birdhouses remain; obsolete manual tree and herb controls are gone.
+
+Game data such as crop state ranges, patch coordinates, gear paths and training milestones is packaged as [read-only JSON](src/main/resources/com/ironassistant). Java still handles scoring, requirements, snapshot reads, actions and UI. The source checker checks references and ranges. No remote data or executable scripts are loaded from these files.
+
+The planner reuses the prerequisite graph without keeping account data there. Slayer builds an item-name index for one loadout comparison. Farming reads validated, precomputed patch states and uses per-patch coordinates rather than matching translated or formatted titles.
 
 ## Data access
 
 | Path | Behavior |
 | --- | --- |
-| Account input | Skills, equipment, carried items, quests, diaries, observed Slayer assignment and inventory changes are read through RuneLite. The live snapshot is held in memory. |
+| Account input | Skills, equipment, carried items, quest completion and a farming diary unlock, observed Slayer assignment and inventory changes are read through RuneLite. The live snapshot is held in memory. |
 | Character storage | ProfileFiles uses RuneLite's plugin directory, a separate encoded profile folder and fixed filenames for bank and Group Storage counts, daily completions, task order and farming exclusions. Encoding separates paths; it is not encryption. Older preference import is user-selected, limited to two recognized filenames and validated lists up to 64 KiB. |
 | RuneLite configuration | Plans, timers, history, journal, supply and profit data use Gamerstay settings under the existing ironassistant group. Profile data may sync through RuneLite. The optional recovery ledger uses a separate key on the same character. Avoid sharing config, scans, or logs. |
 | Outbound | Refresh boss KC defaults to off. Enabling it looks up the character name via RuneLite Hiscores on account load/refresh. Price estimates use RuneLite's ItemManager. Wiki buttons open OSRS Wiki links in a browser. No separate Gamerstay server, account login, group broadcast or telemetry. |
@@ -27,7 +31,7 @@ Start with the [plugin entry point and event handlers](src/main/java/com/ironass
 - Guidance consists of panels, item highlights, status overlays, reminders, route markers and messages. The player travels, fights, uses items and banks manually. The review checked runtime source for input synthesis, menu invocation, process launches, reflection, arbitrary file access and writes to other plugins' configuration. Test fixtures and local packaging scripts are separate from runtime.
 - Profit reuses calculated item rows when only time or status changes. Paused ledgers do not rebuild on idle ticks. A missing inventory is a break in observation, never a zero-value inventory. Failed saves warn and retry; changes still unsaved at logout may be lost.
 - Account reads have generation guards. A failed first snapshot retries at ten-tick intervals; ordinary XP ticks do not rebuild goals. A character switch clears the prior filter and daily state before showing the new plan.
-- Java 11 runtime target. Gradle supplies compile-time RuneLite and Lombok dependencies. Test tools and Windows launcher files do not go in the runtime JAR. See [source attributions](THIRD-PARTY.md), [icon provenance](BRANDING.md) and [verification procedure](CONTRIBUTING.md). The readiness checker checks the bundled notices and compares packaged resources with source. No new external runtime dependency in RC6.
+- Java 11 runtime target. Gradle supplies compile-time RuneLite and Lombok dependencies. Test tools and Windows launcher files do not go in the runtime JAR. See [source attributions](THIRD-PARTY.md), [icon provenance](BRANDING.md) and [verification procedure](CONTRIBUTING.md). The readiness checker checks the bundled notices and compares packaged resources with source. No new external runtime dependency in RC7.
 
 ## Repeatable checks and boundaries
 

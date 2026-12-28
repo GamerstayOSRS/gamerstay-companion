@@ -72,63 +72,30 @@ public class SessionPlanServiceTest
         assertEquals(before, saved.get(A));
     }
 
-    @Test public void roadmapBookmarksPreservePersonalNotesTimeAndRunningClock()
+    @Test public void legacyQuestAndDiaryStepsRemainEditableAcrossRestart()
     {
-        service.saveRoadmap(A, "skill:Crafting:40", "Train Crafting to 40", "Shared prerequisite");
-        String id = service.load(A).entries.get(0).id;
-        service.edit(A, id, "Blow glass at the bank", 20);
+        SessionPlan previous = new SessionPlan();
+        for (String key : java.util.List.of("quest:BONE_VOYAGE", "diary:ARDOUGNE_MEDIUM"))
+        {
+            SessionPlan.Entry entry = new SessionPlan.Entry();
+            entry.id = "session:roadmap:" + key;
+            entry.roadmapKey = key;
+            entry.title = "Saved " + key;
+            entry.note = "Bring supplies";
+            previous.entries.add(entry);
+        }
+        saved.put(A, new Gson().toJson(previous));
+        String id = previous.entries.get(0).id;
+        service.edit(A, id, "New note", 20);
         service.connect(A);
         service.timerAction(A, id, null, SessionTimerView.Action.START);
-        service.saveRoadmap(A, "skill:Crafting:40", "Updated title", "Updated guidance");
-        SessionPlan plan = service.load(A);
-        assertEquals(1, plan.entries.size()); assertTrue(plan.entries.get(0).isRoadmap());
-        assertEquals("Blow glass at the bank", plan.entries.get(0).note);
-        assertEquals(20, plan.entries.get(0).minutes); assertEquals(id, plan.timer.entryId);
-        assertTrue(service.timerView(A).isRunning());
-        service.finish(A, id); service.undo(A);
-        assertEquals("skill:Crafting:40", service.load(A).entries.get(0).roadmapKey);
-    }
-
-    @Test public void diaryBookmarkSurvivesRestartAndPreservesNoteBudgetAndTimer()
-    {
-        service.saveRoadmap(A, "diary:ARDOUGNE_MEDIUM", "Ardougne Medium Diary", "Check diary requirements");
-        String id = service.load(A).entries.get(0).id;
-        service.edit(A, id, "Bring my supplies", 25);
-        service.connect(A);
-        service.timerAction(A, id, null, SessionTimerView.Action.START);
-        service.saveRoadmap(A, "diary:ARDOUGNE_MEDIUM", "Updated title", "Updated note");
-        SessionPlan plan = new SessionPlanService(config, new Gson()).load(A);
-        assertEquals(1, plan.entries.size()); assertTrue(plan.entries.get(0).isDiary());
-        assertEquals("Bring my supplies", plan.entries.get(0).note); assertEquals(25, plan.entries.get(0).minutes);
-        assertEquals(id, plan.timer.entryId); assertTrue(service.timerView(A).isRunning());
-        service.finish(A, id); service.undo(A);
-        assertTrue(service.load(A).entries.get(0).isDiary());
-    }
-
-    @Test public void diaryBookmarkRejectsStaleAccountsAndInvalidKeys()
-    {
-        service.saveRoadmap(A, "diary:ARDOUGNE_EASY", "Ardougne Easy Diary", "");
-        String before = saved.get(A); active.set(B);
-        try { service.saveRoadmap(A, "diary:MORYTANIA_HARD", "Morytania Hard Diary", ""); fail(); }
-        catch (IllegalStateException expected) { }
-        assertEquals(before, saved.get(A));
-        active.set(A);
-        try { service.saveRoadmap(A, "diary:../../file", "Invalid", ""); fail(); }
-        catch (IllegalArgumentException expected) { }
-        assertEquals(before, saved.get(A));
-    }
-
-    @Test public void roadmapSavesRespectQueueLimitAndProfiles()
-    {
-        for (int i = 0; i < SessionPlanService.MAX_ENTRIES; i++) service.addCustom(A, "Existing " + i);
-        String before = saved.get(A);
-        try { service.saveRoadmap(A, "quest:NEW_QUEST", "Quest", "Note"); fail(); }
-        catch (IllegalArgumentException expected) { }
-        assertEquals(before, saved.get(A));
-        active.set(B);
-        try { service.saveRoadmap(A, "quest:NEW_QUEST", "Quest", "Note"); fail(); }
-        catch (IllegalStateException expected) { }
-        assertEquals(before, saved.get(A));
+        SessionPlan restored = new SessionPlanService(config, new Gson()).load(A);
+        assertNotNull(restored.timer);
+        assertEquals(20, restored.entries.get(0).minutes);
+        assertEquals("New note", restored.entries.get(0).note);
+        assertTrue(restored.entries.get(1).isDiary());
+        assertEquals("Bring supplies", restored.entries.get(1).note);
+        assertTrue(service.load(B).entries.isEmpty());
     }
 
     @Test public void restartKeepsOrderMethodNoteTimeAndOriginalProgress()

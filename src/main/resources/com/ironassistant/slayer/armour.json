@@ -1,0 +1,123 @@
+{
+  "Magic": {
+    "Body": [
+      "ancestral robe top",
+      "ahrim's robetop",
+      "blue moon chestplate",
+      "mystic robe top",
+      "splitbark body"
+    ],
+    "Legs": [
+      "ancestral robe bottom",
+      "ahrim's robeskirt",
+      "blue moon tassets",
+      "mystic robe bottom",
+      "splitbark legs"
+    ],
+    "Gloves": [
+      "tormented bracelet",
+      "barrows gloves",
+      "mystic gloves"
+    ],
+    "Boots": [
+      "eternal boots",
+      "infinity boots",
+      "mystic boots"
+    ],
+    "Cape": [
+      "imbued god cape",
+      "god cape",
+      "ardougne cloak"
+    ]
+  },
+  "Ranged": {
+    "Body": [
+      "armadyl chestplate",
+      "karil's leathertop",
+      "zamorak d'hide body",
+      "saradomin d'hide body",
+      "guthix d'hide body",
+      "ancient d'hide body",
+      "armadyl d'hide body",
+      "bandos d'hide body",
+      "black d'hide body",
+      "red d'hide body",
+      "blue d'hide body",
+      "green d'hide body"
+    ],
+    "Legs": [
+      "armadyl chainskirt",
+      "karil's leatherskirt",
+      "zamorak d'hide chaps",
+      "saradomin d'hide chaps",
+      "guthix d'hide chaps",
+      "ancient d'hide chaps",
+      "armadyl d'hide chaps",
+      "bandos d'hide chaps",
+      "black d'hide chaps",
+      "red d'hide chaps",
+      "blue d'hide chaps",
+      "green d'hide chaps"
+    ],
+    "Gloves": [
+      "zaryte vambraces",
+      "barrows gloves",
+      "black d'hide vambraces",
+      "green d'hide vambraces"
+    ],
+    "Boots": [
+      "pegasian boots",
+      "ranger boots",
+      "blessed boots",
+      "snakeskin boots"
+    ],
+    "Cape": [
+      "ava's assembler",
+      "ava's accumulator",
+      "ava's attractor"
+    ]
+  },
+  "melee": {
+    "Body": [
+      "torva platebody",
+      "bandos chestplate",
+      "fighter torso",
+      "blood moon chestplate",
+      "dharok's platebody",
+      "torag's platebody",
+      "guthan's platebody",
+      "verac's brassard",
+      "rune platebody",
+      "proselyte hauberk"
+    ],
+    "Legs": [
+      "torva platelegs",
+      "bandos tassets",
+      "blood moon tassets",
+      "dharok's platelegs",
+      "torag's platelegs",
+      "guthan's chainskirt",
+      "verac's plateskirt",
+      "dragon platelegs",
+      "rune platelegs",
+      "proselyte cuisse"
+    ],
+    "Gloves": [
+      "ferocious gloves",
+      "barrows gloves",
+      "dragon gloves",
+      "rune gloves",
+      "combat bracelet"
+    ],
+    "Boots": [
+      "primordial boots",
+      "dragon boots",
+      "climbing boots"
+    ],
+    "Cape": [
+      "infernal cape",
+      "fire cape",
+      "ardougne cloak"
+    ]
+  }
+}

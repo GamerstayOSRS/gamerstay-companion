@@ -1,5 +1,7 @@
 package com.ironassistant.slayer;
 
+import com.ironassistant.Catalog;
+import com.google.gson.JsonObject;
 import com.ironassistant.model.AccountSnapshot;
 import com.ironassistant.model.ContainerSnapshot;
 import com.ironassistant.model.ItemStackSnapshot;
@@ -131,7 +133,6 @@ public class SlayerTaskService
             .summary(status.amount + " remaining · Streak " + status.streak + " • " + status.points + " pts")
             .wiki(wiki)
             .priority(TaskPriority.HIGH)
-            .today(true)
             .combat(combatStyle, target == null ? profile.getWeakness() + " · variant not audited" : target.weaknessText())
             .combatTarget(task, target == null ? "" : Integer.toString(target.npcId))
             .items(matchers.toArray(new String[0]))
@@ -208,13 +209,14 @@ public class SlayerTaskService
     {
         SlayerTarget target = target(task);
         if (target != null) profile = profile.withWeakness(target.meleeType().equals("tied") ? "" : target.meleeType().split(" / ")[0]);
+        Set<String> ownedItems = itemNames(snapshot);
         List<CombatLoadout> styles = new ArrayList<>();
         List<GearSuggestion> melee = improveWithItemStats(snapshot, task, profile,
-            buildGear(snapshot, task, profile, "Melee"), "Melee");
+            buildGear(ownedItems, snapshot, task, profile, "Melee"), "Melee");
         List<GearSuggestion> ranged = improveWithItemStats(snapshot, task, profile,
-            buildGear(snapshot, task, profile, "Ranged"), "Ranged");
+            buildGear(ownedItems, snapshot, task, profile, "Ranged"), "Ranged");
         List<GearSuggestion> magic = improveWithItemStats(snapshot, task, profile,
-            buildGear(snapshot, task, profile, "Magic"), "Magic");
+            buildGear(ownedItems, snapshot, task, profile, "Magic"), "Magic");
 
         enforceHandCompatibility(melee);
         enforceHandCompatibility(ranged);
@@ -536,18 +538,6 @@ public class SlayerTaskService
         return false;
     }
 
-    private static boolean hasAmmoSuggestion(List<GearSuggestion> gear)
-    {
-        for (GearSuggestion suggestion : gear)
-        {
-            if (suggestion == null) continue;
-            String slot = suggestion.getSlot() == null ? "" : suggestion.getSlot();
-            String item = suggestion.getItem() == null ? "" : suggestion.getItem().toLowerCase(Locale.ROOT);
-            if (slot.equalsIgnoreCase("Ammo") || isAmmoLike(item)) return true;
-        }
-        return false;
-    }
-
     private static List<ItemStackSnapshot> allItems(AccountSnapshot snapshot)
     {
         List<ItemStackSnapshot> result = new ArrayList<>();
@@ -702,6 +692,40 @@ public class SlayerTaskService
 
     List<GearSuggestion> buildGear(AccountSnapshot snapshot, String task, SlayerTaskProfile profile, String combatStyle)
     {
+        return buildGear(itemNames(snapshot), snapshot, task, profile, combatStyle);
+    }
+
+    private static final Map<String, Map<String, String[]>> ARMOUR = new LinkedHashMap<>();
+
+    static
+    {
+        Catalog.read("slayer/armour.json").entrySet().forEach(style ->
+        {
+            JsonObject armour = style.getValue().getAsJsonObject();
+            Map<String, String[]> slots = new LinkedHashMap<>();
+            armour.keySet().forEach(slot -> slots.put(slot, Catalog.strings(armour, slot).toArray(new String[0])));
+            ARMOUR.put(style.getKey(), slots);
+        });
+    }
+
+    // One local index serves all three styles. Never share storage across accounts or updates.
+    private static final java.util.regex.Pattern DOSES = java.util.regex.Pattern.compile("\\s*\\([1-4]\\)$");
+
+    private static Set<String> itemNames(AccountSnapshot snapshot)
+    {
+        Set<String> names = new java.util.HashSet<>();
+        for (ItemStackSnapshot item : allItems(snapshot))
+        {
+            if (item == null || item.quantity <= 0 || item.name == null) continue;
+            String name = item.name.toLowerCase(Locale.ROOT).trim();
+            names.add(name);
+            if (name.endsWith(")")) names.add(DOSES.matcher(name).replaceFirst(""));
+        }
+        return names;
+    }
+
+    private List<GearSuggestion> buildGear(Set<String> ownedItems, AccountSnapshot snapshot, String task, SlayerTaskProfile profile, String combatStyle)
+    {
         List<GearSuggestion> gear = new ArrayList<>();
 
         // Monster-specific Slayer protection/finishing items. These are shown first.
@@ -739,15 +763,15 @@ public class SlayerTaskService
         }
         if (containsAny(task, "aberrant spectre"))
         {
-            addFirstOwnedOrMissing(gear, snapshot, "Required", new String[]{"slayer helmet", "nose peg"}, "Protects against aberrant spectres' stat-draining effect.", true);
+            addFirstOwnedOrMissing(gear, ownedItems, snapshot, "Required", new String[]{"slayer helmet", "nose peg"}, "Protects against aberrant spectres' stat-draining effect.", true);
         }
         if (containsAny(task, "dust devil", "smoke devil"))
         {
-            addFirstOwnedOrMissing(gear, snapshot, "Required", new String[]{"slayer helmet", "face mask"}, "Protects you from the dust/smoke effect that otherwise causes rapid damage/stat drain.", true);
+            addFirstOwnedOrMissing(gear, ownedItems, snapshot, "Required", new String[]{"slayer helmet", "face mask"}, "Protects you from the dust/smoke effect that otherwise causes rapid damage/stat drain.", true);
         }
         if (containsAny(task, "banshee"))
         {
-            addFirstOwnedOrMissing(gear, snapshot, "Required", new String[]{"slayer helmet", "earmuffs"}, "Protects against the banshee scream and its stat drain.", true);
+            addFirstOwnedOrMissing(gear, ownedItems, snapshot, "Required", new String[]{"slayer helmet", "earmuffs"}, "Protects against the banshee scream and its stat drain.", true);
         }
         if (containsAny(task, "fever spider"))
         {
@@ -784,7 +808,7 @@ public class SlayerTaskService
                     }
                 }
             }
-            if (!foundPair) addFirstOwnedOrMissing(gear, snapshot, "Required weapon", weapons,
+            if (!foundPair) addFirstOwnedOrMissing(gear, ownedItems, snapshot, "Required weapon", weapons,
                 style.contains("magic") ? "Cast Magic Dart; verify runes and spell selection" : "Task-compatible weapon", true);
         }
 
@@ -797,12 +821,12 @@ public class SlayerTaskService
                 : style.contains("magic")
                     ? new String[]{"anti-dragon shield", "dragonfire ward", "dragonfire shield", "anti-dragon shield"}
                     : new String[]{"dragonfire shield", "anti-dragon shield"};
-            addFirstOwnedOrMissing(gear, snapshot, "Required off-hand", protection,
+            addFirstOwnedOrMissing(gear, ownedItems, snapshot, "Required off-hand", protection,
                 "Dragonfire protection", true);
         }
         if (wyvernTask)
         {
-            addFirstOwnedOrMissing(gear, snapshot, "Required off-hand", new String[]{"ancient wyvern shield", "dragonfire shield", "mind shield", "elemental shield"}, "Wyvern icy breath requires elemental-style shielding; an anti-dragon shield does NOT provide the needed icy-breath protection.", true);
+            addFirstOwnedOrMissing(gear, ownedItems, snapshot, "Required off-hand", new String[]{"ancient wyvern shield", "dragonfire shield", "mind shield", "elemental shield"}, "Wyvern icy breath requires elemental-style shielding; an anti-dragon shield does NOT provide the needed icy-breath protection.", true);
         }
 
         // Task-specific damage options always win over generic loadouts.
@@ -813,29 +837,29 @@ public class SlayerTaskService
             {
                 if (style.contains("ranged"))
                 {
-                    weaponAdded = addFirstOwned(gear, snapshot, "Weapon", RANGED_WEAPONS,
+                    weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon", RANGED_WEAPONS,
                         "Compatible ranged weapon for the required broad bolts");
                 }
                 else if (style.contains("magic"))
                 {
-                    weaponAdded = addFirstOwned(gear, snapshot, "Weapon", MAGIC_WEAPONS,
+                    weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon", MAGIC_WEAPONS,
                         "Magic Dart / compatible Slayer weapon");
                 }
                 else
                 {
-                    weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                    weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                         new String[]{"leaf-bladed battleaxe", "leaf-bladed sword", "leaf-bladed spear"},
                         "Compatible leaf-bladed melee weapon");
                 }
             }
             else if (style.contains("melee") && containsAny(task, "kalphite"))
             {
-                weaponAdded = addFirstOwned(gear, snapshot, "Weapon", new String[]{"keris partisan", "keris"},
+                weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon", new String[]{"keris partisan", "keris"},
                     "Task weapon: Keris / stab weakness");
             }
             else if (style.contains("melee") && containsAny(task, "waterfiend", "gargoyle"))
             {
-                weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                     new String[]{"inquisitor's mace", "abyssal bludgeon", "zombie axe", "sarachnis cudgel", "dragon mace"},
                     "Best owned crush option");
             }
@@ -843,19 +867,19 @@ public class SlayerTaskService
             {
                 if (style.contains("ranged"))
                 {
-                    weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                    weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                         new String[]{"dragon hunter crossbow", "bow of faerdhinen", "crystal bow", "hunters' sunlight crossbow", "rune crossbow", "magic shortbow (i)", "magic shortbow"},
                         "Best usable owned Ranged option");
                 }
                 else if (style.contains("magic"))
                 {
-                    weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                    weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                         new String[]{"dragon hunter wand", "mystic water staff", "water battlestaff", "staff of water", "trident of the swamp", "trident of the seas", "warped sceptre", "iban's staff"},
                         "Best usable owned Magic option");
                 }
                 else
                 {
-                    weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                    weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                         new String[]{"dragon hunter lance", "osmumten's fang", "zamorakian hasta", "dragon sword", "leaf-bladed sword"},
                         "Best usable owned stab option");
                 }
@@ -863,18 +887,18 @@ public class SlayerTaskService
             else if (task.contains("demon")
                 && (style.contains("melee") || style.contains("best")))
             {
-                weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                     new String[]{"emberlight", "arclight", "silverlight"}, "Best owned demonbane option");
             }
             else if (style.contains("magic"))
             {
-                weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                     MAGIC_WEAPONS,
                     "Best owned Magic option");
             }
             else if (style.contains("ranged"))
             {
-                weaponAdded = addFirstOwned(gear, snapshot, "Weapon",
+                weaponAdded = addFirstOwned(gear, ownedItems, snapshot, "Weapon",
                     RANGED_WEAPONS,
                     "Best owned Ranged option");
             }
@@ -895,7 +919,7 @@ public class SlayerTaskService
                 {
                     gear.add(new GearSuggestion("Weapon", "Usable Magic weapon", "No usable owned Magic weapon was found", false, true));
                 }
-                else if (!addFirstOwned(gear, snapshot, "Weapon", MELEE_WEAPONS, "Best owned melee option"))
+                else if (!addFirstOwned(gear, ownedItems, snapshot, "Weapon", MELEE_WEAPONS, "Best owned melee option"))
                 {
                     gear.add(new GearSuggestion("Weapon", "Usable melee weapon", "No usable owned melee weapon was found", false, true));
                 }
@@ -906,12 +930,12 @@ public class SlayerTaskService
         {
             if (style.contains("melee") || style.contains("required slayer"))
             {
-                addFirstOwned(gear, snapshot, "Off-hand",
+                addFirstOwned(gear, ownedItems, snapshot, "Off-hand",
                     new String[]{"avernic defender", "dragon defender", "rune defender"}, "Best owned melee off-hand");
             }
             else if (style.contains("magic"))
             {
-                addFirstOwned(gear, snapshot, "Off-hand",
+                addFirstOwned(gear, ownedItems, snapshot, "Off-hand",
                     new String[]{"malediction ward", "mage's book", "book of darkness", "book of the dead", "tome of fire"},
                     "Best owned Magic off-hand");
             }
@@ -920,7 +944,7 @@ public class SlayerTaskService
         boolean specialHead = hasRequiredHead(gear);
         if (!specialHead)
         {
-            addFirstOwned(gear, snapshot, "Head",
+            addFirstOwned(gear, ownedItems, snapshot, "Head",
                 new String[]{"slayer helmet (i)", "slayer helmet", "black mask (i)", "black mask", "helm of neitiznot", "berserker helm", "dragon med helm", "rune full helm"},
                 "Best owned task headgear");
         }
@@ -929,54 +953,33 @@ public class SlayerTaskService
         {
             if (isUndead(task))
             {
-                addFirstOwned(gear, snapshot, "Neck",
+                addFirstOwned(gear, ownedItems, snapshot, "Neck",
                     new String[]{"salve amulet(ei)", "salve amulet (ei)", "salve amulet(i)", "salve amulet (i)",
                         "salve amulet(e)", "salve amulet (e)", "salve amulet"},
                     "Undead target bonus");
             }
             else
             {
-                addFirstOwned(gear, snapshot, "Neck",
+                addFirstOwned(gear, ownedItems, snapshot, "Neck",
                     new String[]{"amulet of torture", "amulet of fury", "amulet of glory", "amulet of strength", "amulet of accuracy"},
                     "Best owned combat amulet");
             }
         }
 
-        if (style.contains("magic"))
-        {
-            addFirstOwned(gear, snapshot, "Body", new String[]{"ancestral robe top", "ahrim's robetop", "blue moon chestplate", "mystic robe top", "splitbark body"}, "Best owned Magic body");
-            addFirstOwned(gear, snapshot, "Legs", new String[]{"ancestral robe bottom", "ahrim's robeskirt", "blue moon tassets", "mystic robe bottom", "splitbark legs"}, "Best owned Magic legs");
-            addFirstOwned(gear, snapshot, "Gloves", new String[]{"tormented bracelet", "barrows gloves", "mystic gloves"}, "Best owned Magic gloves");
-            addFirstOwned(gear, snapshot, "Boots", new String[]{"eternal boots", "infinity boots", "mystic boots"}, "Best owned Magic boots");
-            addFirstOwned(gear, snapshot, "Cape", new String[]{"imbued god cape", "god cape", "ardougne cloak"}, "Best owned Magic cape");
-        }
-        else if (style.contains("ranged"))
-        {
-            addFirstOwned(gear, snapshot, "Body", new String[]{"armadyl chestplate", "karil's leathertop", "zamorak d'hide body", "saradomin d'hide body", "guthix d'hide body", "ancient d'hide body", "armadyl d'hide body", "bandos d'hide body", "black d'hide body", "red d'hide body", "blue d'hide body", "green d'hide body"}, "Best owned Ranged body");
-            addFirstOwned(gear, snapshot, "Legs", new String[]{"armadyl chainskirt", "karil's leatherskirt", "zamorak d'hide chaps", "saradomin d'hide chaps", "guthix d'hide chaps", "ancient d'hide chaps", "armadyl d'hide chaps", "bandos d'hide chaps", "black d'hide chaps", "red d'hide chaps", "blue d'hide chaps", "green d'hide chaps"}, "Best owned Ranged legs");
-            addFirstOwned(gear, snapshot, "Gloves", new String[]{"zaryte vambraces", "barrows gloves", "black d'hide vambraces", "green d'hide vambraces"}, "Best owned Ranged gloves");
-            addFirstOwned(gear, snapshot, "Boots", new String[]{"pegasian boots", "ranger boots", "blessed boots", "snakeskin boots"}, "Best owned Ranged boots");
-            addFirstOwned(gear, snapshot, "Cape", new String[]{"ava's assembler", "ava's accumulator", "ava's attractor"}, "Best owned Ranged cape");
-        }
-        else
-        {
-            addFirstOwned(gear, snapshot, "Body", new String[]{"torva platebody", "bandos chestplate", "fighter torso", "blood moon chestplate", "dharok's platebody", "torag's platebody", "guthan's platebody", "verac's brassard", "rune platebody", "proselyte hauberk"}, "Best owned melee body");
-            addFirstOwned(gear, snapshot, "Legs", new String[]{"torva platelegs", "bandos tassets", "blood moon tassets", "dharok's platelegs", "torag's platelegs", "guthan's chainskirt", "verac's plateskirt", "dragon platelegs", "rune platelegs", "proselyte cuisse"}, "Best owned melee legs");
-            addFirstOwned(gear, snapshot, "Gloves", new String[]{"ferocious gloves", "barrows gloves", "dragon gloves", "rune gloves", "combat bracelet"}, "Best owned melee gloves");
-            addFirstOwned(gear, snapshot, "Boots", new String[]{"primordial boots", "dragon boots", "climbing boots"}, "Best owned melee boots");
-            addFirstOwned(gear, snapshot, "Cape", new String[]{"infernal cape", "fire cape", "ardougne cloak"}, "Best owned melee cape");
-        }
-        addFirstOwned(gear, snapshot, "Ring", new String[]{"berserker ring (i)", "berserker ring", "brimstone ring", "warrior ring", "explorer's ring"}, "Best owned combat ring");
+        String group = style.contains("magic") ? "Magic" : style.contains("ranged") ? "Ranged" : "melee";
+        ARMOUR.get(group).forEach((slot, candidates) ->
+            addFirstOwned(gear, ownedItems, snapshot, slot, candidates, "Best owned " + group + " " + slot.toLowerCase(Locale.ROOT)));
+        addFirstOwned(gear, ownedItems, snapshot, "Ring", new String[]{"berserker ring (i)", "berserker ring", "brimstone ring", "warrior ring", "explorer's ring"}, "Best owned combat ring");
 
         if (profile.isPoisonRisk())
         {
-            addFirstOwned(gear, snapshot, "Supply", new String[]{"antidote++", "antidote+", "superantipoison", "antipoison"}, "Poison protection");
+            addFirstOwned(gear, ownedItems, snapshot, "Supply", new String[]{"antidote++", "antidote+", "superantipoison", "antipoison"}, "Poison protection");
         }
         if (profile.isPrayerUseful())
         {
-            addFirstOwned(gear, snapshot, "Supply", new String[]{"prayer potion", "super restore", "moonlight moth mix"}, "Protection-prayer support");
+            addFirstOwned(gear, ownedItems, snapshot, "Supply", new String[]{"prayer potion", "super restore", "moonlight moth mix"}, "Protection-prayer support");
         }
-        addFirstOwned(gear, snapshot, "Food", new String[]{"anglerfish", "manta ray", "shark", "karambwan", "monkfish", "swordfish", "lobster"}, "Best food seen in storage");
+        addFirstOwned(gear, ownedItems, snapshot, "Food", new String[]{"anglerfish", "manta ray", "shark", "karambwan", "monkfish", "swordfish", "lobster"}, "Best food seen in storage");
         return gear;
     }
 
@@ -1026,11 +1029,12 @@ public class SlayerTaskService
         list.add(new GearSuggestion(slot, displayItem, reason, owned(snapshot, matcher), required));
     }
 
-    private boolean addFirstOwned(List<GearSuggestion> list, AccountSnapshot snapshot, String slot, String[] candidates, String reason)
+    private boolean addFirstOwned(List<GearSuggestion> list, Set<String> ownedItems,
+                                   AccountSnapshot snapshot, String slot, String[] candidates, String reason)
     {
         for (String candidate : candidates)
         {
-            if (owned(snapshot, candidate) && canUse(snapshot, candidate)
+            if (ownedItems.contains(candidate.toLowerCase(Locale.ROOT).trim()) && canUse(snapshot, candidate)
                 && !(slot.toLowerCase(Locale.ROOT).contains("weapon") && hasRequiredOffhand(list) && knownTwoHanded(candidate)))
             {
                 list.add(new GearSuggestion(slot, title(candidate), reason, true, false));
@@ -1044,105 +1048,38 @@ public class SlayerTaskService
     {
         String value = item.toLowerCase(Locale.ROOT);
         if (containsAny(value, "(uncharged)", "(empty)", "(broken)", "(u)")) return false;
-        int attack = level(snapshot, "attack");
-        int defence = level(snapshot, "defence");
-        int strength = level(snapshot, "strength");
-        int ranged = level(snapshot, "ranged");
-        int magic = level(snapshot, "magic");
-        int agility = level(snapshot, "agility");
-        int hunter = level(snapshot, "hunter");
-        int slayer = level(snapshot, "slayer");
-        int hitpoints = level(snapshot, "hitpoints");
-
-        if (containsAny(value, "avernic defender")) return attack >= 70 && defence >= 70;
-        if (containsAny(value, "inquisitor's mace")) return attack >= 80;
-        if (containsAny(value, "osmumten's fang")) return attack >= 82;
-        if (containsAny(value, "dragon hunter lance")) return attack >= 78;
-        if (containsAny(value, "zamorakian hasta", "abyssal whip", "abyssal bludgeon", "saradomin sword")) return attack >= 70;
-        if (containsAny(value, "emberlight")) return attack >= 77;
-        if (containsAny(value, "arclight")) return attack >= 75;
-        if (containsAny(value, "zombie axe", "sarachnis cudgel", "keris partisan")) return attack >= 65;
-        if (containsAny(value, "dragon scimitar", "dragon mace", "dragon sword")) return attack >= 60;
-        if (containsAny(value, "leaf-bladed battleaxe")) return attack >= 65 && slayer >= 55;
-        if (containsAny(value, "leaf-bladed spear")) return attack >= 55 && slayer >= 55;
-        if (containsAny(value, "leaf-bladed sword")) return attack >= 50 && slayer >= 55;
-        if (containsAny(value, "dragon defender")) return attack >= 60 && defence >= 60;
-        if (containsAny(value, "rune scimitar")) return attack >= 40;
-        if (containsAny(value, "rune defender")) return attack >= 40 && defence >= 40;
-
-        if (containsAny(value, "twisted bow")) return ranged >= 85;
-        if (containsAny(value, "bow of faerdhinen")) return ranged >= 80 && questFinished(snapshot, "song of the elves");
-        if (containsAny(value, "zaryte crossbow", "venator bow")) return ranged >= 80;
-        if (containsAny(value, "scorching bow")) return ranged >= 77;
-        if (containsAny(value, "toxic blowpipe")) return ranged >= 75;
-        if (containsAny(value, "crystal bow")) return ranged >= 70 && agility >= 50 && questFinished(snapshot, "roving elves");
-        if (containsAny(value, "webweaver bow")) return ranged >= 70;
-        if (containsAny(value, "craw's bow")) return ranged >= 60;
-        if (containsAny(value, "eclipse atlatl")) return ranged >= 70;
-        if (containsAny(value, "karil's crossbow")) return ranged >= 70;
-        if (containsAny(value, "dragon hunter crossbow", "armadyl crossbow")) return ranged >= 70;
-        if (containsAny(value, "hunters' sunlight crossbow", "hunter's sunlight crossbow", "sunlight hunter's crossbow")) return ranged >= 66 && hunter >= 50;
-        if (containsAny(value, "hunters' crossbow", "hunter's crossbow")) return ranged >= 50;
-        if (containsAny(value, "dragon crossbow")) return ranged >= 64;
-        if (containsAny(value, "rune crossbow")) return ranged >= 61;
-        if (containsAny(value, "magic shortbow")) return ranged >= 50;
-        if (containsAny(value, "dorgeshuun crossbow")) return ranged >= 28;
-        if (containsAny(value, "amethyst broad bolts")) return ranged >= 61 && slayer >= 65;
-        if (containsAny(value, "broad bolts")) return ranged >= 61 && slayer >= 55;
-        if (containsAny(value, "broad arrows")) return ranged >= 50 && slayer >= 55;
-
-        if (containsAny(value, "tumeken's shadow")) return magic >= 85;
-        if (containsAny(value, "sanguinesti staff")) return magic >= 82;
-        if (containsAny(value, "trident of the swamp")) return magic >= 78;
-        if (containsAny(value, "trident of the seas")) return magic >= 75;
-        if (containsAny(value, "dragon hunter wand")) return magic >= 65;
-        if (containsAny(value, "warped sceptre")) return magic >= 62;
-        if (containsAny(value, "ancient sceptre")) return magic >= 70 && attack >= 50;
-        if (containsAny(value, "ancient staff", "iban's staff")) return magic >= 50 && attack >= 50;
-        if (containsAny(value, "slayer's staff")) return magic >= 50 && slayer >= 55;
-        if (containsAny(value, "mystic water staff", "mystic fire staff")) return magic >= 40 && attack >= 40;
-        if (containsAny(value, "water battlestaff")) return magic >= 30 && attack >= 30;
-        if (containsAny(value, "staff of water")) return true;
-        if (containsAny(value, "malediction ward")) return magic >= 60 && defence >= 60;
-        if (containsAny(value, "mage's book")) return magic >= 60;
-
-        if (value.startsWith("torva ")) return defence >= 80;
-        if (containsAny(value, "crystal helm", "crystal body", "crystal legs")) return defence >= 70 && ranged >= 70;
-        if (containsAny(value, "masori mask (f)", "masori body (f)", "masori chaps (f)")) return defence >= 80 && ranged >= 80;
-        if (containsAny(value, "masori mask", "masori body", "masori chaps")) return defence >= 30 && ranged >= 80;
-        if (containsAny(value, "dragonfire shield")) return defence >= 75;
-        if (containsAny(value, "dragonfire ward")) return defence >= 70 && ranged >= 75;
-        if (containsAny(value, "ancient wyvern shield")) return defence >= 70 && magic >= 75;
-        if (containsAny(value, "helm of neitiznot")) return defence >= 55 && questFinished(snapshot, "fremennik isles");
-        if (containsAny(value, "berserker helm")) return defence >= 45;
-        if (containsAny(value, "dragon med helm")) return defence >= 60;
-        if (containsAny(value, "bandos chestplate", "bandos tassets")) return defence >= 65;
-        if (containsAny(value, "blood moon")) return defence >= 50 && strength >= 75;
-        if (containsAny(value, "fighter torso", "rune platebody", "rune platelegs")) return defence >= 40;
-        if (containsAny(value, "proselyte hauberk", "proselyte cuisse")) return defence >= 30;
-        if (containsAny(value, "ahrim's")) return defence >= 70 && magic >= 70;
-        if (containsAny(value, "karil's")) return defence >= 70 && ranged >= 70;
-        if (containsAny(value, "dharok's", "torag's", "guthan's", "verac's")) return defence >= 70;
-        if (containsAny(value, "ancestral robe")) return magic >= 75 && defence >= 65;
-        if (containsAny(value, "blue moon")) return magic >= 70 && defence >= 50;
-        if (containsAny(value, "occult necklace")) return magic >= 70;
-        if (containsAny(value, "eternal boots")) return magic >= 75 && defence >= 60;
-        if (containsAny(value, "pegasian boots")) return ranged >= 75 && defence >= 70;
-        if (containsAny(value, "armadyl chestplate", "armadyl chainskirt")) return defence >= 70 && ranged >= 70;
-        if (containsAny(value, "zaryte vambraces")) return ranged >= 80;
-        if (containsAny(value, "tormented bracelet")) return hitpoints >= 75;
-        if (containsAny(value, "ferocious gloves")) return attack >= 80 && defence >= 80;
-        if (containsAny(value, "barrows gloves")) return questFinished(snapshot, "recipe for disaster");
-        if (containsAny(value, "black d'hide")) return defence >= 40 && ranged >= 70;
-        if (containsAny(value, "red d'hide")) return defence >= 40 && ranged >= 60;
-        if (containsAny(value, "blue d'hide")) return defence >= 40 && ranged >= 50;
-        if (containsAny(value, "green d'hide")) return defence >= 40 && ranged >= 40;
-        if (containsAny(value, "dragon boots")) return defence >= 60;
-        if (containsAny(value, "primordial boots")) return attack >= 75 && defence >= 75;
-        if (containsAny(value, "ava's assembler")) return ranged >= 70 && questFinished(snapshot, "dragon slayer ii");
-        if (containsAny(value, "ava's accumulator")) return ranged >= 50 && questFinished(snapshot, "animal magnetism");
-        if (containsAny(value, "ava's attractor")) return ranged >= 30 && questFinished(snapshot, "animal magnetism");
+        for (Requirement rule : REQUIREMENTS)
+        {
+            if (!(rule.prefix ? value.startsWith(rule.items[0]) : containsAny(value, rule.items))) continue;
+            for (Map.Entry<String, Integer> gate : rule.levels.entrySet())
+                if (level(snapshot, gate.getKey()) < gate.getValue()) return false;
+            return rule.quest == null || questFinished(snapshot, rule.quest);
+        }
         return true;
+    }
+
+    // First matching row wins, so specific variants precede family names.
+    private static final List<Requirement> REQUIREMENTS = new ArrayList<>();
+    static
+    {
+        Catalog.read("slayer/equipment.json").getAsJsonArray("requirements")
+            .forEach(row -> REQUIREMENTS.add(new Requirement(row.getAsJsonObject())));
+    }
+
+    private static final class Requirement
+    {
+        final String[] items;
+        final Map<String, Integer> levels;
+        final String quest;
+        final boolean prefix;
+
+        Requirement(JsonObject row)
+        {
+            items = Catalog.strings(row, "items").toArray(new String[0]);
+            levels = Catalog.levels(row.getAsJsonObject("levels"));
+            quest = Catalog.text(row, "quest");
+            prefix = row.has("prefix") && row.get("prefix").getAsBoolean();
+        }
     }
 
     private static boolean questFinished(AccountSnapshot snapshot, String questName)
@@ -1156,12 +1093,13 @@ public class SlayerTaskService
         return false;
     }
 
-    private void addFirstOwnedOrMissing(List<GearSuggestion> list, AccountSnapshot snapshot, String slot, String[] candidates,
+    private void addFirstOwnedOrMissing(List<GearSuggestion> list, Set<String> ownedItems,
+                                   AccountSnapshot snapshot, String slot, String[] candidates,
                                         String reason, boolean required)
     {
         for (String candidate : candidates)
         {
-            if (owned(snapshot, candidate) && canUse(snapshot, candidate)
+            if (ownedItems.contains(candidate.toLowerCase(Locale.ROOT).trim()) && canUse(snapshot, candidate)
                 && !(slot.toLowerCase(Locale.ROOT).contains("weapon") && hasRequiredOffhand(list) && knownTwoHanded(candidate)))
             {
                 list.add(new GearSuggestion(slot, title(candidate), reason, true, required));
@@ -1177,14 +1115,7 @@ public class SlayerTaskService
         {
             return hasSteelKeyRing(snapshot);
         }
-        for (ItemStackSnapshot item : allItems(snapshot))
-        {
-            if (item == null || item.quantity <= 0 || item.name == null) continue;
-            String actual = item.name.toLowerCase(Locale.ROOT).trim();
-            String wanted = matcher.toLowerCase(Locale.ROOT).trim();
-            if (actual.equals(wanted) || actual.replaceAll("\\s*\\([1-4]\\)$", "").equals(wanted)) return true;
-        }
-        return false;
+        return matcher != null && itemNames(snapshot).contains(matcher.toLowerCase(Locale.ROOT).trim());
     }
 
     boolean hasAccessItem(AccountSnapshot snapshot, String item)

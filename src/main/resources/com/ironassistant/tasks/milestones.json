@@ -1,0 +1,360 @@
+{
+  "farming": {
+    "fromLevel": 45,
+    "method": "Use the Runs tab for a small tree circuit; let crops grow while doing other goals.",
+    "goals": [
+      {
+        "level": 65,
+        "name": "Medium Farming Contracts",
+        "benefit": "Access medium contracts for a stronger seed supply."
+      },
+      {
+        "level": 85,
+        "name": "Hard Farming Contracts",
+        "benefit": "Access hard contracts and the Farming Guild's upper tier."
+      }
+    ]
+  },
+  "slayer": {
+    "fromLevel": 58,
+    "method": "Use your current assignment and a Slayer master you meet the requirements for. Train combat alongside Slayer.",
+    "goals": [
+      {
+        "level": 65,
+        "name": "Dust devil access",
+        "benefit": "Unlock dust devils; bring a face mask or Slayer helmet."
+      },
+      {
+        "level": 75,
+        "name": "Gargoyle access",
+        "benefit": "Unlock gargoyles for a repeatable source of coins and supplies; bring a rock hammer."
+      },
+      {
+        "level": 80,
+        "name": "Nechryael access",
+        "benefit": "Unlock nechryaels and another valuable Slayer training option."
+      },
+      {
+        "level": 85,
+        "name": "Abyssal whip progression",
+        "benefit": "Unlock abyssal demons, a source of the abyssal whip."
+      },
+      {
+        "level": 87,
+        "name": "Trident progression",
+        "benefit": "Unlock cave kraken assignments, a route to the trident of the seas."
+      },
+      {
+        "level": 93,
+        "name": "Occult necklace progression",
+        "benefit": "Unlock smoke devil assignments, a route to the occult necklace."
+      },
+      {
+        "level": 95,
+        "name": "Hydra progression",
+        "benefit": "Unlock hydra assignments from Konar; review the Alchemical Hydra's gear and combat requirements first."
+      }
+    ]
+  },
+  "construction": {
+    "fromLevel": 50,
+    "method": "Use a Mahogany Homes contract tier you can access. Check plank and coin costs before committing to a batch.",
+    "goals": [
+      {
+        "level": 65,
+        "name": "Special-attack pool",
+        "benefit": "Meet the base level for a superior garden and restoration pool; furniture materials and coins are still needed."
+      },
+      {
+        "level": 70,
+        "name": "Run-energy pool",
+        "benefit": "Meet the base level for a revitalisation pool, which restores special attack and run energy; upgrades need materials."
+      },
+      {
+        "level": 80,
+        "name": "Prayer restoration pool",
+        "benefit": "Meet the base level for a rejuvenation pool, adding Prayer restoration to the previous pool; upgrades need materials."
+      },
+      {
+        "level": 90,
+        "name": "Full restoration pool",
+        "benefit": "Meet the unboosted Construction requirement for an ornate rejuvenation pool; its materials remain separate."
+      }
+    ]
+  },
+  "herblore": {
+    "fromLevel": 3,
+    "method": "Open Supplies → Banked XP to choose a potion batch from your scanned herbs and secondaries. Keep potions useful for your next combat trips.",
+    "goals": [
+      {
+        "level": 38,
+        "name": "Make prayer potions",
+        "benefit": "Turn ranarr and snape grass into prayer supplies."
+      },
+      {
+        "level": 45,
+        "name": "Make super attack potions",
+        "benefit": "Use irit and eye of newt for melee supplies."
+      },
+      {
+        "level": 55,
+        "name": "Make super strength potions",
+        "benefit": "Use kwuarm and limpwurt root for melee supplies."
+      },
+      {
+        "level": 63,
+        "name": "Make super restores",
+        "benefit": "Use snapdragon and red spiders' eggs for restoration supplies."
+      },
+      {
+        "level": 69,
+        "name": "Make antifire potions",
+        "benefit": "Use lantadyme and dragon scale dust for dragon trips; check each dragon's protection needs."
+      },
+      {
+        "level": 72,
+        "name": "Make ranging potions",
+        "benefit": "Use dwarf weed and wine of zamorak for ranged combat supplies."
+      },
+      {
+        "level": 81,
+        "name": "Make Saradomin brews",
+        "benefit": "Turn toadflax and crushed nests into high-healing supplies; plan restores alongside brews."
+      }
+    ]
+  },
+  "crafting": {
+    "fromLevel": 1,
+    "method": "Use Supplies → Banked XP for a glass batch, or gather sand and seaweed for the next batch. Jewellery also needs its gem and an enchantment.",
+    "goals": [
+      {
+        "level": 61,
+        "name": "Lunar Diplomacy skill goal",
+        "benefit": "Meet Lunar Diplomacy's Crafting requirement; its other skills and quests still apply."
+      },
+      {
+        "level": 80,
+        "name": "Make dragonstone amulets",
+        "benefit": "Meet the Crafting requirement for an amulet of glory; a dragonstone and the enchantment are still needed."
+      },
+      {
+        "level": 90,
+        "name": "Make onyx amulets",
+        "benefit": "Meet the Crafting requirement for an amulet of fury; obtain an onyx and the enchantment separately."
+      }
+    ]
+  },
+  "agility": {
+    "fromLevel": 1,
+    "method": "Use an accessible rooftop course for a short session. Spend marks of grace according to your graceful or amylase needs.",
+    "goals": [
+      {
+        "level": 60,
+        "name": "Seers' Village rooftop",
+        "benefit": "Open another rooftop training course while working on run-energy recovery and shortcuts."
+      },
+      {
+        "level": 70,
+        "name": "Song of the Elves skill goal",
+        "benefit": "Meet Song of the Elves' Agility requirement; check the quest guide for other requirements."
+      },
+      {
+        "level": 80,
+        "name": "Rellekka rooftop",
+        "benefit": "Unlock the Rellekka rooftop course and continue improving movement around the game."
+      },
+      {
+        "level": 90,
+        "name": "Ardougne rooftop",
+        "benefit": "Unlock the Ardougne rooftop course for high-level Agility training."
+      }
+    ]
+  },
+  "attack": {
+    "fromLevel": 1,
+    "method": "Use an accessible melee training method or suitable Slayer assignments.",
+    "goals": [
+      {
+        "level": 60,
+        "name": "Combat foundation",
+        "benefit": "Improve accuracy for quests and Slayer. This is a training checkpoint, not a gear-readiness guarantee."
+      },
+      {
+        "level": 70,
+        "name": "Combat progression",
+        "benefit": "Improve accuracy for longer Slayer trips and mid-game encounters."
+      },
+      {
+        "level": 80,
+        "name": "Bossing foundation",
+        "benefit": "Improve accuracy before practising harder encounters; mechanics and equipment still matter."
+      },
+      {
+        "level": 90,
+        "name": "Stronger combat trips",
+        "benefit": "Improve accuracy for sustained Slayer and boss practice."
+      },
+      {
+        "level": 99,
+        "name": "Finish this combat skill",
+        "benefit": "Finish training Attack while progressing combat goals you enjoy."
+      }
+    ]
+  },
+  "strength": {
+    "fromLevel": 1,
+    "method": "Choose an appropriate Strength training style during melee training or Slayer.",
+    "goals": [
+      {
+        "level": 60,
+        "name": "Combat foundation",
+        "benefit": "Improve melee damage for quests and Slayer. This is a training checkpoint, not a gear-readiness guarantee."
+      },
+      {
+        "level": 70,
+        "name": "Combat progression",
+        "benefit": "Improve melee damage for longer Slayer trips and mid-game encounters."
+      },
+      {
+        "level": 80,
+        "name": "Bossing foundation",
+        "benefit": "Improve melee damage before practising harder encounters; mechanics and equipment still matter."
+      },
+      {
+        "level": 90,
+        "name": "Stronger combat trips",
+        "benefit": "Improve melee damage for sustained Slayer and boss practice."
+      },
+      {
+        "level": 99,
+        "name": "Finish this combat skill",
+        "benefit": "Finish training Strength while progressing combat goals you enjoy."
+      }
+    ]
+  },
+  "defence": {
+    "fromLevel": 1,
+    "method": "Use a Defence training style during suitable combat or Slayer tasks.",
+    "goals": [
+      {
+        "level": 60,
+        "name": "Combat foundation",
+        "benefit": "Improve survivability for quests and Slayer. This is a training checkpoint, not a gear-readiness guarantee."
+      },
+      {
+        "level": 70,
+        "name": "Combat progression",
+        "benefit": "Improve survivability for longer Slayer trips and mid-game encounters."
+      },
+      {
+        "level": 80,
+        "name": "Bossing foundation",
+        "benefit": "Improve survivability before practising harder encounters; mechanics and equipment still matter."
+      },
+      {
+        "level": 90,
+        "name": "Stronger combat trips",
+        "benefit": "Improve survivability for sustained Slayer and boss practice."
+      },
+      {
+        "level": 99,
+        "name": "Finish this combat skill",
+        "benefit": "Finish training Defence while progressing combat goals you enjoy."
+      }
+    ]
+  },
+  "ranged": {
+    "fromLevel": 70,
+    "method": "Train with affordable ammunition at a suitable combat target or Slayer assignment.",
+    "goals": [
+      {
+        "level": 80,
+        "name": "Bossing foundation",
+        "benefit": "Improve ranged accuracy and damage before practising harder encounters; mechanics and equipment still matter."
+      },
+      {
+        "level": 90,
+        "name": "Stronger combat trips",
+        "benefit": "Improve ranged accuracy and damage for sustained Slayer and boss practice."
+      },
+      {
+        "level": 99,
+        "name": "Finish this combat skill",
+        "benefit": "Finish training Ranged while progressing combat goals you enjoy."
+      }
+    ]
+  },
+  "magic": {
+    "fromLevel": 1,
+    "method": "Use affordable combat spells or utility spells you have unlocked; budget the runes first.",
+    "goals": [
+      {
+        "level": 60,
+        "name": "Combat foundation",
+        "benefit": "Improve spell access and magic combat for quests and Slayer. This is a training checkpoint, not a gear-readiness guarantee."
+      },
+      {
+        "level": 70,
+        "name": "Combat progression",
+        "benefit": "Improve spell access and magic combat for longer Slayer trips and mid-game encounters."
+      },
+      {
+        "level": 80,
+        "name": "Bossing foundation",
+        "benefit": "Improve spell access and magic combat before practising harder encounters; mechanics and equipment still matter."
+      },
+      {
+        "level": 90,
+        "name": "Stronger combat trips",
+        "benefit": "Improve spell access and magic combat for sustained Slayer and boss practice."
+      },
+      {
+        "level": 99,
+        "name": "Finish this combat skill",
+        "benefit": "Finish training Magic while progressing combat goals you enjoy."
+      }
+    ]
+  },
+  "prayer": {
+    "fromLevel": 70,
+    "method": "Bank bones and ensouled heads from other goals. Choose an altar or reanimation method you can access; Wilderness methods carry item-loss risk.",
+    "goals": [
+      {
+        "level": 77,
+        "name": "Raid-prayer level goal",
+        "benefit": "Meet the Prayer level for Augury and exceed Rigour's; prayer scrolls and their Defence requirements are still needed."
+      },
+      {
+        "level": 85,
+        "name": "More prayer per dose",
+        "benefit": "Raise your Prayer pool and potion restoration for longer trips. This is a training checkpoint, not a new prayer unlock."
+      }
+    ]
+  },
+  "hunter": {
+    "fromLevel": 1,
+    "method": "Use birdhouses if Bone Voyage is complete, or choose an unlocked Hunter method. Rumours need access to the Hunter Guild.",
+    "goals": [
+      {
+        "level": 46,
+        "name": "Novice rumours",
+        "benefit": "Meet the Hunter level for novice Hunters' Rumours at the Hunter Guild."
+      },
+      {
+        "level": 57,
+        "name": "Adept rumours",
+        "benefit": "Meet the Hunter level for adept Hunters' Rumours."
+      },
+      {
+        "level": 72,
+        "name": "Expert rumours",
+        "benefit": "Meet the Hunter level for expert Hunters' Rumours."
+      },
+      {
+        "level": 91,
+        "name": "Master rumours",
+        "benefit": "Meet the Hunter level for master Hunters' Rumours; At First Light must also be complete."
+      }
+    ]
+  }
+}

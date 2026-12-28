@@ -1,0 +1,543 @@
+{
+  "locations": [
+    {
+      "id": "stronghold",
+      "label": "Stronghold Slayer Cave",
+      "destination": {
+        "x": 2430,
+        "y": 3424,
+        "plane": 0
+      },
+      "reason": "Compact spawns near Nieve",
+      "bypassLevel": 0,
+      "aliases": [
+        "stronghold slayer cave",
+        "gnome stronghold"
+      ]
+    },
+    {
+      "id": "fremennik",
+      "label": "Fremennik Slayer Dungeon",
+      "destination": {
+        "x": 2807,
+        "y": 3614,
+        "plane": 0
+      },
+      "reason": "Reliable task-specific spawns",
+      "bypassLevel": 0,
+      "aliases": [
+        "fremennik slayer dungeon",
+        "rellekka slayer"
+      ]
+    },
+    {
+      "id": "brine_rat_cavern",
+      "label": "Brine Rat Cavern",
+      "destination": {
+        "x": 2748,
+        "y": 3732,
+        "plane": 0
+      },
+      "reason": "North of fairy ring DKS, east of Rellekka. Dig south of the windswept tree. Go east, then north and look west for rats. Reach the dig step in Olaf’s Quest first",
+      "accessItem": "Spade",
+      "bypassLevel": 0,
+      "aliases": [
+        "brine rat",
+        "sven's cave",
+        "sven’s cave"
+      ]
+    },
+    {
+      "id": "tower",
+      "label": "Slayer Tower",
+      "destination": {
+        "x": 3428,
+        "y": 3537,
+        "plane": 0
+      },
+      "reason": "Dense Slayer spawns",
+      "requiredQuest": "Priest in Peril",
+      "bypassLevel": 0,
+      "aliases": [
+        "slayer tower"
+      ]
+    },
+    {
+      "id": "catacombs",
+      "label": "Catacombs of Kourend",
+      "destination": {
+        "x": 1665,
+        "y": 3672,
+        "plane": 0
+      },
+      "reason": "Multi-combat with shard and totem drops",
+      "bypassLevel": 0,
+      "aliases": [
+        "catacombs of kourend",
+        "kourend catacombs"
+      ]
+    },
+    {
+      "id": "taverley",
+      "label": "Taverley Dungeon",
+      "destination": {
+        "x": 2881,
+        "y": 9826,
+        "plane": 0
+      },
+      "reason": "Dungeon interior",
+      "bypassLevel": 0,
+      "aliases": [
+        "taverley dungeon",
+        "taverly dungeon"
+      ]
+    },
+    {
+      "id": "taverley_blue_dragons",
+      "label": "Taverley blue dragons",
+      "destination": {
+        "x": 2908,
+        "y": 9790,
+        "plane": 0
+      },
+      "reason": "Blue-dragon room",
+      "accessItem": "Dusty key",
+      "bypassSkill": "Agility",
+      "bypassLevel": 70,
+      "aliases": []
+    },
+    {
+      "id": "taverley_black_dragons",
+      "label": "Taverley black dragons · lower room",
+      "destination": {
+        "x": 2841,
+        "y": 9824,
+        "plane": 0
+      },
+      "reason": "Lower black-dragon room, by the ladder",
+      "accessItem": "Dusty key",
+      "bypassSkill": "Agility",
+      "bypassLevel": 70,
+      "aliases": []
+    },
+    {
+      "id": "taverley_black_dragons_task",
+      "label": "Taverley black dragons · Slayer area",
+      "destination": {
+        "x": 2880,
+        "y": 9825,
+        "plane": 1
+      },
+      "reason": "Upper Slayer-area steps near the dungeon entrance. Climb the steps on your black-dragon assignment; no Dusty key or Agility shortcut needed",
+      "bypassLevel": 0,
+      "aliases": []
+    },
+    {
+      "id": "sophanem",
+      "label": "Sophanem Dungeon",
+      "destination": {
+        "x": 2166,
+        "y": 4409,
+        "plane": 2
+      },
+      "reason": "Dungeon entrance below the north-east temple/bank. Access through Contact!; bring a lit light source. Review traps and protection prayers before proceeding to the scabarites",
+      "bypassLevel": 0,
+      "aliases": [
+        "sophanem"
+      ]
+    },
+    {
+      "id": "kalphite",
+      "label": "Kalphite Lair",
+      "destination": {
+        "x": 3226,
+        "y": 3108,
+        "plane": 0
+      },
+      "reason": "Large number of task-valid variants",
+      "bypassLevel": 0,
+      "aliases": [
+        "kalphite cave",
+        "kalphite lair"
+      ]
+    },
+    {
+      "id": "chasm",
+      "label": "Chasm of Fire",
+      "destination": {
+        "x": 1435,
+        "y": 3671,
+        "plane": 0
+      },
+      "reason": "Convenient demon spawns",
+      "bypassLevel": 0,
+      "aliases": [
+        "chasm of fire"
+      ]
+    },
+    {
+      "id": "brimhaven",
+      "label": "Brimhaven Dungeon",
+      "destination": {
+        "x": 2744,
+        "y": 3152,
+        "plane": 0
+      },
+      "reason": "Reliable metal-dragon spawns",
+      "bypassLevel": 0,
+      "aliases": [
+        "brimhaven dungeon"
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "label": "Lighthouse basement",
+      "destination": {
+        "x": 2509,
+        "y": 3637,
+        "plane": 0
+      },
+      "reason": "Fast multi-combat Dagannoth task",
+      "requiredQuest": "Horror from the Deep",
+      "bypassLevel": 0,
+      "aliases": [
+        "lighthouse"
+      ]
+    },
+    {
+      "id": "lumbridge_caves",
+      "label": "Lumbridge Swamp Caves",
+      "destination": {
+        "x": 3169,
+        "y": 3171,
+        "plane": 0
+      },
+      "reason": "Task monster's standard cave",
+      "bypassLevel": 0,
+      "aliases": [
+        "lumbridge swamp caves"
+      ]
+    },
+    {
+      "id": "karamja_volcano",
+      "label": "Karamja Volcano entrance",
+      "destination": {
+        "x": 2854,
+        "y": 3167,
+        "plane": 0
+      },
+      "reason": "Direct access to TzHaar",
+      "bypassLevel": 0,
+      "aliases": [
+        "tzhaar",
+        "mor ul rek"
+      ]
+    },
+    {
+      "id": "god_wars",
+      "label": "God Wars Dungeon entrance",
+      "destination": {
+        "x": 2917,
+        "y": 3746,
+        "plane": 0
+      },
+      "reason": "Required area for spiritual creatures",
+      "requiredQuest": "Troll Stronghold",
+      "bypassLevel": 0,
+      "aliases": [
+        "god wars dungeon",
+        "god wars"
+      ]
+    },
+    {
+      "id": "karuulm",
+      "label": "Karuulm Slayer Dungeon",
+      "destination": {
+        "x": 1311,
+        "y": 3795,
+        "plane": 0
+      },
+      "reason": "Assigned area from RuneLite",
+      "bypassLevel": 0,
+      "aliases": [
+        "karuulm slayer dungeon",
+        "mount karuulm"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "taskMatchers": [
+        "brine rat"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "No elemental weakness listed",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "brine_rat_cavern"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "scabarit",
+        "scarabit",
+        "minions of scabaras"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "Varies by scabarite; check the creature you choose",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "sophanem"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "waterfiend"
+      ],
+      "preferredStyle": "Melee · crush",
+      "weakness": "Crush",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": []
+    },
+    {
+      "taskMatchers": [
+        "gargoyle"
+      ],
+      "preferredStyle": "Melee · crush",
+      "weakness": "Crush",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "tower"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "kalphite"
+      ],
+      "preferredStyle": "Melee · stab",
+      "weakness": "Keris / stab",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "kalphite"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "turoth",
+        "kurask"
+      ],
+      "preferredStyle": "Required Slayer weapon",
+      "weakness": "Leaf-bladed weapon or broad ammo",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "fremennik"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "blue dragon"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "Water spells +50%; stab for melee",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "taverley_blue_dragons"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "black dragon"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "Water spells +50%; stab for melee",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "taverley_black_dragons_task",
+        "taverley_black_dragons"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "iron dragon",
+        "steel dragon"
+      ],
+      "preferredStyle": "Melee · stab",
+      "weakness": "Stab; dragonfire protection",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "brimhaven"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "black demon",
+        "greater demon",
+        "lesser demon"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "Demonbane",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "chasm",
+        "catacombs",
+        "taverley"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "dust devil",
+        "nechryael"
+      ],
+      "preferredStyle": "Magic · burst/barrage",
+      "weakness": "None noted",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "catacombs"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "bloodveld",
+        "hellhound",
+        "ankou",
+        "fire giant"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "stronghold",
+        "catacombs"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "aberrant spectre"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "stronghold",
+        "tower"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "basilisk",
+        "cockatrice",
+        "pyrefiend",
+        "rockslug"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "fremennik"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "banshee"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "tower",
+        "catacombs"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "crawling hand"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "tower"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "wall beast"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "lumbridge_caves"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "cave crawler"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": false,
+      "poisonRisk": true,
+      "locations": [
+        "fremennik"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "dagannoth"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "lighthouse",
+        "catacombs"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "spiritual creature",
+        "spiritual mage",
+        "spiritual ranger",
+        "spiritual warrior"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": true,
+      "poisonRisk": false,
+      "locations": [
+        "god_wars"
+      ]
+    },
+    {
+      "taskMatchers": [
+        "tzhaar"
+      ],
+      "preferredStyle": "Best owned style",
+      "weakness": "None noted",
+      "prayerUseful": false,
+      "poisonRisk": false,
+      "locations": [
+        "karamja_volcano"
+      ]
+    }
+  ]
+}

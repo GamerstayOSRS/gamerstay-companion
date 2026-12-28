@@ -1,0 +1,752 @@
+{
+  "requirements": [
+    {
+      "items": [
+        "avernic defender"
+      ],
+      "levels": {
+        "attack": 70,
+        "defence": 70
+      }
+    },
+    {
+      "items": [
+        "inquisitor's mace"
+      ],
+      "levels": {
+        "attack": 80
+      }
+    },
+    {
+      "items": [
+        "osmumten's fang"
+      ],
+      "levels": {
+        "attack": 82
+      }
+    },
+    {
+      "items": [
+        "dragon hunter lance"
+      ],
+      "levels": {
+        "attack": 78
+      }
+    },
+    {
+      "items": [
+        "zamorakian hasta",
+        "abyssal whip",
+        "abyssal bludgeon",
+        "saradomin sword"
+      ],
+      "levels": {
+        "attack": 70
+      }
+    },
+    {
+      "items": [
+        "emberlight"
+      ],
+      "levels": {
+        "attack": 77
+      }
+    },
+    {
+      "items": [
+        "arclight"
+      ],
+      "levels": {
+        "attack": 75
+      }
+    },
+    {
+      "items": [
+        "zombie axe",
+        "sarachnis cudgel",
+        "keris partisan"
+      ],
+      "levels": {
+        "attack": 65
+      }
+    },
+    {
+      "items": [
+        "dragon scimitar",
+        "dragon mace",
+        "dragon sword"
+      ],
+      "levels": {
+        "attack": 60
+      }
+    },
+    {
+      "items": [
+        "leaf-bladed battleaxe"
+      ],
+      "levels": {
+        "attack": 65,
+        "slayer": 55
+      }
+    },
+    {
+      "items": [
+        "leaf-bladed spear"
+      ],
+      "levels": {
+        "attack": 55,
+        "slayer": 55
+      }
+    },
+    {
+      "items": [
+        "leaf-bladed sword"
+      ],
+      "levels": {
+        "attack": 50,
+        "slayer": 55
+      }
+    },
+    {
+      "items": [
+        "dragon defender"
+      ],
+      "levels": {
+        "attack": 60,
+        "defence": 60
+      }
+    },
+    {
+      "items": [
+        "rune scimitar"
+      ],
+      "levels": {
+        "attack": 40
+      }
+    },
+    {
+      "items": [
+        "rune defender"
+      ],
+      "levels": {
+        "attack": 40,
+        "defence": 40
+      }
+    },
+    {
+      "items": [
+        "twisted bow"
+      ],
+      "levels": {
+        "ranged": 85
+      }
+    },
+    {
+      "items": [
+        "bow of faerdhinen"
+      ],
+      "levels": {
+        "ranged": 80
+      },
+      "quest": "song of the elves"
+    },
+    {
+      "items": [
+        "zaryte crossbow",
+        "venator bow"
+      ],
+      "levels": {
+        "ranged": 80
+      }
+    },
+    {
+      "items": [
+        "scorching bow"
+      ],
+      "levels": {
+        "ranged": 77
+      }
+    },
+    {
+      "items": [
+        "toxic blowpipe"
+      ],
+      "levels": {
+        "ranged": 75
+      }
+    },
+    {
+      "items": [
+        "crystal bow"
+      ],
+      "levels": {
+        "ranged": 70,
+        "agility": 50
+      },
+      "quest": "roving elves"
+    },
+    {
+      "items": [
+        "webweaver bow"
+      ],
+      "levels": {
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "craw's bow"
+      ],
+      "levels": {
+        "ranged": 60
+      }
+    },
+    {
+      "items": [
+        "eclipse atlatl"
+      ],
+      "levels": {
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "karil's crossbow"
+      ],
+      "levels": {
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "dragon hunter crossbow",
+        "armadyl crossbow"
+      ],
+      "levels": {
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "hunters' sunlight crossbow",
+        "hunter's sunlight crossbow",
+        "sunlight hunter's crossbow"
+      ],
+      "levels": {
+        "ranged": 66,
+        "hunter": 50
+      }
+    },
+    {
+      "items": [
+        "hunters' crossbow",
+        "hunter's crossbow"
+      ],
+      "levels": {
+        "ranged": 50
+      }
+    },
+    {
+      "items": [
+        "dragon crossbow"
+      ],
+      "levels": {
+        "ranged": 64
+      }
+    },
+    {
+      "items": [
+        "rune crossbow"
+      ],
+      "levels": {
+        "ranged": 61
+      }
+    },
+    {
+      "items": [
+        "magic shortbow"
+      ],
+      "levels": {
+        "ranged": 50
+      }
+    },
+    {
+      "items": [
+        "dorgeshuun crossbow"
+      ],
+      "levels": {
+        "ranged": 28
+      }
+    },
+    {
+      "items": [
+        "amethyst broad bolts"
+      ],
+      "levels": {
+        "ranged": 61,
+        "slayer": 65
+      }
+    },
+    {
+      "items": [
+        "broad bolts"
+      ],
+      "levels": {
+        "ranged": 61,
+        "slayer": 55
+      }
+    },
+    {
+      "items": [
+        "broad arrows"
+      ],
+      "levels": {
+        "ranged": 50,
+        "slayer": 55
+      }
+    },
+    {
+      "items": [
+        "tumeken's shadow"
+      ],
+      "levels": {
+        "magic": 85
+      }
+    },
+    {
+      "items": [
+        "sanguinesti staff"
+      ],
+      "levels": {
+        "magic": 82
+      }
+    },
+    {
+      "items": [
+        "trident of the swamp"
+      ],
+      "levels": {
+        "magic": 78
+      }
+    },
+    {
+      "items": [
+        "trident of the seas"
+      ],
+      "levels": {
+        "magic": 75
+      }
+    },
+    {
+      "items": [
+        "dragon hunter wand"
+      ],
+      "levels": {
+        "magic": 65
+      }
+    },
+    {
+      "items": [
+        "warped sceptre"
+      ],
+      "levels": {
+        "magic": 62
+      }
+    },
+    {
+      "items": [
+        "ancient sceptre"
+      ],
+      "levels": {
+        "magic": 70,
+        "attack": 50
+      }
+    },
+    {
+      "items": [
+        "ancient staff",
+        "iban's staff"
+      ],
+      "levels": {
+        "magic": 50,
+        "attack": 50
+      }
+    },
+    {
+      "items": [
+        "slayer's staff"
+      ],
+      "levels": {
+        "magic": 50,
+        "slayer": 55
+      }
+    },
+    {
+      "items": [
+        "mystic water staff",
+        "mystic fire staff"
+      ],
+      "levels": {
+        "magic": 40,
+        "attack": 40
+      }
+    },
+    {
+      "items": [
+        "water battlestaff"
+      ],
+      "levels": {
+        "magic": 30,
+        "attack": 30
+      }
+    },
+    {
+      "items": [
+        "staff of water"
+      ],
+      "levels": {}
+    },
+    {
+      "items": [
+        "malediction ward"
+      ],
+      "levels": {
+        "magic": 60,
+        "defence": 60
+      }
+    },
+    {
+      "items": [
+        "mage's book"
+      ],
+      "levels": {
+        "magic": 60
+      }
+    },
+    {
+      "items": [
+        "torva "
+      ],
+      "levels": {
+        "defence": 80
+      },
+      "prefix": true
+    },
+    {
+      "items": [
+        "crystal helm",
+        "crystal body",
+        "crystal legs"
+      ],
+      "levels": {
+        "defence": 70,
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "masori mask (f)",
+        "masori body (f)",
+        "masori chaps (f)"
+      ],
+      "levels": {
+        "defence": 80,
+        "ranged": 80
+      }
+    },
+    {
+      "items": [
+        "masori mask",
+        "masori body",
+        "masori chaps"
+      ],
+      "levels": {
+        "defence": 30,
+        "ranged": 80
+      }
+    },
+    {
+      "items": [
+        "dragonfire shield"
+      ],
+      "levels": {
+        "defence": 75
+      }
+    },
+    {
+      "items": [
+        "dragonfire ward"
+      ],
+      "levels": {
+        "defence": 70,
+        "ranged": 75
+      }
+    },
+    {
+      "items": [
+        "ancient wyvern shield"
+      ],
+      "levels": {
+        "defence": 70,
+        "magic": 75
+      }
+    },
+    {
+      "items": [
+        "helm of neitiznot"
+      ],
+      "levels": {
+        "defence": 55
+      },
+      "quest": "fremennik isles"
+    },
+    {
+      "items": [
+        "berserker helm"
+      ],
+      "levels": {
+        "defence": 45
+      }
+    },
+    {
+      "items": [
+        "dragon med helm"
+      ],
+      "levels": {
+        "defence": 60
+      }
+    },
+    {
+      "items": [
+        "bandos chestplate",
+        "bandos tassets"
+      ],
+      "levels": {
+        "defence": 65
+      }
+    },
+    {
+      "items": [
+        "blood moon"
+      ],
+      "levels": {
+        "defence": 50,
+        "strength": 75
+      }
+    },
+    {
+      "items": [
+        "fighter torso",
+        "rune platebody",
+        "rune platelegs"
+      ],
+      "levels": {
+        "defence": 40
+      }
+    },
+    {
+      "items": [
+        "proselyte hauberk",
+        "proselyte cuisse"
+      ],
+      "levels": {
+        "defence": 30
+      }
+    },
+    {
+      "items": [
+        "ahrim's"
+      ],
+      "levels": {
+        "defence": 70,
+        "magic": 70
+      }
+    },
+    {
+      "items": [
+        "karil's"
+      ],
+      "levels": {
+        "defence": 70,
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "dharok's",
+        "torag's",
+        "guthan's",
+        "verac's"
+      ],
+      "levels": {
+        "defence": 70
+      }
+    },
+    {
+      "items": [
+        "ancestral robe"
+      ],
+      "levels": {
+        "magic": 75,
+        "defence": 65
+      }
+    },
+    {
+      "items": [
+        "blue moon"
+      ],
+      "levels": {
+        "magic": 70,
+        "defence": 50
+      }
+    },
+    {
+      "items": [
+        "occult necklace"
+      ],
+      "levels": {
+        "magic": 70
+      }
+    },
+    {
+      "items": [
+        "eternal boots"
+      ],
+      "levels": {
+        "magic": 75,
+        "defence": 60
+      }
+    },
+    {
+      "items": [
+        "pegasian boots"
+      ],
+      "levels": {
+        "ranged": 75,
+        "defence": 70
+      }
+    },
+    {
+      "items": [
+        "armadyl chestplate",
+        "armadyl chainskirt"
+      ],
+      "levels": {
+        "defence": 70,
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "zaryte vambraces"
+      ],
+      "levels": {
+        "ranged": 80
+      }
+    },
+    {
+      "items": [
+        "tormented bracelet"
+      ],
+      "levels": {
+        "hitpoints": 75
+      }
+    },
+    {
+      "items": [
+        "ferocious gloves"
+      ],
+      "levels": {
+        "attack": 80,
+        "defence": 80
+      }
+    },
+    {
+      "items": [
+        "barrows gloves"
+      ],
+      "levels": {},
+      "quest": "recipe for disaster"
+    },
+    {
+      "items": [
+        "black d'hide"
+      ],
+      "levels": {
+        "defence": 40,
+        "ranged": 70
+      }
+    },
+    {
+      "items": [
+        "red d'hide"
+      ],
+      "levels": {
+        "defence": 40,
+        "ranged": 60
+      }
+    },
+    {
+      "items": [
+        "blue d'hide"
+      ],
+      "levels": {
+        "defence": 40,
+        "ranged": 50
+      }
+    },
+    {
+      "items": [
+        "green d'hide"
+      ],
+      "levels": {
+        "defence": 40,
+        "ranged": 40
+      }
+    },
+    {
+      "items": [
+        "dragon boots"
+      ],
+      "levels": {
+        "defence": 60
+      }
+    },
+    {
+      "items": [
+        "primordial boots"
+      ],
+      "levels": {
+        "attack": 75,
+        "defence": 75
+      }
+    },
+    {
+      "items": [
+        "ava's assembler"
+      ],
+      "levels": {
+        "ranged": 70
+      },
+      "quest": "dragon slayer ii"
+    },
+    {
+      "items": [
+        "ava's accumulator"
+      ],
+      "levels": {
+        "ranged": 50
+      },
+      "quest": "animal magnetism"
+    },
+    {
+      "items": [
+        "ava's attractor"
+      ],
+      "levels": {
+        "ranged": 30
+      },
+      "quest": "animal magnetism"
+    }
+  ]
+}

@@ -1,8 +1,5 @@
 package com.ironassistant;
 
-import com.ironassistant.questitems.QuestItemAdvice;
-import com.ironassistant.questitems.QuestItemAdviceType;
-import com.ironassistant.questitems.QuestItemPlan;
 import com.ironassistant.gear.GearStyle;
 import com.ironassistant.gear.GearUpgrade;
 import com.ironassistant.gear.GearUpgradePlan;
@@ -19,7 +16,6 @@ import com.ironassistant.routines.FarmingProtectionPlan;
 import com.ironassistant.routines.FarmingRunPrepItem;
 import com.ironassistant.routines.PlantingRecommendation;
 import com.ironassistant.routines.RoutineTimerState;
-import com.ironassistant.routines.TreeTimerOption;
 import com.ironassistant.tasks.GearSuggestion;
 import com.ironassistant.session.SessionPlan;
 import com.ironassistant.session.SessionStepStatus;
@@ -65,7 +61,6 @@ import javax.swing.JScrollPane;
 import javax.swing.Scrollable;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
-import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
@@ -113,20 +108,6 @@ public class IronAssistantPanel extends PluginPanel
     };
     private final JComboBox<TaskCategory> category = new JComboBox<>(TaskCategory.values());
 
-    private final JTextArea questItemSource = CompanionTheme.passiveText("Press Refresh quest items to scan future requirements.");
-    private final JPanel questItemList = new ViewportWidthPanel();
-    private final JButton questItemRefreshButton = CompanionTheme.button("Refresh quest items");
-    private final JButton questKeepHighlightButton = CompanionTheme.button("Mark needed items");
-    private final JButton questJunkHighlightButton = CompanionTheme.button("Mark quest junk");
-    private final JButton questClearHighlightButton = CompanionTheme.button("Clear marks");
-    private final JButton questGuideWikiButton = CompanionTheme.button("Guide wiki");
-    private final JTextField questItemSearch = new JTextField();
-    private final JCheckBox questItemGroupStorage = new JCheckBox("Include saved Group Storage");
-    private final Map<String, Integer> questItemLimits = new HashMap<>();
-    private RefreshScrollPane questItemScroll;
-    private String questItemProfile;
-    private QuestItemPlan currentQuestItemPlan = QuestItemPlan.empty("Press Refresh quest items to scan future requirements.");
-
     private final JComboBox<GearStyle> gearStyleChoice = new JComboBox<>(GearStyle.values());
     private final JTextArea gearStatus = CompanionTheme.passiveText("Press Refresh account to analyze your combat gear.");
     private final JPanel gearUpgradeList = new RunColumn();
@@ -135,9 +116,6 @@ public class IronAssistantPanel extends PluginPanel
     private final JButton gearHighlightButton = CompanionTheme.button("Highlight owned gear");
 
     private final JLabel birdhouseTimerLabel = new JLabel("Not set");
-    private final JLabel herbTimerLabel = new JLabel("Not set");
-    private final JLabel treeTimerLabel = new JLabel("Not set");
-    private final JComboBox<TreeTimerOption> treeTimerChoice = new JComboBox<>(TreeTimerOption.values());
 
     private final JTextArea farmingSourceLabel = CompanionTheme.passiveText("Farming data: checking RuneLite...");
     private final JTextArea farmingContractLabel = CompanionTheme.passiveText("Farming contract: checking...");
@@ -198,12 +176,6 @@ public class IronAssistantPanel extends PluginPanel
     private ProgressJournalPanel progressJournal;
     private ProfitPanel profitPanel;
     private SlayerPanel slayerPanel;
-    private RoadmapPanel roadmapPanel;
-    private DiaryPlannerPanel diaryPlanner;
-    private long lastDiaryRefreshAt;
-    private final CardLayout questCards = new CardLayout();
-    private final JPanel questPages = new JPanel(questCards);
-    private long lastRoadmapRefreshAt;
     private long lastJournalRefreshAt;
     private RoutineTimerState routineState = new RoutineTimerState();
 
@@ -245,7 +217,6 @@ public class IronAssistantPanel extends PluginPanel
 
         tabs.addTab("Plan", buildPlanPanel());
         tabs.addTab("Runs", buildRunsPanel());
-        tabs.addTab("Quest", buildQuestPanel());
         tabs.addTab("Gear", buildGearPanel());
         tabs.addTab("Data", buildSnapshotPanel());
         tabs.addChangeListener(e ->
@@ -256,12 +227,8 @@ public class IronAssistantPanel extends PluginPanel
                     if (feed.isVisible() && feedDirty) renderTasks();
                     break;
                 case 1: refreshFarmingHub(); break;
-                case 2:
-                    if (roadmapPanel.isVisible()) { refreshRoadmap(); plugin.requestRoadmap(true); }
-                    else if (questItemScroll.getParent().isVisible()) renderQuestItemPlan();
-                    break;
-                case 3: renderGearPlan(); break;
-                case 4: refreshProgressJournal(); break;
+                case 2: renderGearPlan(); break;
+                case 3: refreshProgressJournal(); break;
             }
         });
         add(CompanionTheme.navigation(tabs, accountLabel), BorderLayout.NORTH);
@@ -278,16 +245,7 @@ public class IronAssistantPanel extends PluginPanel
             long now = System.currentTimeMillis();
             if (bankedTraining != null && bankedTraining.isShowing() && now - lastTrainingRefreshAt >= 5000L)
             { bankedTraining.refresh(); lastTrainingRefreshAt = now; }
-            if (tabs.getSelectedIndex() == 2 && roadmapPanel.isVisible() && now - lastRoadmapRefreshAt >= 15000L)
-            {
-                plugin.requestRoadmap(false);
-                lastRoadmapRefreshAt = now;
-            }
-            if (tabs.getSelectedIndex() == 2 && diaryPlanner != null && diaryPlanner.isVisible() && now - lastDiaryRefreshAt >= 5000L)
-            {
-                plugin.requestDiaries(); lastDiaryRefreshAt = now;
-            }
-            if (tabs.getSelectedIndex() == 4 && now - lastJournalRefreshAt >= 3000L)
+            if (tabs.getSelectedIndex() == 3 && now - lastJournalRefreshAt >= 3000L)
             {
                 refreshProgressJournal();
                 lastJournalRefreshAt = now;
@@ -1602,8 +1560,6 @@ public class IronAssistantPanel extends PluginPanel
         {
             plugin.requirePlanningProfile(profile);
             if (entry.isProduction()) { openProduction(entry); return; }
-            if (entry.isDiary()) { openDiaries(entry.roadmapKey.substring(6)); return; }
-            if (entry.isRoadmap()) { openRoadmap(); return; }
             SessionStepStatus state = SessionStepStatus.resolve(entry, plugin.getSessionTasks());
             if (!state.canResume()) { openSession(); return; }
             renderedDetailId = null;
@@ -1631,11 +1587,11 @@ public class IronAssistantPanel extends PluginPanel
         JPanel actions = new JPanel(new GridLayout(1, 2, 4, 4));
         actions.setOpaque(false);
         actions.setAlignmentX(Component.LEFT_ALIGNMENT);
-        JButton resume = CompanionTheme.button(next.isProduction() ? "Recipe" : next.isDiary() ? "Diary" : next.isRoadmap() ? "Roadmap" : "Details");
+        JButton resume = CompanionTheme.button(next.isProduction() ? "Recipe" : "Details");
         resume.setFont(CompanionTheme.BODY);
-        resume.setEnabled(next.isProduction() || next.isRoadmap() || state.canResume());
+        resume.setVisible(next.isProduction() || state.canResume());
         resume.addActionListener(e -> openSessionStep(profile, next));
-        actions.add(resume);
+        if (resume.isVisible()) actions.add(resume);
         JButton edit = CompanionTheme.button("Edit session");
         edit.setFont(CompanionTheme.BODY);
         edit.addActionListener(e -> openSession());
@@ -1888,74 +1844,6 @@ public class IronAssistantPanel extends PluginPanel
         return card;
     }
 
-    private JPanel buildHerbRunCard()
-    {
-        JPanel card = routineCard("Herb run",
-            "After you finish planting the herb patches in your route, press Start 80m. This is a simple whole-run reminder; RuneLite Time Tracking remains the better source for individual patch states.");
-        styleTimerLabel(herbTimerLabel);
-        card.add(herbTimerLabel);
-        card.add(Box.createVerticalStrut(6));
-
-        JPanel actions = new JPanel(new GridLayout(1, 3, 4, 0));
-        actions.setOpaque(false);
-        actions.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JButton start = CompanionTheme.button("Start 80m");
-        start.setFont(CompanionTheme.BODY);
-        start.addActionListener(e -> plugin.startHerbTimer());
-        actions.add(start);
-
-        JButton clear = CompanionTheme.button("Clear");
-        clear.setFont(CompanionTheme.BODY);
-        clear.addActionListener(e -> plugin.clearHerbTimer());
-        actions.add(clear);
-
-        JButton wiki = CompanionTheme.button("Wiki");
-        wiki.setFont(CompanionTheme.BODY);
-        wiki.addActionListener(e -> plugin.openWikiUrl("https://oldschool.runescape.wiki/w/Herb_patch", "herb patches"));
-        actions.add(wiki);
-
-        card.add(actions);
-        return card;
-    }
-
-    private JPanel buildTreeRunCard()
-    {
-        JPanel card = routineCard("Tree / hardwood timer",
-            "Choose what you just planted, then start a reminder. This is deliberately explicit so Gamerstay Assistant never guesses which crop or patch you used.");
-
-        treeTimerChoice.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
-        treeTimerChoice.setAlignmentX(Component.LEFT_ALIGNMENT);
-        card.add(treeTimerChoice);
-        card.add(Box.createVerticalStrut(5));
-
-        styleTimerLabel(treeTimerLabel);
-        card.add(treeTimerLabel);
-        card.add(Box.createVerticalStrut(6));
-
-        JPanel actions = new JPanel(new GridLayout(1, 3, 4, 0));
-        actions.setOpaque(false);
-        actions.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JButton start = CompanionTheme.button("Start");
-        start.setFont(CompanionTheme.BODY);
-        start.addActionListener(e -> plugin.startTreeTimer((TreeTimerOption) treeTimerChoice.getSelectedItem()));
-        actions.add(start);
-
-        JButton clear = CompanionTheme.button("Clear");
-        clear.setFont(CompanionTheme.BODY);
-        clear.addActionListener(e -> plugin.clearTreeTimer());
-        actions.add(clear);
-
-        JButton wiki = CompanionTheme.button("Wiki");
-        wiki.setFont(CompanionTheme.BODY);
-        wiki.addActionListener(e -> plugin.openWikiUrl("https://oldschool.runescape.wiki/w/Tree_patch", "tree patches"));
-        actions.add(wiki);
-
-        card.add(actions);
-        return card;
-    }
-
     private JPanel routineCard(String heading, String explanation)
     {
         return new CollapsibleRunCard(heading, explanation);
@@ -2114,385 +2002,6 @@ public class IronAssistantPanel extends PluginPanel
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
-    private JPanel buildQuestPanel()
-    {
-        JPanel root = new JPanel(new BorderLayout(0, 6));
-        root.setBackground(CompanionTheme.BASE);
-        roadmapPanel = new RoadmapPanel(plugin);
-        questPages.add(roadmapPanel, "roadmap");
-        questPages.add(buildQuestItemsPanel(), "items");
-        diaryPlanner = new DiaryPlannerPanel(plugin);
-        questPages.add(diaryPlanner, "diaries");
-        JPanel buttons = new JPanel(new GridLayout(1, 3, 3, 0)); buttons.setOpaque(false);
-        JButton roadmap = CompanionTheme.button("Roadmap"), items = CompanionTheme.button("Items"), diaries = CompanionTheme.button("Diaries");
-        CompanionTheme.track(questPages, roadmap, items, diaries);
-        items.setToolTipText("Quest Items");
-        for (JButton button : new JButton[]{roadmap, items, diaries}) button.setMargin(new Insets(3, 2, 3, 2));
-        diaries.setFont(CompanionTheme.BODY);
-        diaries.addActionListener(e -> openDiaries(null));
-        roadmap.setFont(CompanionTheme.BODY); items.setFont(CompanionTheme.BODY);
-        roadmap.addActionListener(e -> openRoadmap());
-        items.addActionListener(e -> { questCards.show(questPages, "items"); renderQuestItemPlan(); });
-        buttons.add(roadmap); buttons.add(items); buttons.add(diaries);
-        root.add(buttons, BorderLayout.NORTH); root.add(questPages, BorderLayout.CENTER);
-        return root;
-    }
-
-    private void openRoadmap()
-    {
-        questCards.show(questPages, "roadmap"); tabs.setSelectedIndex(2);
-        refreshRoadmap(); plugin.requestRoadmap(true);
-    }
-    private void openSuggestedRoadmap(String id)
-    {
-        openRoadmap();
-        roadmapPanel.findGoal(id);
-    }
-    private void openDiaries(String id)
-    {
-        questCards.show(questPages, "diaries"); tabs.setSelectedIndex(2); diaryPlanner.open(id);
-    }
-    public void refreshDiaries() { if (diaryPlanner != null) diaryPlanner.refresh(); }
-    public void refreshRoadmap() { if (roadmapPanel != null) roadmapPanel.refresh(); }
-    public void refreshSessionFromPlugin() { refreshSession(); }
-
-    private JPanel buildQuestItemsPanel()
-    {
-        ViewportWidthPanel body = new ViewportWidthPanel();
-        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
-        body.setBackground(CompanionTheme.BASE);
-        body.setBorder(BorderFactory.createEmptyBorder(2, 2, 8, 2));
-
-        body.add(wrappedText("Quest Items", Color.WHITE, CompanionTheme.TITLE));
-        body.add(Box.createVerticalStrut(3));
-        body.add(wrappedText("Supplies to gather, keep or review across unfinished quests. Quantities cover a whole quest.",
-            CompanionTheme.MUTED, CompanionTheme.BODY));
-        body.add(Box.createVerticalStrut(8));
-
-        questItemRefreshButton.setFont(CompanionTheme.BODY);
-        questItemRefreshButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
-        questItemRefreshButton.setAlignmentX(Component.LEFT_ALIGNMENT);
-        questItemRefreshButton.addActionListener(e -> plugin.refreshQuestItems());
-        body.add(questItemRefreshButton);
-        body.add(Box.createVerticalStrut(5));
-
-        questItemGroupStorage.setOpaque(false);
-        questItemGroupStorage.setFont(CompanionTheme.BODY);
-        questItemGroupStorage.setAlignmentX(Component.LEFT_ALIGNMENT);
-        questItemGroupStorage.setToolTipText("Use this account's last observed shared stock. Teammates may have used it since; open Group Storage to update it.");
-        questItemGroupStorage.addActionListener(e ->
-        {
-            try { plugin.setQuestGroupStorageIncluded(questItemProfile, questItemGroupStorage.isSelected()); }
-            catch (IllegalStateException ex) { setStatus(ex.getMessage()); renderQuestItemPlan(); }
-        });
-        body.add(questItemGroupStorage);
-        body.add(Box.createVerticalStrut(5));
-
-        body.add(wrappedText("Find item or quest", MUTED, CompanionTheme.BODY));
-        questItemSearch.setToolTipText("Search every result, including items beyond the first page.");
-        questItemSearch.setAlignmentX(Component.LEFT_ALIGNMENT);
-        questItemSearch.setMaximumSize(new Dimension(Integer.MAX_VALUE, 26));
-        questItemSearch.getDocument().addDocumentListener(new javax.swing.event.DocumentListener()
-        {
-            public void insertUpdate(javax.swing.event.DocumentEvent event) { changed(); }
-            public void removeUpdate(javax.swing.event.DocumentEvent event) { changed(); }
-            public void changedUpdate(javax.swing.event.DocumentEvent event) { changed(); }
-            private void changed() { questItemLimits.clear(); renderQuestItemPlan(false); }
-        });
-        body.add(questItemSearch);
-        body.add(Box.createVerticalStrut(8));
-
-        questKeepHighlightButton.setFont(CompanionTheme.BODY);
-        questKeepHighlightButton.setToolTipText("Mark items you already own that unfinished quests still need. Missing items stay listed below because there is nothing in the bank to mark yet.");
-        questKeepHighlightButton.addActionListener(e -> plugin.toggleQuestNeededHighlights());
-        questKeepHighlightButton.setAlignmentX(Component.LEFT_ALIGNMENT);
-        questKeepHighlightButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, questKeepHighlightButton.getPreferredSize().height));
-        body.add(questKeepHighlightButton);
-        body.add(Box.createVerticalStrut(4));
-
-        questJunkHighlightButton.setFont(CompanionTheme.BODY);
-        questJunkHighlightButton.setToolTipText("Mark audited completed-quest leftovers in the bank with a red X.");
-        questJunkHighlightButton.addActionListener(e -> plugin.toggleBankJunkHighlights());
-        questJunkHighlightButton.setAlignmentX(Component.LEFT_ALIGNMENT);
-        questJunkHighlightButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, questJunkHighlightButton.getPreferredSize().height));
-        body.add(questJunkHighlightButton);
-        body.add(Box.createVerticalStrut(4));
-
-        JTextArea markLegend = wrappedText("Green ✓ = keep for future quests  •  Red X = audited quest junk", MUTED, CompanionTheme.BODY);
-        body.add(markLegend);
-        body.add(Box.createVerticalStrut(5));
-
-        JPanel secondaryButtons = new JPanel(new BorderLayout(5, 0));
-        secondaryButtons.setOpaque(false);
-        secondaryButtons.setAlignmentX(Component.LEFT_ALIGNMENT);
-        questClearHighlightButton.setFont(CompanionTheme.BODY);
-        questClearHighlightButton.addActionListener(e -> plugin.clearQuestItemHighlights());
-        questGuideWikiButton.setFont(CompanionTheme.BODY);
-        questGuideWikiButton.addActionListener(e -> plugin.openWikiUrl(
-            "https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman", "Ironman optimal quest guide"));
-        secondaryButtons.add(questClearHighlightButton,BorderLayout.WEST);
-        secondaryButtons.add(questGuideWikiButton);
-        body.add(secondaryButtons);
-        body.add(Box.createVerticalStrut(8));
-
-        styleWrappedDynamicText(questItemSource, MUTED);
-        body.add(questItemSource);
-        body.add(Box.createVerticalStrut(7));
-
-        questItemList.setLayout(new BoxLayout(questItemList, BoxLayout.Y_AXIS));
-        questItemList.setOpaque(false);
-        questItemList.setAlignmentX(Component.LEFT_ALIGNMENT);
-        questItemList.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
-        body.add(questItemList);
-
-        collapsedSections.putIfAbsent("quest-next", true);
-        collapsedSections.putIfAbsent("quest-grab", false);
-        collapsedSections.putIfAbsent("quest-keep", true);
-        collapsedSections.putIfAbsent("quest-missing-later", true);
-        collapsedSections.putIfAbsent("quest-stockpile", true);
-        collapsedSections.putIfAbsent("quest-no-use", false);
-        collapsedSections.putIfAbsent("quest-review", true);
-        collapsedSections.putIfAbsent("quest-checks", true);
-        renderQuestItemPlan();
-
-        questItemScroll = new RefreshScrollPane(body);
-
-        JPanel root = new JPanel(new BorderLayout());
-        root.setBackground(CompanionTheme.BASE);
-        root.add(questItemScroll, BorderLayout.CENTER);
-        return root;
-    }
-
-    public void setQuestItemPlan(QuestItemPlan plan)
-    {
-        currentQuestItemPlan = plan == null
-            ? QuestItemPlan.empty("Quest-item data is not ready yet.") : plan;
-        // Ammo changes can also update the inventory scan. Keep the data fresh but
-        // do not lay out an offscreen quest catalogue during combat.
-        if (tabs.getSelectedIndex()==2 && questItemScroll.getParent().isVisible()) renderQuestItemPlan();
-    }
-
-    private void renderQuestItemPlan()
-    {
-        renderQuestItemPlan(true);
-    }
-
-    private void renderQuestItemPlan(boolean preserve)
-    {
-        if (questItemScroll == null) renderQuestItemContents();
-        else questItemScroll.refresh(this::renderQuestItemContents, preserve);
-    }
-
-    private void renderQuestItemContents()
-    {
-        if (questItemList == null)
-        {
-            return;
-        }
-        QuestItemPlan plan = currentQuestItemPlan == null
-            ? QuestItemPlan.empty("Quest-item data is not ready yet.") : currentQuestItemPlan;
-        setTextIfChanged(questItemSource, plan.getSourceStatus());
-        questItemProfile = plugin.getPlanningProfile();
-        questItemGroupStorage.setEnabled(questItemProfile != null);
-        questItemGroupStorage.setSelected(plugin.isQuestGroupStorageIncluded());
-
-        questKeepHighlightButton.setText(plugin.isQuestNeededHighlightActive()
-            ? "Unmark needed items" : "Mark needed items");
-        questJunkHighlightButton.setText(plugin.isBankJunkHighlightActive()
-            ? "Unmark quest junk" : "Mark quest junk");
-        questKeepHighlightButton.setEnabled(!plan.getKeep().isEmpty() || plugin.isQuestNeededHighlightActive());
-        questJunkHighlightButton.setEnabled(!plan.getNoKnownUse().isEmpty() || plugin.isBankJunkHighlightActive());
-        questClearHighlightButton.setVisible(plugin.isQuestNeededHighlightActive() || plugin.isBankJunkHighlightActive());
-
-        questItemList.removeAll();
-        String summary = "Missing " + plan.getGrabSoon().size()
-            + " • Keep " + plan.getKeep().size()
-            + " • Junk " + plan.getNoKnownUse().size();
-        questItemList.add(wrappedText(summary, Color.WHITE, CompanionTheme.TITLE));
-        questItemList.add(Box.createVerticalStrut(6));
-
-        if (!plan.isCatalogueAvailable())
-        {
-            questItemList.add(wrappedText("Quest-item advice will appear when account and catalogue data are available.",
-                GOLD, CompanionTheme.BODY));
-            questItemList.add(Box.createVerticalStrut(6));
-        }
-
-        JPanel next = new JPanel();
-        next.setLayout(new BoxLayout(next, BoxLayout.Y_AXIS));
-        next.setOpaque(false);
-        List<String> steps = plan.getNextGuideSteps();
-        if (steps.isEmpty())
-        {
-            next.add(wrappedText("No upcoming Ironman guide steps were resolved yet.", MUTED, CompanionTheme.BODY));
-        }
-        else
-        {
-            int shown = Math.min(3, steps.size());
-            for (int i = 0; i < shown; i++)
-            {
-                next.add(wrappedText((i + 1) + ". " + steps.get(i), CompanionTheme.MUTED, CompanionTheme.BODY));
-                if (i + 1 < shown) next.add(Box.createVerticalStrut(2));
-            }
-            if (steps.size() > shown)
-            {
-                next.add(Box.createVerticalStrut(2));
-                next.add(wrappedText("+" + (steps.size() - shown) + " more upcoming guide steps", MUTED, CompanionTheme.BODY));
-            }
-        }
-        questItemList.add(questAdviceSection("quest-grab", "Missing soon", plan.getGrabSoon(), QuestItemAdviceType.GRAB_SOON,
-            "No fixed quantities missing for the next few guide entries. Review conditional requirements below."));
-        questItemList.add(Box.createVerticalStrut(7));
-        questItemList.add(questAdviceSection("quest-checks", "Checks", plan.getChecks(), QuestItemAdviceType.CHECK,
-            "No conditional, variable or alternative requirements in this scan."));
-        questItemList.add(Box.createVerticalStrut(7));
-        questItemList.add(questAdviceSection("quest-no-use", "No known use", plan.getNoKnownUse(), QuestItemAdviceType.NO_KNOWN_USE,
-            "No audited quest leftovers with no known use were found. Lower-confidence candidates can still appear under Review cleanup."));
-        questItemList.add(Box.createVerticalStrut(7));
-        questItemList.add(questAdviceSection("quest-keep", "Keep for quests", plan.getKeep(), QuestItemAdviceType.KEEP,
-            "No owned future quest requirements were found."));
-        questItemList.add(Box.createVerticalStrut(7));
-        questItemList.add(questAdviceSection("quest-stockpile", "Worth stockpiling", plan.getStockpile(), QuestItemAdviceType.STOCKPILE,
-            "No current Ironman-guide stockpile callouts."));
-        questItemList.add(Box.createVerticalStrut(7));
-        questItemList.add(questAdviceSection("quest-missing-later", "Future quest needs", plan.getMissingLater(), QuestItemAdviceType.MISSING_LATER,
-            "No additional missing requirements were found for later unfinished quests."));
-        questItemList.add(Box.createVerticalStrut(7));
-        questItemList.add(questAdviceSection("quest-review", "Review cleanup", plan.getReviewRemove(), QuestItemAdviceType.REVIEW_REMOVE,
-            "No cleanup notes needing manual review."));
-        questItemList.add(Box.createVerticalStrut(7));
-        questItemList.add(collapsibleSection("quest-next", "Upcoming guide quests", next));
-        questItemList.add(Box.createVerticalStrut(7));
-
-        questItemList.revalidate();
-        questItemList.repaint();
-    }
-
-    private JPanel questAdviceSection(String key, String heading, List<QuestItemAdvice> advice,
-                                      QuestItemAdviceType type, String emptyText)
-    {
-        JPanel content = new JPanel();
-        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-        content.setOpaque(false);
-        String query = questItemSearch.getText().trim().toLowerCase(java.util.Locale.ROOT);
-        List<QuestItemAdvice> matches = new ArrayList<>();
-        if (advice != null) for (QuestItemAdvice item : advice)
-        {
-            String searchable = item.getItemName() + " " + String.join(" ", item.getQuests());
-            if (query.isEmpty() || searchable.toLowerCase(java.util.Locale.ROOT).contains(query)) matches.add(item);
-        }
-        if (matches.isEmpty())
-            content.add(wrappedText(query.isEmpty() ? emptyText : "No matching items or quests in this section.", MUTED, CompanionTheme.BODY));
-        else
-        {
-            int limit = questItemLimits.getOrDefault(key, 10);
-            int shown = Math.min(limit, matches.size());
-            for (int i = 0; i < shown; i++)
-            {
-                content.add(questAdviceRow(matches.get(i)));
-                if (i + 1 < shown) content.add(Box.createVerticalStrut(5));
-            }
-            if (matches.size() > shown)
-            {
-                JButton more = CompanionTheme.button("Show " + Math.min(25, matches.size() - shown) + " more (" + (matches.size() - shown) + " remaining)");
-                more.setFont(CompanionTheme.BODY);
-                more.addActionListener(event -> { questItemLimits.put(key, shown + 25); renderQuestItemPlan(); });
-                content.add(Box.createVerticalStrut(4));
-                content.add(more);
-            }
-        }
-        String count = query.isEmpty() ? String.valueOf(matches.size()) : matches.size() + "/" + (advice == null ? 0 : advice.size());
-        // Search opens matching groups without losing the normal collapsed-section preferences.
-        return collapsibleSection(query.isEmpty() ? key : key + "-search", heading + "  " + count, content);
-    }
-
-    private JPanel questAdviceRow(QuestItemAdvice advice)
-    {
-        JPanel row = new JPanel();
-        row.setLayout(new BoxLayout(row, BoxLayout.Y_AXIS));
-        row.setOpaque(false);
-        row.setAlignmentX(Component.LEFT_ALIGNMENT);
-        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
-
-        String line;
-        Color color;
-        switch (advice.getType())
-        {
-            case CHECK:
-                line = "? " + advice.getItemName();
-                color = GOLD;
-                break;
-            case GRAB_SOON:
-                line = "⚠ " + advice.getItemName() + " ×" + advice.getMissing()
-                    + "  •  have " + advice.getOwned() + "/" + advice.getTarget();
-                color = GOLD;
-                break;
-            case KEEP:
-                line = "✓ " + advice.getItemName() + " ×" + advice.getOwned() + "  •  keep";
-                color = GREEN;
-                break;
-            case MISSING_LATER:
-                line = "○ " + advice.getItemName() + " ×" + advice.getMissing()
-                    + "  •  later";
-                color = CompanionTheme.MUTED;
-                break;
-            case STOCKPILE:
-                line = "+ " + advice.getItemName() + " ×" + advice.getMissing()
-                    + "  •  target " + advice.getTarget();
-                color = CompanionTheme.MUTED;
-                break;
-            case NO_KNOWN_USE:
-                line = "× " + advice.getItemName() + " ×" + advice.getOwned() + "  •  no known use";
-                color = MUTED;
-                break;
-            case REVIEW_REMOVE:
-            default:
-                line = "? " + advice.getItemName() + " ×" + advice.getOwned() + "  •  review";
-                color = MUTED;
-                break;
-        }
-        JTextArea title = wrappedText(line, color, CompanionTheme.BODY);
-        title.setToolTipText(advice.getReason());
-        row.add(title);
-
-        String quests = compactQuestNames(advice.getQuests());
-        if (!quests.isEmpty())
-        {
-            row.add(Box.createVerticalStrut(1));
-            JTextArea questNames = wrappedText(quests, MUTED, CompanionTheme.BODY);
-            questNames.setToolTipText(String.join(" • ", advice.getQuests()));
-            row.add(questNames);
-        }
-        if ((advice.getType() == QuestItemAdviceType.STOCKPILE || advice.getType() == QuestItemAdviceType.CHECK) && !advice.getReason().isEmpty())
-        {
-            row.add(Box.createVerticalStrut(1));
-            row.add(wrappedText(advice.getReason(), MUTED, CompanionTheme.BODY));
-        }
-        if (advice.getType() == QuestItemAdviceType.NO_KNOWN_USE)
-        {
-            row.setToolTipText("Curated cleanup rule checked against the bundled future-use catalogue. Review other uses before removing; Gamerstay Assistant never drops items.");
-        }
-        else if (advice.getType() == QuestItemAdviceType.REVIEW_REMOVE)
-        {
-            row.setToolTipText(advice.getReason());
-        }
-        return row;
-    }
-
-    private static String compactQuestNames(List<String> quests)
-    {
-        if (quests == null || quests.isEmpty()) return "";
-        int shown = Math.min(2, quests.size());
-        StringBuilder out = new StringBuilder();
-        for (int i = 0; i < shown; i++)
-        {
-            if (i > 0) out.append(" • ");
-            out.append(quests.get(i));
-        }
-        if (quests.size() > shown) out.append(" • +").append(quests.size() - shown).append(" more");
-        return out.toString();
-    }
-
     private JPanel buildGearPanel()
     {
         RunColumn body = new RunColumn();
@@ -2554,7 +2063,7 @@ public class IronAssistantPanel extends PluginPanel
 
     public void refreshGearPlan()
     {
-        if (tabs.getSelectedIndex()==3) renderGearPlan();
+        if (tabs.getSelectedIndex() == 2) renderGearPlan();
     }
 
     private void renderGearPlan()
@@ -2803,11 +2312,6 @@ public class IronAssistantPanel extends PluginPanel
         displayedProfile = null;
         lazyPlan=null; trip=null; livePack=null; packNow.removeAll(); packNowKey="";
         fruitTrees.setSelected(false); allowPayments.setSelected(true);
-        questItemProfile = null;
-        currentQuestItemPlan = QuestItemPlan.empty("Log in to scan this account's quest items.");
-        questItemLimits.clear();
-        questItemSearch.setText("");
-        renderQuestItemPlan(false);
         tasks = Collections.emptyList();
         ideaPage = 0; todayTaskIds = Collections.emptySet();
         taskScroll.getVerticalScrollBar().setValue(0);
@@ -2822,8 +2326,6 @@ public class IronAssistantPanel extends PluginPanel
         productionReturnToTraining = false;
         if (bankedTraining != null) bankedTraining.clear();
         if (progressJournal != null) progressJournal.clear();
-        if (roadmapPanel != null) roadmapPanel.clear();
-        if (diaryPlanner != null) diaryPlanner.clear();
         accountLabel.setText("Offline");
         accountLabel.setToolTipText(null);
         collapsedTaskCards.clear();
@@ -2846,9 +2348,6 @@ public class IronAssistantPanel extends PluginPanel
     {
         long now = System.currentTimeMillis();
         birdhouseTimerLabel.setText(formatTimer("Birdhouses", routineState.birdhouseReadyAtMillis, now));
-        herbTimerLabel.setText(formatTimer("Herbs", routineState.herbReadyAtMillis, now));
-        String treeName = routineState.treeLabel == null || routineState.treeLabel.isEmpty() ? "Tree" : routineState.treeLabel;
-        treeTimerLabel.setText(formatTimer(treeName, routineState.treeReadyAtMillis, now));
     }
 
     private static String formatTimer(String label, long readyAt, long now)
@@ -2896,18 +2395,13 @@ public class IronAssistantPanel extends PluginPanel
             // onLoggedIn has already queued the new profile's timers before this snapshot.
             clearAccount(false);
             displayedProfile = profile;
-            if (profile != null && tabs.getSelectedIndex() == 2 && roadmapPanel.isVisible())
-            {
-                refreshRoadmap();
-                plugin.requestRoadmap(true);
-            }
         }
         if (!java.util.Objects.equals(accountLabel.getText(),username)) accountLabel.setText(username);
         String accountInfo = "Combat " + combat + " · Total " + total;
         if (!accountInfo.equals(accountLabel.getToolTipText())) accountLabel.setToolTipText(accountInfo);
         setTasks(newTasks, done, activeId, activeMethod);
-        if (tabs.getSelectedIndex() == 4) refreshProgressJournal();
-        if (tabs.getSelectedIndex()==3) renderGearPlan();
+        if (tabs.getSelectedIndex() == 3) refreshProgressJournal();
+        if (tabs.getSelectedIndex() == 2) renderGearPlan();
     }
 
     public void setTasks(List<TaskRecommendation> newTasks, Set<String> done,
@@ -3320,8 +2814,6 @@ public class IronAssistantPanel extends PluginPanel
                 CompanionTheme.action(menu,"Route",() -> plugin.guideToTask(task,guide));
             if (task.getWikiUrl()!=null)
                 CompanionTheme.action(menu,"OSRS Wiki",() -> plugin.openWiki(task,task.getDefaultMethod()));
-            if (task.getQuestGoalId()!=null)
-                CompanionTheme.action(menu,"Open roadmap",() -> openSuggestedRoadmap(task.getQuestGoalId()));
             if ("slayer_58".equals(task.getId()) && findCurrentSlayerTask()!=null)
                 CompanionTheme.action(menu,"Current assignment",this::openSlayer);
         });
@@ -3512,16 +3004,6 @@ public class IronAssistantPanel extends PluginPanel
             catch (RuntimeException ex) { setStatus(ex.getMessage()); }
         });
         body.add(saveSession);
-        if (task.getQuestGoalId() != null)
-        {
-            JButton roadmap = CompanionTheme.button("Open unlock roadmap");
-            roadmap.setFont(CompanionTheme.BODY);
-            roadmap.setAlignmentX(Component.LEFT_ALIGNMENT);
-            roadmap.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
-            roadmap.addActionListener(e -> openSuggestedRoadmap(task.getQuestGoalId()));
-            body.add(roadmap);
-        }
-
 
         JButton planSupplies = CompanionTheme.button("Plan supplies for this task");
         planSupplies.setFont(CompanionTheme.BODY);
@@ -3921,14 +3403,5 @@ public class IronAssistantPanel extends PluginPanel
         {
             return false;
         }
-    }
-
-    private static String escape(String text)
-    {
-        return text == null ? "" : text
-            .replace("&", "&amp;")
-            .replace("<", "&lt;")
-            .replace(">", "&gt;")
-            .replace("\"", "&quot;");
     }
 }

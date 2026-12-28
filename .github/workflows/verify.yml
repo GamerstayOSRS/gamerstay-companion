@@ -20,11 +20,6 @@ jobs:
           distribution: temurin
           java-version: '11'
       - run: python3 tools/check-hub-readiness.py
-      - name: Reproduce bundled data
-        run: |
-          python3 tools/quest-items/build_catalog.py
-          python3 tools/diaries/build_catalog.py
-          git diff --exit-code -- src/main/resources
       - run: ./gradlew --no-daemon --max-workers=2 clean check -PruneLiteVersion=${{ matrix.runelite }}
       - name: Replay combat in a narrow desktop sidebar
         run: xvfb-run -a ./gradlew --no-daemon --max-workers=2 checkCombatWindow -PruneLiteVersion=${{ matrix.runelite }}

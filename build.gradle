@@ -28,7 +28,7 @@ dependencies {
 }
 
 group = 'com.ironassistant'
-version = '0.30.0-RC6'
+version = '0.30.0-RC7'
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 @lombok.EqualsAndHashCode
+@lombok.Getter
 public class GearUpgradePlan
 {
     private final GearStyle style;
@@ -32,13 +33,7 @@ public class GearUpgradePlan
             Collections.emptyList(), status);
     }
 
-    public GearStyle getStyle() { return style; }
     /** Absent only while waiting for an account snapshot. */
-    public GearUpgrade getWeaponGoal() { return weaponGoal; }
-    public List<GearUpgrade> getEquipNow() { return equipNow; }
-    public List<GearUpgrade> getNextTargets() { return nextTargets; }
-    public List<GearUpgrade> getLater() { return later; }
-    public String getStatus() { return status; }
 
     private static List<GearUpgrade> immutable(List<GearUpgrade> value)
     {

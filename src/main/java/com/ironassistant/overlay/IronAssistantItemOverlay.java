@@ -3,25 +3,15 @@ package com.ironassistant.overlay;
 import com.ironassistant.IronAssistantPlugin;
 import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import net.runelite.api.widgets.WidgetItem;
 import net.runelite.client.ui.overlay.WidgetItemOverlay;
 
-/**
- * Item marker overlay for ordinary Gamerstay Assistant focus plus quest-needed items.
- * Quest-needed items are intentionally visually distinct from task/farming focus.
- */
 public class IronAssistantItemOverlay extends WidgetItemOverlay
 {
     private static final Color FOCUS_FILL = new Color(255, 198, 58, 58);
     private static final Color FOCUS_BORDER = new Color(255, 198, 58, 225);
-    private static final Color NEEDED_FILL = new Color(66, 184, 91, 62);
-    private static final Color NEEDED_BORDER = new Color(101, 230, 126, 235);
-    private static final Color NEEDED_CHECK = new Color(132, 255, 151, 250);
-
     private final IronAssistantPlugin plugin;
     private static final BasicStroke OUTLINE = new BasicStroke(2f);
 
@@ -36,43 +26,17 @@ public class IronAssistantItemOverlay extends WidgetItemOverlay
     @Override
     public void renderItemOverlay(Graphics2D graphics, int itemId, WidgetItem widgetItem)
     {
-        IronAssistantPlugin.ItemMarker marker = plugin.itemMarker(itemId);
-        if (marker == IronAssistantPlugin.ItemMarker.NONE) return;
-        boolean needed = marker == IronAssistantPlugin.ItemMarker.NEEDED;
-
+        if (!plugin.shouldMarkItem(itemId)) return;
         Rectangle bounds = widgetItem.getCanvasBounds();
         if (bounds == null)
         {
             return;
         }
 
-        // Quest-needed state wins visually when an item also belongs to a normal task focus.
-        Color fill = needed ? NEEDED_FILL : FOCUS_FILL;
-        Color border = needed ? NEEDED_BORDER : FOCUS_BORDER;
-        graphics.setColor(fill);
+        graphics.setColor(FOCUS_FILL);
         graphics.fillRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, 6, 6);
-        graphics.setColor(border);
+        graphics.setColor(FOCUS_BORDER);
         graphics.setStroke(OUTLINE);
         graphics.drawRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, 6, 6);
-
-        if (needed)
-        {
-            drawCheck(graphics, bounds);
-        }
-    }
-
-    private static void drawCheck(Graphics2D graphics, Rectangle bounds)
-    {
-        String mark = "✓";
-        int size = Math.max(13, Math.min(20, Math.min(bounds.width, bounds.height) / 2));
-        Font oldFont = graphics.getFont();
-        Font font = oldFont.deriveFont(Font.BOLD, (float) size);
-        graphics.setFont(font);
-        FontMetrics fm = graphics.getFontMetrics(font);
-        int x = bounds.x + bounds.width - fm.stringWidth(mark) - 3;
-        int y = bounds.y + fm.getAscent() + 1;
-        graphics.setColor(NEEDED_CHECK);
-        graphics.drawString(mark, x, y);
-        graphics.setFont(oldFont);
     }
 }

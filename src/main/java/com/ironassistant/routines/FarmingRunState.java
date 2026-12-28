@@ -6,6 +6,7 @@ import java.util.List;
 import net.runelite.client.plugins.timetracking.Tab;
 
 /** Immutable runtime state for an active Smart Farming route. */
+@lombok.Getter
 public final class FarmingRunState
 {
     private final String runId;
@@ -50,10 +51,6 @@ public final class FarmingRunState
         this.startedAtMillis = startedAtMillis;
     }
 
-    public String getRunId() { return runId; }
-    public String getRunLabel() { return runLabel; }
-    public List<Tab> getTabs() { return tabs; }
-
     /** Compatibility helper for older callers; mixed runs should use each stop's tab. */
     public Tab getTab()
     {
@@ -62,10 +59,6 @@ public final class FarmingRunState
 
     public boolean containsTab(Tab tab) { return tab != null && tabs.contains(tab); }
     public boolean matchesPreset(FarmingRunPreset preset) { return preset != null && runId.equals(preset.getId()); }
-    public boolean isIncludeEmpty() { return includeEmpty; }
-    public List<FarmingPatchSnapshot> getStops() { return stops; }
-    public int getCurrentIndex() { return currentIndex; }
-    public long getStartedAtMillis() { return startedAtMillis; }
 
     public FarmingPatchSnapshot getCurrentStop()
     {
@@ -74,14 +67,10 @@ public final class FarmingRunState
 
     public int getRemainingCount() { return Math.max(0, stops.size() - currentIndex); }
 
-    public int getSkipped() { return skipped; }
     public int getCompleted() { return Math.max(0, currentIndex - skipped); }
 
     public boolean isMixed() { return FarmingRunPreset.MIXED.equals(runId); }
-    public boolean isBanking() { return banking; }
     public boolean reservesPayments() { return payments; }
-    public int getTripNumber() { return tripNumber; }
-    public int getTripEnd() { return tripEnd; }
     public boolean bankNext() { return !banking && currentIndex+1==tripEnd && tripEnd<stops.size(); }
 
     public FarmingRunState depart(int count, boolean reservePayments)

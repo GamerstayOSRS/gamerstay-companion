@@ -344,27 +344,6 @@ public final class SessionPlanService
         save(profile, plan);
     }
 
-    public synchronized void saveRoadmap(String profile, String key, String title, String note)
-    {
-        requireProfile(profile);
-        if (key == null || !key.matches("quest:[A-Z0-9_]{1,120}|skill:[A-Za-z ]{1,30}:[1-9][0-9]?|diary:[A-Z_]{1,50}")
-            || title == null || title.trim().isEmpty()) throw new IllegalArgumentException("Choose a roadmap step.");
-        SessionPlan plan = load(profile);
-        String id = "session:roadmap:" + key;
-        SessionPlan.Entry entry = plan.find(id);
-        if (entry == null)
-        {
-            requireSpace(plan);
-            entry = new SessionPlan.Entry(); entry.id = id; entry.roadmapKey = key;
-            entry.addedAtUtc = Instant.now().toString(); entry.title = title;
-            String text = note == null ? "" : note;
-            entry.note = text.length() <= MAX_NOTE_LENGTH ? text : text.substring(0, MAX_NOTE_LENGTH - 1) + "…";
-            plan.entries.add(entry);
-        }
-        // Existing personal notes, queue position and countdown are kept when saving again.
-        save(profile, plan);
-    }
-
     public synchronized void move(String profile, String id, int direction)
     {
         requireProfile(profile);

@@ -183,9 +183,23 @@ public class StoredFarmingTrackerTest
         verify(items,never()).getImage(anyInt());
     }
 
+    @Test public void sameRegionDoesNotMergeNorthAndSouthOrInventMissingTargets()
+    {
+        List<FarmingPatchSnapshot> rows = tracker.snapshots(Tab.ALLOTMENT);
+        for (String side : List.of("North", "South"))
+        {
+            FarmingPatchSnapshot row = rows.stream().filter(r -> r.getTitle().equals("Ardougne (" + side + ")"))
+                .findFirst().orElseThrow();
+            assertEquals(2667, row.getDestination().getX());
+            assertEquals(side.equals("North") ? 3378 : 3371, row.getDestination().getY());
+        }
+        assertTrue(tracker.snapshots(Tab.TREE).stream()
+            .filter(r -> r.getTitle().equals("Fossil Island (West)")).findFirst().orElseThrow().getDestination() == null);
+    }
+
     private FarmingPatchSnapshot guildSnapshot()
     {
-        return tracker.snapshots(Tab.HERB,(tab,title)->null).stream()
+        return tracker.snapshots(Tab.HERB).stream()
             .filter(p->p.getTitle().equals("Farming Guild")).findFirst().orElseThrow();
     }
 
@@ -204,7 +218,7 @@ public class StoredFarmingTrackerTest
 
     private FarmingPatchSnapshot treeSnapshot()
     {
-        return tracker.snapshots(Tab.TREE,(tab,title)->new net.runelite.api.coords.WorldPoint(3200,3200,0))
+        return tracker.snapshots(Tab.TREE)
             .stream().filter(p->p.getState()==FarmingPatchSnapshot.State.READY).findFirst().orElseThrow();
     }
 

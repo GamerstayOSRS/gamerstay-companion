@@ -1,6 +1,7 @@
 package com.ironassistant.routines;
 
 /** One informational supply line for a Smart Farming run. */
+@lombok.Getter
 public final class FarmingRunPrepItem
 {
     private final String name;
@@ -20,11 +21,5 @@ public final class FarmingRunPrepItem
         this.note = note == null ? "" : note;
     }
 
-    public String getName() { return name; }
-    public String getMatcher() { return matcher; }
-    public int getNeeded() { return needed; }
-    public int getAvailable() { return available; }
-    public boolean isRequired() { return required; }
-    public String getNote() { return note; }
     public boolean isReady() { return needed <= 0 ? available > 0 : available >= needed; }
 }

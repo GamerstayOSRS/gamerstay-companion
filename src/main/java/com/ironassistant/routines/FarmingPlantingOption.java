@@ -1,6 +1,7 @@
 package com.ironassistant.routines;
 
 /** One unlocked planting option ordered by Gamerstay Assistant's utility preference. */
+@lombok.Getter
 public final class FarmingPlantingOption
 {
     private final String seedName;
@@ -21,11 +22,5 @@ public final class FarmingPlantingOption
         this.reason = reason == null ? "" : reason;
     }
 
-    public String getSeedName() { return seedName; }
-    public String getCropName() { return cropName; }
-    public int getRequiredFarmingLevel() { return requiredFarmingLevel; }
-    public int getSeedsPerPatch() { return seedsPerPatch; }
-    public int getTotalOwned() { return totalOwned; }
-    public String getReason() { return reason; }
     public int getPatchCapacity() { return totalOwned / seedsPerPatch; }
 }

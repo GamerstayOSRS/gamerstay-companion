@@ -45,13 +45,102 @@ theme = (root / 'src/main/java/com/ironassistant/CompanionTheme.java').read_text
 assert f'String VERSION = "{version}";' in theme, 'The in-client build number must match the listing.'
 assert hashlib.sha256((root / 'gradle/wrapper/gradle-wrapper.jar').read_bytes()).hexdigest() == '2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046'
 assert 'distributionSha256Sum=5b9c5eb3f9fc2c94abaea57d90bd78747ca117ddbbf96c859d3741181a12bf2a' in (root / 'gradle/wrapper/gradle-wrapper.properties').read_text()
-catalog = json.loads((root / 'src/main/resources/com/ironassistant/questitems/catalog.json').read_text())
-assert catalog['schema'] == 1 and len(catalog['quests']) == 207
+
+def unique(pairs):
+    values = dict(pairs)
+    assert len(pairs) == len(values), 'Duplicate JSON key'
+    return values
+
+
+def data(name):
+    path = root / 'src/main/resources/com/ironassistant' / (name + '.json')
+    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
+
+
+def point(row):
+    if 'destination' in row:
+        dest = row['destination']
+        assert 0 <= dest['plane'] <= 3 and 0 < dest['x'] < 16384 and 0 < dest['y'] < 16384, row
+
+
+# Every prerequisite must resolve and no cycle may hide an available step.
+catalog = data('roadmap/goals')
+visited = set()
+
+
+def visit(node, path):
+    assert node not in path, f'Quest dependency cycle: {path} -> {node}'
+    if node in visited:
+        return
+    quest = catalog['quests'][node]
+    assert all(1 <= level <= 99 for level in quest.get('levels', {}).values()), node
+    for parent in quest.get('requires', []):
+        visit(parent, path + [node])
+    visited.add(node)
+
+
+for goal in catalog['goals']:
+    visit(goal, [])
+assert len(catalog['goals']) == 17 and len(visited) == len(catalog['quests']) == 121
+for key, task in data('tasks/plans').items():
+    assert task['id'] == key and task['whyNow'], key
+    methods = task.get('methods', [])
+    assert len({m['id'] for m in methods}) == len(methods), key
+    for row in [task, *methods]:
+        point(row)
+        article = row.get('wikiUrl', '')
+        assert ':' not in article and not article.startswith('/'), article
+tracks = data('tasks/milestones')
+assert len(tracks) == 13
+for skill, track in tracks.items():
+    levels = [g['level'] for g in track['goals']]
+    assert levels and levels == sorted(set(levels)) and track['fromLevel'] < levels[0] <= levels[-1] <= 99, skill
+
+# Both the route and storage key must identify the same patch. Never invent a missing target.
+patches = data('routines/stored/patches')
+states = data('routines/stored/states')
+produce = data('routines/stored/produce')
+assert len(patches) == 23 and patches.keys() == states.keys()
+assert sorted(r['contract'] for r in produce.values() if r['contract'] >= 0) == list(range(1, 52))
+keys = set()
+for rows in patches.values():
+    for row in rows:
+        key = row['regionId'], row['varbit']
+        assert key not in keys, key
+        keys.add(key)
+        point(row)
+assert len(keys) == 107
+for kind, ranges in states.items():
+    last = -1
+    for start, end, crop, state, stage, step in ranges:
+        assert last < start <= end <= 255 and crop in produce, (kind, start, crop)
+        assert state in {'EMPTY', 'HARVESTABLE', 'DISEASED', 'GROWING', 'DEAD', 'FILLING'}
+        assert min(stage, stage + (end - start) * step) >= 0
+        last = end
+
+routes = data('slayer/routes')
+locations = {row['id'] for row in routes['locations']}
+assert len(locations) == len(routes['locations'])
+for row in routes['locations']:
+    point(row)
+for profile in routes['profiles']:
+    assert set(profile['locations']) <= locations, profile
+for target in data('slayer/targets')['targets']:
+    assert len(target['defence']) == 6 and target['npcId'] > 0, target
+for rule in data('slayer/equipment')['requirements']:
+    assert rule['items'] and all(1 <= level <= 99 for level in rule['levels'].values()), rule
+for slots in data('slayer/armour').values():
+    assert set(slots) == {'Body', 'Legs', 'Gloves', 'Boots', 'Cape'} and all(slots.values())
+styles = {'MELEE', 'RANGED', 'MAGIC'}
+assert data('gear/armour').keys() == data('gear/weapons').keys() == styles
+for options in data('routines/planting').values():
+    assert all(r['seedsPerPatch'] > 0 and 1 <= r['requiredFarmingLevel'] <= 99 for r in options)
+for recipe in data('production/recipes').values():
+    assert recipe['xp'] > 0 and 1 <= recipe['level'] <= 99 and recipe['secondary']
+    if 'herb' in recipe:
+        assert recipe['grimy'] and recipe['unfinished']
+print('Validated quest prerequisites, goals, farming, production and combat data.')
 assert (root / 'src/main/resources/META-INF/quest-helper-NOTICES.txt').is_file()
-diaries = json.loads((root / 'src/main/resources/com/ironassistant/diary/catalog.json').read_text())
-assert diaries['schema'] == 1 and len(diaries['diaries']) == 48
-assert len({entry['id'] for entry in diaries['diaries']}) == 48
-assert (root / 'src/main/resources/META-INF/diary-data-NOTICES.txt').is_file()
 resources = root / 'src/main/resources'
 for path in [*runtime.rglob('*.java'), *resources.rglob('*.json')]:
     assert not re.search(r'\bprotect from (?:melee|magic|missiles)\b', path.read_text(encoding='utf-8'), re.I), (
@@ -63,7 +152,6 @@ notices = resources / 'META-INF'
 assert (notices / 'runelite-NOTICES.txt').stat().st_size > 0
 assert (notices / 'easy-farming-NOTICES.txt').read_text() == (root / 'licenses/easy-farming-LICENSE').read_text()
 assert (notices / 'gamerstay-LICENSE.txt').read_text() == (root / 'LICENSE').read_text()
-assert (notices / 'diary-data-NOTICES.txt').read_bytes() == (root / 'licenses/diary-data-NOTICES.txt').read_bytes()
 assert (root / 'licenses/quest-helper-LICENSE').read_text().strip() in (notices / 'quest-helper-NOTICES.txt').read_text()
 pairs = [line.split('=', 1) for line in properties.splitlines() if line and not line.startswith('#')]
 listing = dict(pairs)

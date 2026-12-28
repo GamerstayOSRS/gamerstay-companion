@@ -1,5 +1,7 @@
 package com.ironassistant.routines;
 
+import com.ironassistant.Catalog;
+import com.google.gson.JsonObject;
 import com.ironassistant.model.ContainerSnapshot;
 import com.ironassistant.model.ItemStackSnapshot;
 import java.util.ArrayList;
@@ -21,84 +23,21 @@ import net.runelite.client.plugins.timetracking.Tab;
 @Singleton
 public class FarmingPlantingRecommendationService
 {
-    private static final List<Candidate> HERBS = Arrays.asList(
-        c("Snapdragon seed", "Snapdragon", 62, 1, "High-value super restore supply for later Herblore"),
-        c("Ranarr seed", "Ranarr weed", 32, 1, "Prayer potion supply is one of the most useful Ironman herb sinks"),
-        c("Toadflax seed", "Toadflax", 38, 1, "Useful now for agility potions and later for Saradomin brews"),
-        c("Kwuarm seed", "Kwuarm", 56, 1, "Super strength potion supply"),
-        c("Avantoe seed", "Avantoe", 50, 1, "Super energy potion supply and useful Herblore XP"),
-        c("Irit seed", "Irit leaf", 44, 1, "Easy super attack secondaries make these efficient Herblore XP"),
-        c("Cadantine seed", "Cadantine", 67, 1, "Super defence potion supply"),
-        c("Lantadyme seed", "Lantadyme", 73, 1, "Antifire and magic potion supply"),
-        c("Dwarf weed seed", "Dwarf weed", 79, 1, "Ranging potion supply"),
-        c("Torstol seed", "Torstol", 85, 1, "Late-game super combat and high-level Herblore supply"),
-        c("Harralander seed", "Harralander", 26, 1, "Good early Herblore XP with common secondaries"),
-        c("Tarromin seed", "Tarromin", 19, 1, "Early Herblore XP when better herb seeds are scarce"),
-        c("Guam seed", "Guam leaf", 9, 1, "Useful early herb option"),
-        c("Marrentill seed", "Marrentill", 14, 1, "Useful early herb option")
-    );
+    private static final java.util.Map<Tab, List<Candidate>> CROPS = new java.util.EnumMap<>(Tab.class);
 
-    private static final List<Candidate> ALLOTMENTS = Arrays.asList(
-        c("Snape grass seed", "Snape grass", 61, 3, "Excellent Prayer potion secondary supply"),
-        c("Watermelon seed", "Watermelon", 47, 3, "Strong Farming XP and excellent supercompost/ultracompost material"),
-        c("Strawberry seed", "Strawberry", 31, 3, "Best useful mid-level allotment when watermelons are locked"),
-        c("Sweetcorn seed", "Sweetcorn", 20, 3, "Useful food ingredient and solid mid-level Farming XP"),
-        c("Tomato seed", "Tomato", 12, 3, "Useful early allotment option"),
-        c("Cabbage seed", "Cabbage", 7, 3, "Useful early allotment option"),
-        c("Onion seed", "Onion", 5, 3, "Useful early allotment option"),
-        c("Potato seed", "Potato", 1, 3, "Useful early allotment option")
-    );
-
-    private static final List<Candidate> FLOWERS = Arrays.asList(
-        c("Limpwurt seed", "Limpwurt root", 26, 1, "Very useful Strength potion secondary for Ironmen"),
-        c("White lily seed", "White lily", 58, 1, "Useful protection crop when you have spare rare seeds"),
-        c("Nasturtium seed", "Nasturtium", 24, 1, "Useful allotment protection crop"),
-        c("Woad seed", "Woad", 25, 1, "Farming Contract / dye crop when requested"),
-        c("Rosemary seed", "Rosemary", 11, 1, "Useful early flower option"),
-        c("Marigold seed", "Marigold", 2, 1, "Useful early flower option")
-    );
-
-    private static final List<Candidate> HOPS = Arrays.asList(
-        c("Wildblood seed", "Wildblood hops", 28, 4, "Highest standard hop tier for Farming XP"),
-        c("Krandorian seed", "Krandorian hops", 21, 4, "Good hop XP if Wildblood seeds are unavailable"),
-        c("Yanillian seed", "Yanillian hops", 16, 4, "Useful mid-level hop and common quest/payment item"),
-        c("Jute seed", "Jute fibre", 13, 3, "Useful for drift nets and a reasonable low-level hop patch use"),
-        c("Asgarnian seed", "Asgarnian hops", 8, 4, "Useful low-level hop option"),
-        c("Hammerstone seed", "Hammerstone hops", 4, 4, "Useful low-level hop option"),
-        c("Barley seed", "Barley", 3, 4, "Useful low-level hop option")
-    );
-
-    private static final List<Candidate> BUSHES = Arrays.asList(
-        c("Whiteberry seed", "White berries", 59, 1, "Important Super defence potion secondary supply"),
-        c("Poison ivy seed", "Poison ivy berries", 70, 1, "Useful protection/payment crop and strong bush XP"),
-        c("Jangerberry seed", "Jangerberries", 48, 1, "Useful potion/quest ingredient and good bush XP"),
-        c("Dwellberry seed", "Dwellberries", 36, 1, "Best standard bush tier available in the mid 30s"),
-        c("Cadavaberry seed", "Cadava berries", 22, 1, "Useful mid-level bush option"),
-        c("Redberry seed", "Redberries", 10, 1, "Useful low-level bush option")
-    );
-
-    private static final List<Candidate> TREES = Arrays.asList(
-        c("Magic seed", "Magic tree", 75, 1, "Best standard tree XP when you can spare the seed"),
-        c("Yew seed", "Yew tree", 60, 1, "Excellent tree XP"),
-        c("Maple seed", "Maple tree", 45, 1, "Big XP upgrade over willow once 45 Farming is reached"),
-        c("Willow seed", "Willow tree", 30, 1, "Best standard tree XP available before maple"),
-        c("Acorn", "Oak tree", 15, 1, "Useful early tree XP")
-    );
-
-    private static final List<Candidate> FRUIT_TREES = Arrays.asList(
-        c("Dragonfruit tree seed", "Dragonfruit tree", 81, 1, "Best standard fruit-tree XP"),
-        c("Palm tree seed", "Palm tree", 68, 1, "Excellent fruit-tree XP and coconuts are useful protection/payment items"),
-        c("Papaya tree seed", "Papaya tree", 57, 1, "Strong fruit-tree XP"),
-        c("Pineapple seed", "Pineapple tree", 51, 1, "Strong XP and pineapples are useful for supercompost"),
-        c("Curry tree seed", "Curry tree", 42, 1, "Best standard fruit-tree XP from 42 Farming"),
-        c("Orange tree seed", "Orange tree", 39, 1, "Best standard fruit-tree XP before curry"),
-        c("Banana tree seed", "Banana tree", 33, 1, "Good early fruit-tree XP"),
-        c("Apple tree seed", "Apple tree", 27, 1, "Entry-level fruit-tree XP")
-    );
-
-    private static final List<Candidate> GRAPES = Collections.singletonList(
-        c("Grape seed", "Grapes", 36, 1, "Useful Cooking supply and worthwhile vinery XP when you have seeds")
-    );
+    static
+    {
+        Catalog.read("routines/planting.json").entrySet().forEach(entry -> {
+            List<Candidate> crops = new java.util.ArrayList<>();
+            entry.getValue().getAsJsonArray().forEach(item -> {
+                JsonObject row = item.getAsJsonObject();
+                crops.add(c(row.get("seedName").getAsString(), row.get("cropName").getAsString(),
+                    row.get("requiredFarmingLevel").getAsInt(), row.get("seedsPerPatch").getAsInt(),
+                    row.get("reason").getAsString()));
+            });
+            CROPS.put(Tab.valueOf(entry.getKey()), List.copyOf(crops));
+        });
+    }
 
     /**
      * Return every unlocked planting option in authored utility order with live
@@ -323,21 +262,8 @@ public class FarmingPlantingRecommendationService
         {
             return Collections.emptyList();
         }
-        switch (tab)
-        {
-            case HERB: return HERBS;
-            case ALLOTMENT: return ALLOTMENTS;
-            case FLOWER: return FLOWERS;
-            case HOPS: return HOPS;
-            case BUSH: return BUSHES;
-            case TREE: return TREES;
-            case FRUIT_TREE: return FRUIT_TREES;
-            case GRAPE: return GRAPES;
-            case SPECIAL: return specialCandidates(patch);
-            default: return Collections.emptyList();
-        }
+        return tab == Tab.SPECIAL ? specialCandidates(patch) : CROPS.getOrDefault(tab, List.of());
     }
-
 
     private static List<Candidate> specialContractCandidates(String contractName)
     {

@@ -7,10 +7,6 @@ import net.runelite.client.config.ConfigItem;
 @ConfigGroup("ironassistant")
 public interface IronAssistantConfig extends Config
 {
-    @ConfigItem(keyName = "roadmapHideCompleted", name = "Hide completed roadmap quests",
-        description = "Hide completed quests in the roadmap picker and saved goal display.", hidden = true)
-    default boolean roadmapHideCompleted() { return true; }
-
     @ConfigItem(
         keyName = "lookupOfficialHiscores",
         name = "Refresh boss KC",

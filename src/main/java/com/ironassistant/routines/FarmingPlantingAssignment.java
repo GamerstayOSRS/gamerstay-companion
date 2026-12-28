@@ -3,6 +3,7 @@ package com.ironassistant.routines;
 import net.runelite.client.plugins.timetracking.Tab;
 
 /** One stock-aware planting choice attached to a Smart Farming route stop. */
+@lombok.Getter
 public final class FarmingPlantingAssignment
 {
     private final Tab tab;
@@ -24,14 +25,6 @@ public final class FarmingPlantingAssignment
         this.available = available;
         this.contractReserved = contractReserved;
     }
-
-    public Tab getTab() { return tab; }
-    public String getPatchTitle() { return patchTitle; }
-    public String getPlantingItem() { return plantingItem; }
-    public String getCropName() { return cropName; }
-    public int getQuantity() { return quantity; }
-    public boolean isAvailable() { return available; }
-    public boolean isContractReserved() { return contractReserved; }
 
     public String getDisplayLabel()
     {

@@ -20,7 +20,6 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import javax.swing.Scrollable;
 
 /** Lives inside Data, keeping progress history out of the task list. */
 final class ProgressJournalPanel extends JPanel
@@ -43,10 +42,7 @@ final class ProgressJournalPanel extends JPanel
     {
         super(new BorderLayout());
         this.plugin = plugin;
-        Body body = new Body();
-        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
-        body.setBackground(CompanionTheme.BASE);
-        body.setBorder(BorderFactory.createEmptyBorder(6, 4, 8, 4));
+        PlannerBody body = new PlannerBody();
         JTextArea heading = text("Progress journal", GOLD);
         heading.setFont(CompanionTheme.TITLE.deriveFont(15f));
         body.add(heading);
@@ -208,13 +204,5 @@ final class ProgressJournalPanel extends JPanel
         component.setAlignmentX(Component.LEFT_ALIGNMENT);
         component.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
         component.setPreferredSize(new Dimension(170, 28));
-    }
-    private static final class Body extends JPanel implements Scrollable
-    {
-        @Override public Dimension getPreferredScrollableViewportSize() { return new Dimension(200, 500); }
-        @Override public int getScrollableUnitIncrement(java.awt.Rectangle r, int o, int d) { return 14; }
-        @Override public int getScrollableBlockIncrement(java.awt.Rectangle r, int o, int d) { return Math.max(14, r.height - 14); }
-        @Override public boolean getScrollableTracksViewportWidth() { return true; }
-        @Override public boolean getScrollableTracksViewportHeight() { return false; }
     }
 }

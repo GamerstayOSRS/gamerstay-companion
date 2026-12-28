@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 /** One owned, level-checked Slayer setup for a combat style. */
+@lombok.Getter
 public final class CombatLoadout
 {
     private final String id;
@@ -33,13 +34,6 @@ public final class CombatLoadout
         this.gear = Collections.unmodifiableList(new ArrayList<>(gear));
         this.readiness = readiness;
     }
-
-    public String getId() { return id; }
-    public String getLabel() { return label; }
-    public String getStyle() { return style; }
-    public List<GearSuggestion> getGear() { return gear; }
-    public String getReadiness() { return readiness; }
-    public String getAdvice() { return advice; }
 
     @Override
     public String toString()

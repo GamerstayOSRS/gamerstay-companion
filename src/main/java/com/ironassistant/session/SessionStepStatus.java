@@ -22,7 +22,7 @@ public final class SessionStepStatus
 
     public static SessionStepStatus resolve(SessionPlan.Entry entry, List<TaskRecommendation> tasks)
     {
-        if (entry.isCustom()) return new SessionStepStatus(null, null, entry.isDiary() ? "Diary goal · recheck tasks and requirements" : entry.isRoadmap() ? "Roadmap step · recheck current prerequisites" : entry.isProduction() ? "Production batch · recheck current stock" : "Personal goal");
+        if (entry.isCustom()) return new SessionStepStatus(null, null, entry.isDiary() ? "Diary goal · recheck tasks and requirements" : entry.isRoadmap() ? "Saved goal · check prerequisites in the guide" : entry.isProduction() ? "Production batch · recheck current stock" : "Personal goal");
         TaskRecommendation task = tasks.stream().filter(t -> entry.taskId.equals(t.getId())).findFirst().orElse(null);
         if (task == null) return new SessionStepStatus(null, null, "No longer in the current plan. Refresh or finish this step.");
         TaskMethod method = entry.methodId == null ? null : task.getMethods().stream()

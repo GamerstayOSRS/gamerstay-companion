@@ -1,6 +1,7 @@
 package com.ironassistant.tasks;
 
 /** A bank-aware equipment or supply recommendation shown on task detail pages. */
+@lombok.Getter
 public class GearSuggestion
 {
     private final String slot;
@@ -17,10 +18,4 @@ public class GearSuggestion
         this.owned = owned;
         this.required = required;
     }
-
-    public String getSlot() { return slot; }
-    public String getItem() { return item; }
-    public String getReason() { return reason; }
-    public boolean isOwned() { return owned; }
-    public boolean isRequired() { return required; }
 }

@@ -1,0 +1,619 @@
+{
+  "targets": [
+    {
+      "group": "brine rat",
+      "label": "Brine rat",
+      "element": "",
+      "npcId": 4501,
+      "weaknessPercent": 0,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "blue dragon",
+      "label": "Blue dragon · Standard",
+      "element": "water",
+      "npcId": 265,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        50,
+        50,
+        10
+      ]
+    },
+    {
+      "group": "blue dragon",
+      "label": "Blue dragon · Icy (Tapoyauik)",
+      "element": "fire",
+      "npcId": 14103,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        50,
+        50,
+        15
+      ]
+    },
+    {
+      "group": "blue dragon",
+      "label": "Blue dragon · Task-only area",
+      "element": "water",
+      "npcId": 5878,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        50,
+        50,
+        15
+      ]
+    },
+    {
+      "group": "black dragon",
+      "label": "Black dragon · Level 227",
+      "element": "water",
+      "npcId": 252,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        50,
+        50,
+        10
+      ]
+    },
+    {
+      "group": "green dragon",
+      "label": "Green dragon · Level 79",
+      "element": "water",
+      "npcId": 260,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        40,
+        40,
+        50,
+        50,
+        10
+      ]
+    },
+    {
+      "group": "red dragon",
+      "label": "Red dragon · Standard",
+      "element": "water",
+      "npcId": 247,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        50,
+        50,
+        10
+      ]
+    },
+    {
+      "group": "bronze dragon",
+      "label": "Bronze dragon · Standard",
+      "element": "earth",
+      "npcId": 270,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        90,
+        90,
+        10
+      ]
+    },
+    {
+      "group": "iron dragon",
+      "label": "Iron dragon · Standard",
+      "element": "earth",
+      "npcId": 272,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        90,
+        90,
+        10
+      ]
+    },
+    {
+      "group": "steel dragon",
+      "label": "Steel dragon · Level 246",
+      "element": "earth",
+      "npcId": 274,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        70,
+        70,
+        90,
+        90,
+        10
+      ]
+    },
+    {
+      "group": "fire giant",
+      "label": "Fire giant · Level 86",
+      "element": "water",
+      "npcId": 2075,
+      "weaknessPercent": 100,
+      "defence": [
+        0,
+        3,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "fire giant",
+      "label": "Fire giant · Level 104",
+      "element": "water",
+      "npcId": 7252,
+      "weaknessPercent": 100,
+      "defence": [
+        20,
+        10,
+        10,
+        -10,
+        -10,
+        -10
+      ]
+    },
+    {
+      "group": "hellhound",
+      "label": "Hellhound · Level 122",
+      "element": "water",
+      "npcId": 104,
+      "weaknessPercent": 50,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "hellhound",
+      "label": "Hellhound · God Wars Dungeon",
+      "element": "",
+      "npcId": 3133,
+      "weaknessPercent": 0,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "bloodveld",
+      "label": "Bloodveld · Normal",
+      "element": "",
+      "npcId": 484,
+      "weaknessPercent": 0,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "bloodveld",
+      "label": "Mutated Bloodveld",
+      "element": "",
+      "npcId": 7276,
+      "weaknessPercent": 0,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "gargoyle",
+      "label": "Gargoyle · Upstairs",
+      "element": "earth",
+      "npcId": 412,
+      "weaknessPercent": 40,
+      "defence": [
+        50,
+        60,
+        -20,
+        20,
+        20,
+        -20
+      ]
+    },
+    {
+      "group": "waterfiend",
+      "label": "Waterfiend · Normal",
+      "element": "earth",
+      "npcId": 2916,
+      "weaknessPercent": 100,
+      "defence": [
+        100,
+        100,
+        10,
+        100,
+        100,
+        20
+      ]
+    },
+    {
+      "group": "lesser demon",
+      "label": "Lesser demon · Level 82",
+      "element": "water",
+      "npcId": 2005,
+      "weaknessPercent": 40,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "greater demon",
+      "label": "Greater demon · Level 92",
+      "element": "water",
+      "npcId": 2025,
+      "weaknessPercent": 40,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "black demon",
+      "label": "Black demon · Level 172",
+      "element": "water",
+      "npcId": 240,
+      "weaknessPercent": 40,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "black demon",
+      "label": "Black demon · Level 178",
+      "element": "water",
+      "npcId": 7243,
+      "weaknessPercent": 40,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "dust devil",
+      "label": "Dust devil · Smoke Dungeon",
+      "element": "air",
+      "npcId": 423,
+      "weaknessPercent": 35,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "nechryael",
+      "label": "Nechryael · Normal",
+      "element": "",
+      "npcId": 8,
+      "weaknessPercent": 0,
+      "defence": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "group": "nechryael",
+      "label": "Greater Nechryael · Regular",
+      "element": "",
+      "npcId": 7278,
+      "weaknessPercent": 0,
+      "defence": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    {
+      "group": "aberrant spectre",
+      "label": "Aberrant spectre",
+      "element": "air",
+      "npcId": 2,
+      "weaknessPercent": 50,
+      "defence": [
+        20,
+        20,
+        20,
+        15,
+        -15,
+        15
+      ]
+    },
+    {
+      "group": "aberrant spectre",
+      "label": "Deviant spectre",
+      "element": "air",
+      "npcId": 7279,
+      "weaknessPercent": 30,
+      "defence": [
+        80,
+        80,
+        80,
+        85,
+        85,
+        20
+      ]
+    },
+    {
+      "group": "banshee",
+      "label": "Banshee",
+      "element": "air",
+      "npcId": 414,
+      "weaknessPercent": 30,
+      "defence": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "group": "banshee",
+      "label": "Twisted Banshee",
+      "element": "air",
+      "npcId": 7272,
+      "weaknessPercent": 25,
+      "defence": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "group": "cave crawler",
+      "label": "Cave crawler · Standard",
+      "element": "",
+      "npcId": 406,
+      "weaknessPercent": 0,
+      "defence": [
+        10,
+        10,
+        5,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "group": "cave crawler",
+      "label": "Cave crawler · Icy",
+      "element": "fire",
+      "npcId": 13800,
+      "weaknessPercent": 50,
+      "defence": [
+        10,
+        10,
+        5,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "group": "cockatrice",
+      "label": "Cockatrice",
+      "element": "",
+      "npcId": 419,
+      "weaknessPercent": 0,
+      "defence": [
+        10,
+        10,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "basilisk",
+      "label": "Basilisk",
+      "element": "earth",
+      "npcId": 417,
+      "weaknessPercent": 40,
+      "defence": [
+        20,
+        20,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "pyrefiend",
+      "label": "Pyrefiend · Level 43",
+      "element": "water",
+      "npcId": 433,
+      "weaknessPercent": 100,
+      "defence": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "group": "rockslug",
+      "label": "Rockslug · Adult",
+      "element": "earth",
+      "npcId": 421,
+      "weaknessPercent": 25,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "ankou",
+      "label": "Ankou · Level 75",
+      "element": "air",
+      "npcId": 2514,
+      "weaknessPercent": 40,
+      "defence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "kalphite",
+      "label": "Kalphite Worker",
+      "element": "fire",
+      "npcId": 955,
+      "weaknessPercent": 40,
+      "defence": [
+        5,
+        5,
+        1,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "group": "kalphite",
+      "label": "Kalphite Soldier · Task-only cave",
+      "element": "fire",
+      "npcId": 958,
+      "weaknessPercent": 40,
+      "defence": [
+        25,
+        25,
+        5,
+        50,
+        30,
+        50
+      ]
+    },
+    {
+      "group": "kalphite",
+      "label": "Kalphite Guardian",
+      "element": "fire",
+      "npcId": 960,
+      "weaknessPercent": 40,
+      "defence": [
+        25,
+        25,
+        5,
+        50,
+        30,
+        50
+      ]
+    },
+    {
+      "group": "turoth",
+      "label": "Turoth · Baby",
+      "element": "",
+      "npcId": 430,
+      "weaknessPercent": 0,
+      "defence": [
+        0,
+        20,
+        20,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "group": "kurask",
+      "label": "Kurask · Normal",
+      "element": "",
+      "npcId": 410,
+      "weaknessPercent": 0,
+      "defence": [
+        0,
+        20,
+        20,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

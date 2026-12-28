@@ -1,0 +1,952 @@
+{
+  "WEEDS": {
+    "name": "Weeds",
+    "patch": null,
+    "contract": -1,
+    "item": 6055,
+    "minutes": 5,
+    "stages": 4,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "SCARECROW": {
+    "name": "Scarecrow",
+    "patch": null,
+    "contract": -1,
+    "item": 6059,
+    "minutes": 5,
+    "stages": 4,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "POTATO": {
+    "name": "Potato",
+    "patch": "ALLOTMENT",
+    "contract": 40,
+    "item": 1942,
+    "minutes": 10,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "ONION": {
+    "name": "Onion",
+    "patch": "ALLOTMENT",
+    "contract": 41,
+    "item": 1957,
+    "minutes": 10,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "CABBAGE": {
+    "name": "Cabbage",
+    "patch": "ALLOTMENT",
+    "contract": 42,
+    "item": 1965,
+    "minutes": 10,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "TOMATO": {
+    "name": "Tomato",
+    "patch": "ALLOTMENT",
+    "contract": 43,
+    "item": 1982,
+    "minutes": 10,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "SWEETCORN": {
+    "name": "Sweetcorn",
+    "patch": "ALLOTMENT",
+    "contract": 44,
+    "item": 5986,
+    "minutes": 10,
+    "stages": 7,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "STRAWBERRY": {
+    "name": "Strawberry",
+    "patch": "ALLOTMENT",
+    "contract": 45,
+    "item": 5504,
+    "minutes": 10,
+    "stages": 7,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "WATERMELON": {
+    "name": "Watermelon",
+    "patch": "ALLOTMENT",
+    "contract": 46,
+    "item": 5982,
+    "minutes": 10,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "SNAPE_GRASS": {
+    "name": "Snape grass",
+    "patch": "ALLOTMENT",
+    "contract": 47,
+    "item": 231,
+    "minutes": 10,
+    "stages": 8,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "MARIGOLD": {
+    "name": "Marigold",
+    "patch": "FLOWER",
+    "contract": 34,
+    "item": 6010,
+    "minutes": 5,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "ROSEMARY": {
+    "name": "Rosemary",
+    "patch": "FLOWER",
+    "contract": 35,
+    "item": 6014,
+    "minutes": 5,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "NASTURTIUM": {
+    "name": "Nasturtium",
+    "patch": "FLOWER",
+    "contract": 36,
+    "item": 6012,
+    "minutes": 5,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "WOAD": {
+    "name": "Woad",
+    "patch": "FLOWER",
+    "contract": 37,
+    "item": 1793,
+    "minutes": 5,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "LIMPWURT": {
+    "name": "Limpwurt",
+    "patch": "FLOWER",
+    "contract": 38,
+    "item": 225,
+    "minutes": 5,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "WHITE_LILY": {
+    "name": "White lily",
+    "patch": "FLOWER",
+    "contract": 39,
+    "item": 22932,
+    "minutes": 5,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "REDBERRIES": {
+    "name": "Redberry",
+    "patch": "BUSH",
+    "contract": 1,
+    "item": 1951,
+    "minutes": 20,
+    "stages": 6,
+    "regrow": 20,
+    "harvestStages": 5
+  },
+  "CADAVABERRIES": {
+    "name": "Cadavaberry",
+    "patch": "BUSH",
+    "contract": 2,
+    "item": 753,
+    "minutes": 20,
+    "stages": 7,
+    "regrow": 20,
+    "harvestStages": 5
+  },
+  "DWELLBERRIES": {
+    "name": "Dwellberry",
+    "patch": "BUSH",
+    "contract": 3,
+    "item": 2126,
+    "minutes": 20,
+    "stages": 8,
+    "regrow": 20,
+    "harvestStages": 5
+  },
+  "JANGERBERRIES": {
+    "name": "Jangerberry",
+    "patch": "BUSH",
+    "contract": 4,
+    "item": 247,
+    "minutes": 20,
+    "stages": 9,
+    "regrow": 20,
+    "harvestStages": 5
+  },
+  "WHITEBERRIES": {
+    "name": "Whiteberry",
+    "patch": "BUSH",
+    "contract": 5,
+    "item": 239,
+    "minutes": 20,
+    "stages": 9,
+    "regrow": 20,
+    "harvestStages": 5
+  },
+  "POISON_IVY": {
+    "name": "Poison ivy",
+    "patch": "BUSH",
+    "contract": 6,
+    "item": 6018,
+    "minutes": 20,
+    "stages": 9,
+    "regrow": 20,
+    "harvestStages": 5
+  },
+  "BARLEY": {
+    "name": "Barley",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 6006,
+    "minutes": 10,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "HAMMERSTONE": {
+    "name": "Hammerstone",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 5994,
+    "minutes": 10,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "ASGARNIAN": {
+    "name": "Asgarnian",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 5996,
+    "minutes": 10,
+    "stages": 6,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "JUTE": {
+    "name": "Jute",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 5931,
+    "minutes": 10,
+    "stages": 6,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "YANILLIAN": {
+    "name": "Yanillian",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 5998,
+    "minutes": 10,
+    "stages": 7,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "FLAX": {
+    "name": "Flax",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 1779,
+    "minutes": 20,
+    "stages": 4,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "KRANDORIAN": {
+    "name": "Krandorian",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 6000,
+    "minutes": 10,
+    "stages": 8,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "WILDBLOOD": {
+    "name": "Wildblood",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 6002,
+    "minutes": 10,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "HEMP": {
+    "name": "Hemp",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 31457,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "COTTON": {
+    "name": "Cotton",
+    "patch": "HOPS",
+    "contract": -1,
+    "item": 31460,
+    "minutes": 20,
+    "stages": 6,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "GUAM": {
+    "name": "Guam",
+    "patch": "HERB",
+    "contract": 20,
+    "item": 249,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "MARRENTILL": {
+    "name": "Marrentill",
+    "patch": "HERB",
+    "contract": 21,
+    "item": 251,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "TARROMIN": {
+    "name": "Tarromin",
+    "patch": "HERB",
+    "contract": 22,
+    "item": 253,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "HARRALANDER": {
+    "name": "Harralander",
+    "patch": "HERB",
+    "contract": 23,
+    "item": 255,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "RANARR": {
+    "name": "Ranarr",
+    "patch": "HERB",
+    "contract": 24,
+    "item": 257,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "TOADFLAX": {
+    "name": "Toadflax",
+    "patch": "HERB",
+    "contract": 25,
+    "item": 2998,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "IRIT": {
+    "name": "Irit",
+    "patch": "HERB",
+    "contract": 26,
+    "item": 259,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "AVANTOE": {
+    "name": "Avantoe",
+    "patch": "HERB",
+    "contract": 27,
+    "item": 261,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "KWUARM": {
+    "name": "Kwuarm",
+    "patch": "HERB",
+    "contract": 28,
+    "item": 263,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "HUASCA": {
+    "name": "Huasca",
+    "patch": "HERB",
+    "contract": -1,
+    "item": 30097,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "SNAPDRAGON": {
+    "name": "Snapdragon",
+    "patch": "HERB",
+    "contract": 29,
+    "item": 3000,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "CADANTINE": {
+    "name": "Cadantine",
+    "patch": "HERB",
+    "contract": 30,
+    "item": 265,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "LANTADYME": {
+    "name": "Lantadyme",
+    "patch": "HERB",
+    "contract": 31,
+    "item": 2481,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "DWARF_WEED": {
+    "name": "Dwarf weed",
+    "patch": "HERB",
+    "contract": 32,
+    "item": 267,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "TORSTOL": {
+    "name": "Torstol",
+    "patch": "HERB",
+    "contract": 33,
+    "item": 269,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "GOUTWEED": {
+    "name": "Goutweed",
+    "patch": "HERB",
+    "contract": -1,
+    "item": 3261,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 2
+  },
+  "ANYHERB": {
+    "name": "Any herb",
+    "patch": "HERB",
+    "contract": -1,
+    "item": 249,
+    "minutes": 20,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 3
+  },
+  "OAK": {
+    "name": "Oak",
+    "patch": "TREE",
+    "contract": 7,
+    "item": 1521,
+    "minutes": 40,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "WILLOW": {
+    "name": "Willow",
+    "patch": "TREE",
+    "contract": 8,
+    "item": 1519,
+    "minutes": 40,
+    "stages": 7,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "MAPLE": {
+    "name": "Maple",
+    "patch": "TREE",
+    "contract": 9,
+    "item": 1517,
+    "minutes": 40,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "YEW": {
+    "name": "Yew",
+    "patch": "TREE",
+    "contract": 10,
+    "item": 1515,
+    "minutes": 40,
+    "stages": 11,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "MAGIC": {
+    "name": "Magic",
+    "patch": "TREE",
+    "contract": 11,
+    "item": 1513,
+    "minutes": 40,
+    "stages": 13,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "APPLE": {
+    "name": "Apple",
+    "patch": "FRUIT_TREE",
+    "contract": 12,
+    "item": 1955,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "BANANA": {
+    "name": "Banana",
+    "patch": "FRUIT_TREE",
+    "contract": 13,
+    "item": 1963,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "ORANGE": {
+    "name": "Orange",
+    "patch": "FRUIT_TREE",
+    "contract": 14,
+    "item": 2108,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "CURRY": {
+    "name": "Curry",
+    "patch": "FRUIT_TREE",
+    "contract": 15,
+    "item": 5970,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "PINEAPPLE": {
+    "name": "Pineapple",
+    "patch": "FRUIT_TREE",
+    "contract": 16,
+    "item": 2114,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "PAPAYA": {
+    "name": "Papaya",
+    "patch": "FRUIT_TREE",
+    "contract": 17,
+    "item": 5972,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "PALM": {
+    "name": "Palm",
+    "patch": "FRUIT_TREE",
+    "contract": 18,
+    "item": 5974,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "DRAGONFRUIT": {
+    "name": "Dragonfruit",
+    "patch": "FRUIT_TREE",
+    "contract": 19,
+    "item": 22929,
+    "minutes": 160,
+    "stages": 7,
+    "regrow": 45,
+    "harvestStages": 7
+  },
+  "CACTUS": {
+    "name": "Cactus",
+    "patch": "CACTUS",
+    "contract": 48,
+    "item": 6016,
+    "minutes": 80,
+    "stages": 8,
+    "regrow": 20,
+    "harvestStages": 4
+  },
+  "POTATO_CACTUS": {
+    "name": "Potato cactus",
+    "patch": "CACTUS",
+    "contract": 49,
+    "item": 3138,
+    "minutes": 10,
+    "stages": 8,
+    "regrow": 5,
+    "harvestStages": 7
+  },
+  "TEAK": {
+    "name": "Teak",
+    "patch": "HARDWOOD_TREE",
+    "contract": -1,
+    "item": 6333,
+    "minutes": 640,
+    "stages": 8,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "MAHOGANY": {
+    "name": "Mahogany",
+    "patch": "HARDWOOD_TREE",
+    "contract": -1,
+    "item": 6332,
+    "minutes": 640,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "CAMPHOR": {
+    "name": "Camphor",
+    "patch": "HARDWOOD_TREE",
+    "contract": -1,
+    "item": 32904,
+    "minutes": 640,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "IRONWOOD": {
+    "name": "Ironwood",
+    "patch": "HARDWOOD_TREE",
+    "contract": -1,
+    "item": 32907,
+    "minutes": 640,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "ROSEWOOD": {
+    "name": "Rosewood",
+    "patch": "HARDWOOD_TREE",
+    "contract": -1,
+    "item": 32910,
+    "minutes": 640,
+    "stages": 10,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "ATTAS": {
+    "name": "Attas",
+    "patch": "ANIMA",
+    "contract": -1,
+    "item": 22940,
+    "minutes": 640,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "IASOR": {
+    "name": "Iasor",
+    "patch": "ANIMA",
+    "contract": -1,
+    "item": 22939,
+    "minutes": 640,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "KRONOS": {
+    "name": "Kronos",
+    "patch": "ANIMA",
+    "contract": -1,
+    "item": 22938,
+    "minutes": 640,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "ELKHORN_CORAL": {
+    "name": "Elkhorn",
+    "patch": "CORAL",
+    "contract": -1,
+    "item": 31481,
+    "minutes": 40,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "PILLAR_CORAL": {
+    "name": "Pillar",
+    "patch": "CORAL",
+    "contract": -1,
+    "item": 31484,
+    "minutes": 40,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "UMBRAL_CORAL": {
+    "name": "Umbral",
+    "patch": "CORAL",
+    "contract": -1,
+    "item": 31487,
+    "minutes": 40,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "SEAWEED": {
+    "name": "Seaweed",
+    "patch": "SEAWEED",
+    "contract": -1,
+    "item": 21504,
+    "minutes": 10,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 4
+  },
+  "GRAPE": {
+    "name": "Grape",
+    "patch": "GRAPES",
+    "contract": -1,
+    "item": 1987,
+    "minutes": 5,
+    "stages": 8,
+    "regrow": 0,
+    "harvestStages": 5
+  },
+  "MUSHROOM": {
+    "name": "Mushroom",
+    "patch": "MUSHROOM",
+    "contract": -1,
+    "item": 6004,
+    "minutes": 40,
+    "stages": 7,
+    "regrow": 0,
+    "harvestStages": 7
+  },
+  "BELLADONNA": {
+    "name": "Belladonna",
+    "patch": "BELLADONNA",
+    "contract": -1,
+    "item": 2398,
+    "minutes": 80,
+    "stages": 5,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "CALQUAT": {
+    "name": "Calquat",
+    "patch": "CALQUAT",
+    "contract": -1,
+    "item": 5980,
+    "minutes": 160,
+    "stages": 9,
+    "regrow": 0,
+    "harvestStages": 7
+  },
+  "SPIRIT_TREE": {
+    "name": "Spirit tree",
+    "patch": "SPIRIT_TREE",
+    "contract": -1,
+    "item": 6063,
+    "minutes": 320,
+    "stages": 13,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "CELASTRUS": {
+    "name": "Celastrus",
+    "patch": "CELASTRUS",
+    "contract": 51,
+    "item": 1391,
+    "minutes": 160,
+    "stages": 6,
+    "regrow": 0,
+    "harvestStages": 4
+  },
+  "REDWOOD": {
+    "name": "Redwood",
+    "patch": "REDWOOD",
+    "contract": 50,
+    "item": 19669,
+    "minutes": 640,
+    "stages": 11,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "HESPORI": {
+    "name": "Hespori",
+    "patch": "HESPORI",
+    "contract": -1,
+    "item": 23044,
+    "minutes": 640,
+    "stages": 4,
+    "regrow": 0,
+    "harvestStages": 2
+  },
+  "CRYSTAL_TREE": {
+    "name": "Crystal tree",
+    "patch": "CRYSTAL_TREE",
+    "contract": -1,
+    "item": 23866,
+    "minutes": 80,
+    "stages": 7,
+    "regrow": 0,
+    "harvestStages": 1
+  },
+  "EMPTY_COMPOST_BIN": {
+    "name": "Compost Bin",
+    "patch": "COMPOST",
+    "contract": -1,
+    "item": 3271,
+    "minutes": 0,
+    "stages": 1,
+    "regrow": 0,
+    "harvestStages": 0
+  },
+  "COMPOST": {
+    "name": "Compost",
+    "patch": "COMPOST",
+    "contract": -1,
+    "item": 6032,
+    "minutes": 40,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 15
+  },
+  "SUPERCOMPOST": {
+    "name": "Supercompost",
+    "patch": "COMPOST",
+    "contract": -1,
+    "item": 6034,
+    "minutes": 40,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 15
+  },
+  "ULTRACOMPOST": {
+    "name": "Ultracompost",
+    "patch": "COMPOST",
+    "contract": -1,
+    "item": 21483,
+    "minutes": 0,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 15
+  },
+  "ROTTEN_TOMATO": {
+    "name": "Rotten Tomato",
+    "patch": "COMPOST",
+    "contract": -1,
+    "item": 2518,
+    "minutes": 40,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 15
+  },
+  "EMPTY_BIG_COMPOST_BIN": {
+    "name": "Big Compost Bin",
+    "patch": "COMPOST",
+    "contract": -1,
+    "item": 3271,
+    "minutes": 0,
+    "stages": 1,
+    "regrow": 0,
+    "harvestStages": 0
+  },
+  "BIG_COMPOST": {
+    "name": "Compost",
+    "patch": "BIG_COMPOST",
+    "contract": -1,
+    "item": 6032,
+    "minutes": 40,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 30
+  },
+  "BIG_SUPERCOMPOST": {
+    "name": "Supercompost",
+    "patch": "BIG_COMPOST",
+    "contract": -1,
+    "item": 6034,
+    "minutes": 40,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 30
+  },
+  "BIG_ULTRACOMPOST": {
+    "name": "Ultracompost",
+    "patch": "BIG_COMPOST",
+    "contract": -1,
+    "item": 21483,
+    "minutes": 0,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 30
+  },
+  "BIG_ROTTEN_TOMATO": {
+    "name": "Rotten Tomato",
+    "patch": "BIG_COMPOST",
+    "contract": -1,
+    "item": 2518,
+    "minutes": 40,
+    "stages": 3,
+    "regrow": 0,
+    "harvestStages": 30
+  }
+}

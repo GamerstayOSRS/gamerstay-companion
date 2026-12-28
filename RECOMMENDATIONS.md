@@ -12,7 +12,7 @@ Each character starts in Today. A level change can replace a training target; fi
 - Existing Scurrius/Barrows options, plus observed-quest-gated Moons of Peril and regular Gauntlet practice. Suggested combat levels are advice, not encounter entry requirements.
 - The current Slayer assignment and a single Check Runs shortcut remain available.
 
-The quest paths use the same 208-entry prerequisite graph as Quest Roadmap (see ROADMAP-DATA.md and its Quest Helper attribution). The next frontier quest has known completed quest dependencies. If its observed base skills are short, the smallest remaining XP gap becomes a training suggestion. Unknown quest progress is not treated as unfinished progress. Quest points, partial starts, spellbooks, alternative requirements, equipment and combat still require the live roadmap/guide checks; a suggestion never certifies that every gate is passed.
+The quest paths use a [121-entry prerequisite graph](ROADMAP-DATA.md) limited to these unlocks. The next frontier quest has known completed quest dependencies. If its observed base skills are short, the smallest remaining XP gap becomes a training suggestion. Unknown quest progress is not treated as unfinished progress. Quest points, partial starts, spellbooks, alternative requirements, equipment and combat still require guide checks; a suggestion never certifies that every gate is passed.
 
 ## Choosing today's ideas
 
@@ -24,7 +24,7 @@ This is a curated rule-based planner, not a universal efficiency solver or unlim
 
 ## Requirement references checked for this release
 
-Quest requirement facts remain the attributed local roadmap catalogue. Potion thresholds use the existing production recipe catalogue (PRODUCTION-DATA.md). The following reference pages support the authored unlock descriptions and milestone levels; no prose or images were copied:
+Quest requirement facts remain the attributed local quest catalogue. Potion thresholds use the existing production recipe catalogue (PRODUCTION-DATA.md). The following reference pages support the authored unlock descriptions and milestone levels; no prose or images were copied:
 
 - https://oldschool.runescape.wiki/w/Construction — superior garden/restoration pool 65, revitalisation 70, rejuvenation 80, ornate rejuvenation 90; requirements are unboosted and materials remain separate.
 - https://oldschool.runescape.wiki/w/Hunters%27_Rumours — novice 46, adept 57, expert 72, master 91; master also needs At First Light.

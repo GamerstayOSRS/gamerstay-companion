@@ -1,6 +1,7 @@
 package com.ironassistant.routines;
 
 /** Authoritative contract state. Crop timers never imply that a reward is claimable. */
+@lombok.Getter
 public final class FarmingContractStatus
 {
     public enum State { UNKNOWN, NONE, ACTIVE, COMPLETE }
@@ -28,9 +29,6 @@ public final class FarmingContractStatus
             type, name);
     }
 
-    public State getState() { return state; }
-    public int getCropId() { return cropId; }
-    public String getCrop() { return crop; }
     public boolean isKnown() { return state != State.UNKNOWN; }
     public boolean hasContract() { return state == State.ACTIVE || state == State.COMPLETE; }
     public boolean isComplete() { return state == State.COMPLETE; }

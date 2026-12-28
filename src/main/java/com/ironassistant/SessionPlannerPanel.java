@@ -9,7 +9,6 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Insets;
-import java.awt.Rectangle;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 import javax.swing.BorderFactory;
@@ -17,13 +16,11 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import javax.swing.Scrollable;
 import javax.swing.SpinnerNumberModel;
 
 /** Editors are separate from live task updates so refreshed snapshots cannot erase a draft. */
@@ -72,7 +69,7 @@ final class SessionPlannerPanel extends JPanel
         timerControls = new SessionTimerControls(plugin, true);
         header.add(timerControls);
         add(header, BorderLayout.NORTH);
-        Body body = new Body();
+        PlannerBody body = new PlannerBody();
         body.add(list);
         listScroll = new RefreshScrollPane(body);
         content.add(listScroll, "list");
@@ -200,10 +197,9 @@ final class SessionPlannerPanel extends JPanel
         JPanel actions = new JPanel(new GridLayout(2, 2, 4, 4));
         actions.setOpaque(false);
         actions.setAlignmentX(Component.LEFT_ALIGNMENT);
-        JButton details = button(entry.isProduction() ? "Open recipe" : entry.isDiary() ? "Open diary" : entry.isRoadmap() ? "Open roadmap" : "Details", () -> openTask.accept(profile, entry));
-        details.setEnabled(entry.isProduction() || entry.isRoadmap() || state.canResume());
+        JButton details = button(entry.isProduction() ? "Open recipe" : "Details", () -> openTask.accept(profile, entry));
         details.setToolTipText("Open the saved method using the latest account data");
-        actions.add(details);
+        if (entry.isProduction() || state.canResume()) actions.add(details);
         actions.add(button("Edit step", () -> edit(profile, entry)));
         actions.add(button("Supplies", () ->
         {
@@ -217,7 +213,7 @@ final class SessionPlannerPanel extends JPanel
 
     private JScrollPane buildEditor()
     {
-        Body body = new Body();
+        PlannerBody body = new PlannerBody();
         body.add(editTitle);
         body.add(text("Next step / reminder", MUTED));
         note.setLineWrap(true);
@@ -333,20 +329,5 @@ final class SessionPlannerPanel extends JPanel
         scroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scroll.getVerticalScrollBar().setUnitIncrement(14);
         return scroll;
-    }
-
-    private static final class Body extends JPanel implements Scrollable
-    {
-        Body()
-        {
-            setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-            setBackground(CompanionTheme.BASE);
-            setBorder(BorderFactory.createEmptyBorder(4, 4, 8, 4));
-        }
-        public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
-        public int getScrollableUnitIncrement(Rectangle r, int o, int d) { return 14; }
-        public int getScrollableBlockIncrement(Rectangle r, int o, int d) { return r.height; }
-        public boolean getScrollableTracksViewportWidth() { return true; }
-        public boolean getScrollableTracksViewportHeight() { return false; }
     }
 }

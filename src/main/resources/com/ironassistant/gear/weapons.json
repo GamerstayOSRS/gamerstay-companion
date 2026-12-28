@@ -1,0 +1,334 @@
+{
+  "MELEE": {
+    "skill": "attack",
+    "ceiling": 60,
+    "steps": [
+      {
+        "name": "Mithril scimitar",
+        "reason": "Fast early slash weapon.",
+        "source": "Al Kharid scimitar shop.",
+        "level": 20,
+        "names": [
+          "Mithril scimitar"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Rune scimitar",
+        "reason": "Fast slash for training.",
+        "source": "Fire giants or Zamorak warriors.",
+        "level": 40,
+        "names": [
+          "Rune scimitar",
+          "Rune scimitar (guthix)",
+          "Rune scimitar (saradomin)",
+          "Rune scimitar (zamorak)"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Dragon scimitar",
+        "reason": "Good for Strength training.",
+        "source": "Ape Atoll scimitar shop.",
+        "level": 60,
+        "names": [
+          "Dragon scimitar",
+          "Dragon scimitar (or)"
+        ],
+        "empty": [],
+        "quest": "Monkey Madness I",
+        "extraLevel": 0
+      },
+      {
+        "name": "Zombie axe",
+        "reason": "Slower hits with a crush option.",
+        "source": "Armoured zombies during Defender of Varrock. Repair at 70 Smithing.",
+        "level": 65,
+        "names": [
+          "Zombie axe"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Abyssal whip",
+        "reason": "Fast slash for general Slayer.",
+        "source": "Abyssal demons at 85 Slayer.",
+        "level": 70,
+        "names": [
+          "Abyssal whip",
+          "Abyssal whip (or)",
+          "Volcanic abyssal whip",
+          "Frozen abyssal whip"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Osmumten's fang",
+        "reason": "Accurate stab against high Defence.",
+        "source": "Tombs of Amascut.",
+        "level": 82,
+        "names": [
+          "Osmumten's fang",
+          "Osmumten's fang (or)"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Scythe of vitur",
+        "reason": "Multiple hits on large targets.",
+        "source": "Theatre of Blood.",
+        "level": 80,
+        "names": [
+          "Scythe of vitur",
+          "Holy scythe of vitur",
+          "Sanguine scythe of vitur"
+        ],
+        "empty": [
+          "scythe of vitur (uncharged)",
+          "holy scythe of vitur (uncharged)",
+          "sanguine scythe of vitur (uncharged)"
+        ],
+        "extra": "strength",
+        "charge": "Charge for full damage",
+        "extraLevel": 90
+      }
+    ]
+  },
+  "RANGED": {
+    "skill": "ranged",
+    "ceiling": 61,
+    "steps": [
+      {
+        "name": "Oak shortbow",
+        "reason": "Fast early Ranged training.",
+        "source": "Lowe's Archery Emporium in Varrock.",
+        "level": 5,
+        "names": [
+          "Oak shortbow"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Willow shortbow",
+        "reason": "Fast training with up to mithril arrows.",
+        "source": "Lowe's Archery Emporium in Varrock.",
+        "level": 20,
+        "names": [
+          "Willow shortbow"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Maple shortbow",
+        "reason": "Fast training with up to adamant arrows.",
+        "source": "Lowe's Archery Emporium in Varrock.",
+        "level": 30,
+        "names": [
+          "Maple shortbow"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Yew shortbow",
+        "reason": "Can fire rune arrows.",
+        "source": "Fletch and string a yew shortbow.",
+        "level": 40,
+        "names": [
+          "Yew shortbow"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Magic shortbow",
+        "reason": "Fast attacks against low Defence.",
+        "source": "Hard clues or Fletching.",
+        "level": 50,
+        "names": [
+          "Magic shortbow",
+          "Magic shortbow (i)"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Rune crossbow",
+        "reason": "Use enchanted bolts and an off-hand.",
+        "source": "Crazy archaeologist in the Wilderness, or fletch one.",
+        "level": 61,
+        "names": [
+          "Rune crossbow"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Toxic blowpipe",
+        "reason": "Fast damage against low Defence.",
+        "source": "Zulrah's tanzanite fang and 78 Fletching.",
+        "level": 75,
+        "names": [
+          "Toxic blowpipe"
+        ],
+        "empty": [
+          "toxic blowpipe (empty)"
+        ],
+        "charge": "Load darts and Zulrah's scales",
+        "extraLevel": 0
+      },
+      {
+        "name": "Bow of faerdhinen",
+        "reason": "Accurate at range with crystal armour.",
+        "source": "Enhanced crystal weapon seed from the Gauntlet.",
+        "level": 80,
+        "names": [
+          "Bow of faerdhinen",
+          "Bow of faerdhinen (c)"
+        ],
+        "empty": [
+          "bow of faerdhinen (inactive)"
+        ],
+        "quest": "Song of the Elves",
+        "extra": "agility",
+        "charge": "Charge with crystal shards",
+        "extraLevel": 70
+      },
+      {
+        "name": "Twisted bow",
+        "reason": "Excels against targets with high Magic.",
+        "source": "Chambers of Xeric.",
+        "level": 85,
+        "names": [
+          "Twisted bow"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      }
+    ]
+  },
+  "MAGIC": {
+    "skill": "magic",
+    "ceiling": 62,
+    "steps": [
+      {
+        "name": "Staff of fire",
+        "reason": "Saves fire runes while casting.",
+        "source": "Zaff's staff shop in Varrock.",
+        "level": 1,
+        "names": [
+          "Staff of fire"
+        ],
+        "empty": [],
+        "extraLevel": 0
+      },
+      {
+        "name": "Iban's staff",
+        "reason": "Unlock Iban Blast for early bosses.",
+        "source": "Underground Pass quest reward.",
+        "level": 50,
+        "names": [
+          "Iban's staff",
+          "Iban's staff (u)"
+        ],
+        "empty": [],
+        "quest": "Underground Pass",
+        "extra": "attack",
+        "extraLevel": 50
+      },
+      {
+        "name": "Warped sceptre",
+        "reason": "A powered staff for any spellbook.",
+        "source": "Warped creatures during The Path of Glouphrie, 56 Slayer.",
+        "level": 62,
+        "names": [
+          "Warped sceptre"
+        ],
+        "empty": [
+          "warped sceptre (uncharged)"
+        ],
+        "charge": "Charge with chaos and earth runes",
+        "extraLevel": 0
+      },
+      {
+        "name": "Trident of the seas",
+        "reason": "A stronger built-in spell.",
+        "source": "Cave krakens on task at 87 Slayer.",
+        "level": 75,
+        "names": [
+          "Trident of the seas",
+          "Trident of the seas (full)",
+          "Trident of the seas (e)",
+          "Trident of the seas (o)",
+          "Trident of the seas (full) (o)",
+          "Trident of the seas (e) (o)"
+        ],
+        "empty": [
+          "uncharged trident",
+          "uncharged trident (e)",
+          "uncharged trident (o)",
+          "uncharged trident (e) (o)"
+        ],
+        "charge": "Charge with runes and coins",
+        "extraLevel": 0
+      },
+      {
+        "name": "Trident of the swamp",
+        "reason": "More damage and a chance to venom.",
+        "source": "Add Zulrah's magic fang to an uncharged trident at 59 Crafting.",
+        "level": 78,
+        "names": [
+          "Trident of the swamp",
+          "Trident of the swamp (e)",
+          "Trident of the swamp (o)",
+          "Trident of the swamp (e) (o)"
+        ],
+        "empty": [
+          "uncharged toxic trident",
+          "uncharged toxic trident (e)",
+          "uncharged toxic trident (o)",
+          "uncharged toxic trident (e) (o)"
+        ],
+        "charge": "Charge with runes and Zulrah's scales",
+        "extraLevel": 0
+      },
+      {
+        "name": "Sanguinesti staff",
+        "reason": "A powered staff that can heal you.",
+        "source": "Theatre of Blood.",
+        "level": 82,
+        "names": [
+          "Sanguinesti staff",
+          "Holy sanguinesti staff"
+        ],
+        "empty": [
+          "sanguinesti staff (uncharged)",
+          "holy sanguinesti staff (uncharged)"
+        ],
+        "charge": "Charge with blood runes",
+        "extraLevel": 0
+      },
+      {
+        "name": "Tumeken's shadow",
+        "reason": "Amplifies the magic bonuses on your gear.",
+        "source": "Tombs of Amascut.",
+        "level": 85,
+        "names": [
+          "Tumeken's shadow"
+        ],
+        "empty": [
+          "tumeken's shadow (uncharged)"
+        ],
+        "charge": "Charge with soul and chaos runes",
+        "extraLevel": 0
+      }
+    ]
+  }
+}

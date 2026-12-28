@@ -1,0 +1,176 @@
+{
+  "attack": {
+    "name": "Attack potion",
+    "level": 3,
+    "xp": 25,
+    "herb": "Guam leaf",
+    "grimy": "Grimy guam leaf",
+    "unfinished": "Guam potion (unf)",
+    "secondary": "Eye of newt"
+  },
+  "antipoison": {
+    "name": "Antipoison",
+    "level": 5,
+    "xp": 37.5,
+    "herb": "Marrentill",
+    "grimy": "Grimy marrentill",
+    "unfinished": "Marrentill potion (unf)",
+    "secondary": "Unicorn horn dust"
+  },
+  "strength": {
+    "name": "Strength potion",
+    "level": 12,
+    "xp": 50,
+    "herb": "Tarromin",
+    "grimy": "Grimy tarromin",
+    "unfinished": "Tarromin potion (unf)",
+    "secondary": "Limpwurt root"
+  },
+  "energy": {
+    "name": "Energy potion",
+    "level": 26,
+    "xp": 67.5,
+    "herb": "Harralander",
+    "grimy": "Grimy harralander",
+    "unfinished": "Harralander potion (unf)",
+    "secondary": "Chocolate dust"
+  },
+  "prayer": {
+    "name": "Prayer potion",
+    "level": 38,
+    "xp": 87.5,
+    "herb": "Ranarr weed",
+    "grimy": "Grimy ranarr weed",
+    "unfinished": "Ranarr potion (unf)",
+    "secondary": "Snape grass"
+  },
+  "super_attack": {
+    "name": "Super attack",
+    "level": 45,
+    "xp": 100,
+    "herb": "Irit leaf",
+    "grimy": "Grimy irit leaf",
+    "unfinished": "Irit potion (unf)",
+    "secondary": "Eye of newt"
+  },
+  "super_energy": {
+    "name": "Super energy",
+    "level": 52,
+    "xp": 117.5,
+    "herb": "Avantoe",
+    "grimy": "Grimy avantoe",
+    "unfinished": "Avantoe potion (unf)",
+    "secondary": "Mort myre fungus"
+  },
+  "super_strength": {
+    "name": "Super strength",
+    "level": 55,
+    "xp": 125,
+    "herb": "Kwuarm",
+    "grimy": "Grimy kwuarm",
+    "unfinished": "Kwuarm potion (unf)",
+    "secondary": "Limpwurt root"
+  },
+  "super_restore": {
+    "name": "Super restore",
+    "level": 63,
+    "xp": 142.5,
+    "herb": "Snapdragon",
+    "grimy": "Grimy snapdragon",
+    "unfinished": "Snapdragon potion (unf)",
+    "secondary": "Red spiders' eggs"
+  },
+  "super_defence": {
+    "name": "Super defence",
+    "level": 66,
+    "xp": 150,
+    "herb": "Cadantine",
+    "grimy": "Grimy cadantine",
+    "unfinished": "Cadantine potion (unf)",
+    "secondary": "White berries"
+  },
+  "antifire": {
+    "name": "Antifire potion",
+    "level": 69,
+    "xp": 157.5,
+    "herb": "Lantadyme",
+    "grimy": "Grimy lantadyme",
+    "unfinished": "Lantadyme potion (unf)",
+    "secondary": "Dragon scale dust"
+  },
+  "ranging": {
+    "name": "Ranging potion",
+    "level": 72,
+    "xp": 162.5,
+    "herb": "Dwarf weed",
+    "grimy": "Grimy dwarf weed",
+    "unfinished": "Dwarf weed potion (unf)",
+    "secondary": "Wine of zamorak"
+  },
+  "magic": {
+    "name": "Magic potion",
+    "level": 76,
+    "xp": 172.5,
+    "herb": "Lantadyme",
+    "grimy": "Grimy lantadyme",
+    "unfinished": "Lantadyme potion (unf)",
+    "secondary": "Potato cactus"
+  },
+  "saradomin_brew": {
+    "name": "Saradomin brew",
+    "level": 81,
+    "xp": 180,
+    "herb": "Toadflax",
+    "grimy": "Grimy toadflax",
+    "unfinished": "Toadflax potion (unf)",
+    "secondary": "Crushed nest"
+  },
+  "beer_glass": {
+    "name": "Beer glass",
+    "level": 1,
+    "xp": 17.5,
+    "secondary": "Molten glass"
+  },
+  "candle_lantern": {
+    "name": "Empty candle lantern",
+    "level": 4,
+    "xp": 19,
+    "secondary": "Molten glass"
+  },
+  "oil_lamp": {
+    "name": "Empty oil lamp",
+    "level": 12,
+    "xp": 25,
+    "secondary": "Molten glass"
+  },
+  "vial": {
+    "name": "Vial",
+    "level": 33,
+    "xp": 35,
+    "secondary": "Molten glass"
+  },
+  "fishbowl": {
+    "name": "Empty fishbowl",
+    "level": 42,
+    "xp": 42.5,
+    "secondary": "Molten glass"
+  },
+  "unpowered_orb": {
+    "name": "Unpowered orb",
+    "level": 46,
+    "xp": 52.5,
+    "secondary": "Molten glass"
+  },
+  "lantern_lens": {
+    "name": "Lantern lens",
+    "level": 49,
+    "xp": 55,
+    "secondary": "Molten glass"
+  },
+  "light_orb": {
+    "name": "Empty light orb",
+    "level": 87,
+    "xp": 70,
+    "secondary": "Molten glass"
+  }
+}

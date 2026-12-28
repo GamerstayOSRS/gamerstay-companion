@@ -15,6 +15,7 @@ import net.runelite.client.plugins.timetracking.SummaryState;
 import net.runelite.client.plugins.timetracking.Tab;
 import net.runelite.client.plugins.timetracking.TimeTrackingPlugin;
 import com.ironassistant.routines.stored.StoredFarmingPanel;
+import com.ironassistant.routines.stored.Produce;
 import com.ironassistant.routines.stored.StoredFarmingTracker;
 
 /**
@@ -53,17 +54,7 @@ public class FarmingIntegrationService
         this.pluginManager = pluginManager;
     }
 
-    public synchronized void load()
-    {
-        try
-        {
-            farmingTracker.loadCompletionTimes();
-        }
-        catch (RuntimeException ex)
-        {
-            log.debug("Unable to load RuneLite farming tracker state", ex);
-        }
-    }
+    public synchronized void load() { refresh(); }
 
     /** Refresh completion summaries from RuneLite's stored patch state. */
     public synchronized void refresh()
@@ -133,7 +124,7 @@ public class FarmingIntegrationService
     public synchronized List<FarmingPatchSnapshot> getPatchSnapshots(Tab tab)
     {
         if (tab == null) return Collections.emptyList();
-        try { return farmingTracker.snapshots(tab, FarmingIntegrationService::destinationFor); }
+        try { return farmingTracker.snapshots(tab); }
         catch (RuntimeException ex)
         {
             log.debug("Unable to read saved patches for {}", tab, ex);
@@ -416,17 +407,12 @@ public class FarmingIntegrationService
         Tab tab = null;
         if (type > 0)
         {
-            ContractVarbitCrop crop = ContractVarbitCrop.fromValue(type);
-            if (crop != null) { name = crop.name; tab = crop.tab; }
-            // Prefer names from the bundled RuneLite crop-data snapshot.
-            for (com.ironassistant.routines.stored.Produce produce
-                : com.ironassistant.routines.stored.Produce.values())
+            Produce crop = Produce.contract(type);
+            if (crop != null)
             {
-                if (produce.getContractVarbitValue() == type)
-                {
-                    name = produce.getName();
-                    break;
-                }
+                name = crop.getName();
+                // Specialty tree contracts belong to the Special planting picker.
+                tab = crop == Produce.REDWOOD || crop == Produce.CELASTRUS ? Tab.SPECIAL : crop.getPatchImplementation().getTab();
             }
         }
         else if (complete > 0 && previous.hasContract())
@@ -438,39 +424,6 @@ public class FarmingIntegrationService
         contractStatus = FarmingContractStatus.observed(complete, type, name);
         return previous.getState() != contractStatus.getState() || previous.getCropId() != type
             || !previous.getCrop().equals(contractStatus.getCrop());
-    }
-
-    private static final class ContractVarbitCrop
-    {
-        private final String name;
-        private final Tab tab;
-
-        private ContractVarbitCrop(String name, Tab tab)
-        {
-            this.name = name;
-            this.tab = tab;
-        }
-
-        private static ContractVarbitCrop fromValue(int value)
-        {
-            String[] bush = {"Redberry", "Cadavaberry", "Dwellberry", "Jangerberry", "Whiteberry", "Poison ivy"};
-            if (value >= 1 && value <= 6) return new ContractVarbitCrop(bush[value - 1], Tab.BUSH);
-            String[] trees = {"Oak", "Willow", "Maple", "Yew", "Magic"};
-            if (value >= 7 && value <= 11) return new ContractVarbitCrop(trees[value - 7], Tab.TREE);
-            String[] fruit = {"Apple", "Banana", "Orange", "Curry", "Pineapple", "Papaya", "Palm", "Dragonfruit"};
-            if (value >= 12 && value <= 19) return new ContractVarbitCrop(fruit[value - 12], Tab.FRUIT_TREE);
-            String[] herbs = {"Guam", "Marrentill", "Tarromin", "Harralander", "Ranarr", "Toadflax", "Irit", "Avantoe", "Kwuarm", "Snapdragon", "Cadantine", "Lantadyme", "Dwarf weed", "Torstol"};
-            if (value >= 20 && value <= 33) return new ContractVarbitCrop(herbs[value - 20], Tab.HERB);
-            String[] flowers = {"Marigold", "Rosemary", "Nasturtium", "Woad", "Limpwurt", "White lily"};
-            if (value >= 34 && value <= 39) return new ContractVarbitCrop(flowers[value - 34], Tab.FLOWER);
-            String[] allotments = {"Potato", "Onion", "Cabbage", "Tomato", "Sweetcorn", "Strawberry", "Watermelon", "Snape grass"};
-            if (value >= 40 && value <= 47) return new ContractVarbitCrop(allotments[value - 40], Tab.ALLOTMENT);
-            if (value == 48) return new ContractVarbitCrop("Cactus", Tab.SPECIAL);
-            if (value == 49) return new ContractVarbitCrop("Potato cactus", Tab.SPECIAL);
-            if (value == 50) return new ContractVarbitCrop("Redwood", Tab.SPECIAL);
-            if (value == 51) return new ContractVarbitCrop("Celastrus", Tab.SPECIAL);
-            return null;
-        }
     }
 
     public Tab[] getDisplayTabs()
@@ -493,159 +446,6 @@ public class FarmingIntegrationService
             case GRAPE: return "Grapes";
             default: return tab.name();
         }
-    }
-
-    /**
-     * Navigation targets for common farming regions. Herbs, regular trees,
-     * fruit trees and hops use audited patch-side points so Shortest Path keeps
-     * routing beyond teleport landing tiles to the actual patch. Other categories
-     * remain conservative area anchors until their exact tiles are verified.
-     * RuneLite Time Tracking remains the source of truth for live crop state.
-     */
-    private static WorldPoint destinationFor(Tab tab, String title)
-    {
-        String t = title == null ? "" : title.toLowerCase(Locale.ROOT);
-
-        // Herb runs use patch-side points instead of teleport/region anchors.
-        // These keep Shortest Path aimed at the actual patch after any teleport
-        // rather than considering the teleport landing area to be the stop.
-        if (tab == Tab.HERB)
-        {
-            if (t.contains("ardougne")) return new WorldPoint(2670, 3374, 0);
-            if (t.contains("catherby")) return new WorldPoint(2813, 3463, 0);
-            if (t.contains("falador")) return new WorldPoint(3058, 3307, 0);
-            if (t.contains("kourend")) return new WorldPoint(1738, 3550, 0);
-            if (t.contains("morytania")) return new WorldPoint(3601, 3525, 0);
-            if (t.contains("troll stronghold")) return new WorldPoint(2824, 3696, 0);
-            if (t.contains("weiss")) return new WorldPoint(2847, 3931, 0);
-            if (t.contains("farming guild")) return new WorldPoint(1238, 3726, 0);
-            if (t.contains("harmony")) return new WorldPoint(3789, 2837, 0);
-            if (t.contains("civitas illa fortis")) return new WorldPoint(1586, 3099, 0);
-        }
-
-        // Legacy allotment/flower sites now use patch-side points. RuneLite
-        // names the two allotments with directional suffixes, so each stop can
-        // be routed and confirmed independently. Newer sites remain conservative
-        // anchors until their exact patch tiles are independently verified.
-        if (tab == Tab.ALLOTMENT)
-        {
-            if (t.contains("ardougne"))
-            {
-                if (t.contains("north")) return new WorldPoint(2667, 3378, 0);
-                if (t.contains("south")) return new WorldPoint(2667, 3371, 0);
-                return new WorldPoint(2667, 3375, 0);
-            }
-            if (t.contains("catherby"))
-            {
-                if (t.contains("north")) return new WorldPoint(2810, 3467, 0);
-                if (t.contains("south")) return new WorldPoint(2810, 3460, 0);
-                return new WorldPoint(2810, 3464, 0);
-            }
-            if (t.contains("falador"))
-            {
-                if (t.contains("north") || t.contains("west")) return new WorldPoint(3051, 3310, 0);
-                if (t.contains("south") || t.contains("east")) return new WorldPoint(3057, 3304, 0);
-                return new WorldPoint(3054, 3308, 0);
-            }
-            if (t.contains("morytania"))
-            {
-                if (t.contains("north") || t.contains("west")) return new WorldPoint(3599, 3529, 0);
-                if (t.contains("south") || t.contains("east")) return new WorldPoint(3605, 3524, 0);
-                return new WorldPoint(3602, 3527, 0);
-            }
-            if (t.contains("kourend")) return new WorldPoint(1739, 3551, 0);
-            if (t.contains("farming guild")) return new WorldPoint(1248, 3727, 0);
-            if (t.contains("harmony")) return new WorldPoint(3794, 2836, 0);
-            if (t.contains("civitas illa fortis")) return new WorldPoint(1586, 3097, 0);
-            if (t.contains("prifddinas")) return regionCenter(13151);
-        }
-
-        if (tab == Tab.FLOWER)
-        {
-            if (t.contains("ardougne")) return new WorldPoint(2666, 3374, 0);
-            if (t.contains("catherby")) return new WorldPoint(2809, 3463, 0);
-            if (t.contains("falador")) return new WorldPoint(3054, 3307, 0);
-            if (t.contains("morytania")) return new WorldPoint(3601, 3525, 0);
-            if (t.contains("kourend")) return new WorldPoint(1739, 3551, 0);
-            if (t.contains("farming guild")) return new WorldPoint(1248, 3727, 0);
-            if (t.contains("civitas illa fortis")) return new WorldPoint(1585, 3097, 0);
-            if (t.contains("prifddinas")) return regionCenter(13151);
-            if (t.contains("kastori")) return regionCenter(5423);
-        }
-
-        if (tab == Tab.TREE)
-        {
-            // Audited patch-side points from Easy Farming location data.
-            if (t.contains("varrock")) return new WorldPoint(3229, 3459, 0);
-            if (t.contains("falador")) return new WorldPoint(3000, 3373, 0);
-            if (t.contains("taverley")) return new WorldPoint(2936, 3438, 0);
-            if (t.contains("lumbridge")) return new WorldPoint(3193, 3231, 0);
-            if (t.contains("gnome stronghold")) return new WorldPoint(2436, 3415, 0);
-            if (t.contains("farming guild")) return new WorldPoint(1232, 3736, 0);
-            if (t.contains("auburnvale") || t.contains("nemus retreat")) return new WorldPoint(1366, 3321, 0);
-        }
-
-        if (tab == Tab.FRUIT_TREE)
-        {
-            // Audited patch-side points from Easy Farming location data.
-            if (t.contains("gnome stronghold")) return new WorldPoint(2475, 3446, 0);
-            if (t.contains("tree gnome village")) return new WorldPoint(2490, 3180, 0);
-            if (t.contains("catherby")) return new WorldPoint(2860, 3433, 0);
-            if (t.contains("brimhaven")) return new WorldPoint(2764, 3212, 0);
-            if (t.contains("lletya")) return new WorldPoint(2346, 3162, 0);
-            if (t.contains("farming guild")) return new WorldPoint(1243, 3759, 0);
-            if (t.contains("kastori")) return new WorldPoint(1350, 3057, 0);
-        }
-
-        if (tab == Tab.SPECIAL)
-        {
-            if (t.contains("tai bwo wannai") && t.contains("calquat")) return new WorldPoint(2795, 3100, 0);
-            if (t.contains("al kharid")) return regionCenter(13106);
-            if (t.contains("auburnvale")) return regionCenter(5427);
-            if (t.contains("brimhaven")) return regionCenter(11058);
-            if (t.contains("etceteria")) return regionCenter(10300);
-            if (t.contains("fossil island")) return new WorldPoint(3705, 3834, 0);
-            if (t.contains("seaweed")) return regionCenter(15008);
-            if (t.contains("farming guild")) return new WorldPoint(1248, 3727, 0);
-            if (t.contains("draynor manor")) return regionCenter(12340);
-            if (t.contains("morytania")) return regionCenter(13622);
-            if (t.contains("kourend")) return regionCenter(6967);
-            if (t.contains("port sarim")) return regionCenter(12082);
-            if (t.contains("prifddinas")) return regionCenter(13151);
-            if (t.contains("kastori")) return regionCenter(5423);
-            if (t.contains("tai bwo wannai")) return regionCenter(11056);
-            if (t.contains("great conch")) return regionCenter(12581);
-            if (t.contains("avium savannah")) return regionCenter(6702);
-            if (t.contains("anglers' retreat")) return regionCenter(9770);
-        }
-
-        if (tab == Tab.BUSH)
-        {
-            // Audited legacy bush-patch object tiles. Farming Guild remains a
-            // conservative anchor until its individual patch tile is verified.
-            if (t.contains("ardougne")) return new WorldPoint(2617, 3225, 0);
-            if (t.contains("champions' guild")) return new WorldPoint(3181, 3357, 0);
-            if (t.contains("rimmington")) return new WorldPoint(2940, 3221, 0);
-            if (t.contains("etceteria")) return new WorldPoint(2591, 3863, 0);
-            if (t.contains("farming guild")) return new WorldPoint(1248, 3727, 0);
-        }
-
-        if (tab == Tab.HOPS)
-        {
-            // Audited patch-side points from Easy Farming location data.
-            if (t.contains("entrana")) return new WorldPoint(2811, 3337, 0);
-            if (t.contains("lumbridge")) return new WorldPoint(3229, 3315, 0);
-            if (t.contains("seers' village") || t.contains("seers village")) return new WorldPoint(2667, 3526, 0);
-            if (t.contains("yanille")) return new WorldPoint(2576, 3105, 0);
-            if (t.contains("aldarin")) return new WorldPoint(1365, 2939, 0);
-        }
-
-        if (tab == Tab.GRAPE && t.contains("kourend"))
-        {
-            return regionCenter(7223);
-        }
-
-        return null;
     }
 
     /**
@@ -694,46 +494,8 @@ public class FarmingIntegrationService
         return false;
     }
 
-    private static WorldPoint regionCenter(int regionId)
-    {
-        int regionX = regionId >> 8;
-        int regionY = regionId & 0xFF;
-        return new WorldPoint(regionX * 64 + 32, regionY * 64 + 32, 0);
-    }
-
     private static String clean(String text)
     {
         return text == null ? "" : text.replaceAll("<[^>]+>", "").trim();
-    }
-
-    private static String safe(String text)
-    {
-        return text == null || text.trim().isEmpty() ? "unknown crop" : text;
-    }
-
-    private static String pretty(SummaryState state)
-    {
-        if (state == null)
-        {
-            return "unknown";
-        }
-        return state.name().toLowerCase().replace('_', ' ');
-    }
-
-    private static String compactDuration(long millis)
-    {
-        long totalMinutes = (millis + 59999L) / 60000L;
-        long days = totalMinutes / (24L * 60L);
-        long hours = (totalMinutes % (24L * 60L)) / 60L;
-        long minutes = totalMinutes % 60L;
-        if (days > 0)
-        {
-            return days + "d " + hours + "h";
-        }
-        if (hours > 0)
-        {
-            return hours + "h " + minutes + "m";
-        }
-        return minutes + "m";
     }
 }

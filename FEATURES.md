@@ -2,7 +2,7 @@
 
 ## Sidebar and Slayer
 
-- Shared account header and five main tabs across Plan, Runs, Quest, Gear and Data. Compact task cards, clearer priority and progress, highlighted active sections and more space for detail pages. Includes sample sidebar captures in previews/.
+- Shared account header and four main tabs: Plan, Runs, Gear and Data. Compact task cards, clearer priority and progress, highlighted active sections and more space for detail pages. Includes sample sidebar captures in previews/.
 - **Plan → Slayer** shows assignment progress, goal-aware advice, supported monster variants, gear and routes, active XP rates, remaining time, loot, supplies and net GP. The movable overlay is off by default.
 - **[Task loot](SLAYER.md#task-loot)** lists reported drops for the current and last completed assignment by stack value. The Live total is independent of carried gains and the Profit session.
 - Per-character focus, pause, overlay and recent finishes. The previous XP-drop-per-kill estimate has been retired. The assignment counter supplies observed progress, including multi-credit kills.
@@ -20,6 +20,7 @@ Open **Plan → More → Profit tracker**, select prices and press **Start**.
 - Shop values are estimates. Hidden bags, internal weapon charges and direct-bank fees may need adjustments. See **PROFIT-TRACKER.md** for the exact scope.
 
 ### Plan
+- [Quest suggestions](ROADMAP-DATA.md) show a next step or a skill goal toward a useful unlock. Old Quest tab bookmarks remain in Session with their notes and timers.
 - **Banked XP**: an ordered forecast for supported potion recipes and glassblowing, with level unlocks, recipe priority, protected budgets and missing ingredients. See BANKED-XP.md.
 - **Session**: save up to eight goals with the selected method, a next-step note and an optional time budget
 - custom goals for plans outside the current recommendations; reorder, finish and undo one finished step
@@ -82,39 +83,6 @@ Open **Plan → More → Supplies → Make supplies**.
 - compact Run Prep and per-location controls
 - Farming overlay and Shortest Path hand-off
 
-### Quest
-Open **Quest → Diaries**:
-- all 48 diary tiers, with live reward-claimed status and a next-tier-per-area view
-- compare listed base XP gaps; search areas, skills, requirements or reward text
-- skill levels and XP, completed/started quest checks, plus explicit alternative and access checks
-- unclaimed lower-tier requirements included; shared skill requirements count once at the highest level
-- separate Requirements / Rewards views keep the sidebar compact
-- **To session** creates a bookmark with the existing notes and optional countdown; **Open diary** returns to that exact tier
-- saving again preserves your note, queue position and running timer
-- updates while the diary view is open preserve selection and scrolling; profile changes clear old data
-
-Open **Quest → Roadmap**:
-- choose up to three long-term quest or miniquest goals from 208 bundled quest/stage entries
-- **Hide completed quests** is on by default and remembered; uncheck it to view completed quests and manage completed saved goals
-- prerequisite chains are ordered and shared quests counted once; completed branches disappear
-- shared skill gaps show the next useful level, XP remaining and the full roadmap's highest requirement
-- review separate **Next steps**, **All remaining quests** and **Training goals** views
-- quest points, combat level, spellbook and partial quest stages remain visible as gates; uncertain access conditions stay marked for review
-- **To session** and **Add training to session** create reusable bookmarks with the existing notes and optional countdown
-- repeated saves keep your personal notes, queue position and clock; **Open roadmap** rechecks live progress
-- goals are saved per character, including across restarts; the roadmap works without Quest Helper enabled
-- bundled data is dated September 2026; see **ROADMAP-DATA.md** for sources and limits
-
-**Quest → Quest Items** works without Quest Helper. Quest Helper remains optional for walkthroughs:
-- **Missing soon** — important upcoming quest requirements you do not own enough of
-- **Keep for quests** — owned items with a possible future quest use, including alternatives and recommendations
-- **No known use** — exact-ID completed-quest leftovers, available only when future-use coverage is complete
-- **Future quest needs** — longer-term requirements kept out of the main workflow
-- **Worth stockpiling** — selected Ironman-route supplies worth gathering in batches
-- **Checks** — conditional requirements, alternatives and coverage gaps
-- search across all item/quest names, Show more for full results, and an optional per-account Group Storage choice
-- independent green keep marks and conservative red cleanup marks in the bank
-
 ### Gear
 The Gear tab is a curated Ironman upgrade advisor rather than a BIS/DPS calculator.
 - **Weapon goal** stays above other upgrades for Melee, Ranged and Magic. The path uses your equipped items, inventory and last bank and Group Storage scans. Refresh storage after trading or moving gear.
@@ -136,7 +104,7 @@ Open **Data → Journal** to see what you accomplished.
 - ordinary world hops stay in the same visit; logout or disabling the plugin ends it
 - interrupted visits are marked as recovered, showing only the last saved observation
 - standard quest-completion screens trigger a refresh on the next game tick; other quest-state changes are checked at most once per 50 ticks (roughly 30 seconds)
-- changed quest states also update recommendations and Quest Items
+- changed quest states also update recommendations
 
 **Data → Storage** shows what is saved and lets you import v0.26 task order and farming exclusions separately. The plugin no longer creates full account files or offers clipboard exports. Legacy files are left in place.
 
@@ -146,7 +114,7 @@ The bell in **Runs → All patches** reflects RuneLite Time Tracking's own setti
 For the fullest experience, enable/install:
 - **Time Tracking** — Farming patch/timer state
 - **Shortest Path** — actual route calculation
-- **Quest Helper** — optional walkthroughs; neither Roadmap nor Quest Items needs it
+- **Quest Helper** — optional walkthroughs; Plan works independently
 - **Not Enough Runes (NER)** — optional item/recipe/use lookup integrations
 
 Gamerstay Assistant does not try to replace those plugins. It uses their strengths and adds Ironman-specific account planning around them.
@@ -154,14 +122,12 @@ Gamerstay Assistant does not try to replace those plugins. It uses their strengt
 ## Fair play and privacy
 Gamerstay Assistant reads, analyzes, recommends, highlights, routes, tracks, and notifies. It does **not** click, move, attack, switch prayers, equip, withdraw, plant, harvest, type, drop, destroy, or otherwise perform gameplay input for the player.
 
-There is no custom Gamerstay Assistant server. Account snapshots stay in memory. Bank and Group Storage scans, daily completions, task order and farming exclusions use separate character folders in RuneLite's plugin data directory. **Refresh boss KC** is off by default. If enabled, it uses your character name to query official Hiscores through RuneLite on login and plan refresh. The roadmap goals, Slayer target choices, hunt history, progress journal, profit ledger, session, saved production batches and supply plans use RuneLite's per-character profile settings and follow RuneLite's own configuration-sync behavior if you use that service. The plugin does not send plans to teammates.
+There is no custom Gamerstay Assistant server. Account snapshots stay in memory. Bank and Group Storage scans, daily completions, task order and farming exclusions use separate character folders in RuneLite's plugin data directory. **Refresh boss KC** is off by default. If enabled, it uses your character name to query official Hiscores through RuneLite on login and plan refresh. Slayer target choices, hunt history, progress journal, profit ledger, session, saved production batches and supply plans use RuneLite's per-character profile settings and follow RuneLite's own configuration-sync behavior if you use that service. The plugin does not send plans to teammates.
 
 ## Recommendation limits
 Slayer rankings are estimates, not a DPS simulation. Choose the representative target variant you intend to fight; bosses, superiors and unlisted variants can differ. Weakness percentages apply to matching elemental spells, not to a staff's name, Ancient ice spells, Iban Blast or powered spells. Rune counts use observed loose runes in inventory/equipment and the last bank scan; rune pouch contents, tome pages, Group Storage and charges are excluded. Autocast support, membership, unknown item requirements, special sets and unusual weapon effects still need checking. Missing audited ammunition or unsupported/unfunded spell setups cannot win over a complete alternative. See **COMBAT-DATA.md**.
 
-Diary planning uses whole-tier requirements, not a per-task walkthrough. Already completed individual tasks are not subtracted until the tier reward is claimed. Missing-base-XP totals exclude quest prerequisite chains, alternative requirements, boosts and quest reward XP; they are a comparison, not a time estimate. Combat, items, partial unlocks and alternative methods still need review. Claimed status comes from the reward flag, so finished tasks with an unclaimed reward still appear. Requirements and rewards are a bundled, dated catalogue; see DIARY-DATA.md.
-
-Roadmap skill goals use base levels and known direct prerequisites. Boosts are labelled but not subtracted; future quest reward XP is not forecast. Partial-stage and alternative requirements are not expanded into invented mandatory completion chains. Manual access checks remain for review even when already satisfied. Quest bookmarks do not automatically finish themselves or the game quest; open the roadmap to recheck before starting.
+Quest suggestions use known prerequisites and base levels. Review quest points, items, alternative requirements and partial quest stages in a guide. See [quest data](ROADMAP-DATA.md).
 
 Session time budgets are your own planned time. Starting a timed step counts down that budget; 0 minutes means untimed. Reaching zero does not finish the step. Finishing the current step starts the next timer without marking an account goal complete or removing its supply budget. The queue remembers the chosen method; it does not automatically resume routing, equip gear, or infer completion of disappeared recommendations.
 

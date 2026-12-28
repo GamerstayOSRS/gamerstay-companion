@@ -10,6 +10,7 @@ import net.runelite.client.plugins.timetracking.Tab;
  * A selectable Smart Farming circuit. A preset may contain one RuneLite
  * Farming tab or several tabs that should be optimized as one route.
  */
+@lombok.Getter
 public final class FarmingRunPreset
 {
     static final String MIXED = "combined:trees-herbs";
@@ -44,9 +45,6 @@ public final class FarmingRunPreset
         return new FarmingRunPreset(id, label, tabs == null ? Collections.emptyList() : Arrays.asList(tabs));
     }
 
-    public String getId() { return id; }
-    public String getLabel() { return label; }
-    public List<Tab> getTabs() { return tabs; }
     public boolean isCombined() { return tabs.size() > 1; }
 
     public boolean contains(Tab tab)

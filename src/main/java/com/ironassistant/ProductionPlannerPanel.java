@@ -12,7 +12,6 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.awt.Rectangle;
 import java.util.Objects;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -25,7 +24,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTextArea;
-import javax.swing.Scrollable;
 import javax.swing.SpinnerNumberModel;
 import net.runelite.client.util.LinkBrowser;
 
@@ -54,10 +52,7 @@ final class ProductionPlannerPanel extends JPanel
         super(new BorderLayout());
         this.plugin = plugin;
         this.saved = saved;
-        Body body = new Body();
-        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
-        body.setBackground(CompanionTheme.BASE);
-        body.setBorder(BorderFactory.createEmptyBorder(4, 4, 8, 4));
+        PlannerBody body = new PlannerBody();
         back = button("← Back to supplies", backAction);
         body.add(back);
         body.add(Box.createVerticalStrut(8));
@@ -290,13 +285,5 @@ final class ProductionPlannerPanel extends JPanel
         JTextArea text = CompanionTheme.passiveText(value); text.setLineWrap(true); text.setWrapStyleWord(true);
         text.setOpaque(false); text.setForeground(color); text.setFont(CompanionTheme.BODY);
         text.setAlignmentX(Component.LEFT_ALIGNMENT); text.setColumns(16); return text;
-    }
-    private static final class Body extends JPanel implements Scrollable
-    {
-        public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
-        public int getScrollableUnitIncrement(Rectangle r, int o, int d) { return 14; }
-        public int getScrollableBlockIncrement(Rectangle r, int o, int d) { return r.height; }
-        public boolean getScrollableTracksViewportWidth() { return true; }
-        public boolean getScrollableTracksViewportHeight() { return false; }
     }
 }

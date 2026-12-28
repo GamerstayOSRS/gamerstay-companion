@@ -1,0 +1,1145 @@
+{
+  "ALLOTMENT": [
+    {
+      "region": "Ardougne",
+      "regionId": 10548,
+      "varbit": 4771,
+      "label": "North",
+      "destination": {
+        "x": 2667,
+        "y": 3378,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Ardougne",
+      "regionId": 10548,
+      "varbit": 4772,
+      "label": "South",
+      "destination": {
+        "x": 2667,
+        "y": 3371,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Catherby",
+      "regionId": 11062,
+      "varbit": 4771,
+      "label": "North",
+      "destination": {
+        "x": 2810,
+        "y": 3467,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Catherby",
+      "regionId": 11062,
+      "varbit": 4772,
+      "label": "South",
+      "destination": {
+        "x": 2810,
+        "y": 3460,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Civitas illa Fortis",
+      "regionId": 6192,
+      "varbit": 4771,
+      "label": "North",
+      "destination": {
+        "x": 1586,
+        "y": 3097,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Civitas illa Fortis",
+      "regionId": 6192,
+      "varbit": 4772,
+      "label": "South",
+      "destination": {
+        "x": 1586,
+        "y": 3097,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Falador",
+      "regionId": 12083,
+      "varbit": 4771,
+      "label": "North West",
+      "destination": {
+        "x": 3051,
+        "y": 3310,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Falador",
+      "regionId": 12083,
+      "varbit": 4772,
+      "label": "South East",
+      "destination": {
+        "x": 3057,
+        "y": 3304,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 4773,
+      "label": "North",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 4774,
+      "label": "South",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Harmony",
+      "regionId": 15148,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3794,
+        "y": 2836,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 6967,
+      "varbit": 4771,
+      "label": "North East",
+      "destination": {
+        "x": 1739,
+        "y": 3551,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 6967,
+      "varbit": 4772,
+      "label": "South West",
+      "destination": {
+        "x": 1739,
+        "y": 3551,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Morytania",
+      "regionId": 14391,
+      "varbit": 4771,
+      "label": "North West",
+      "destination": {
+        "x": 3599,
+        "y": 3529,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Morytania",
+      "regionId": 14391,
+      "varbit": 4772,
+      "label": "South East",
+      "destination": {
+        "x": 3605,
+        "y": 3524,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Prifddinas",
+      "regionId": 13151,
+      "varbit": 4771,
+      "label": "North",
+      "destination": {
+        "x": 3296,
+        "y": 6112,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Prifddinas",
+      "regionId": 13151,
+      "varbit": 4772,
+      "label": "South",
+      "destination": {
+        "x": 3296,
+        "y": 6112,
+        "plane": 0
+      }
+    }
+  ],
+  "FLOWER": [
+    {
+      "region": "Ardougne",
+      "regionId": 10548,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 2666,
+        "y": 3374,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Catherby",
+      "regionId": 11062,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 2809,
+        "y": 3463,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Civitas illa Fortis",
+      "regionId": 6192,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 1585,
+        "y": 3097,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Falador",
+      "regionId": 12083,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 3054,
+        "y": 3307,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7906,
+      "label": "",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kastori",
+      "regionId": 5423,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 1376,
+        "y": 3040,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 6967,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 1739,
+        "y": 3551,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Morytania",
+      "regionId": 14391,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 3601,
+        "y": 3525,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Prifddinas",
+      "regionId": 13151,
+      "varbit": 4773,
+      "label": "",
+      "destination": {
+        "x": 3296,
+        "y": 6112,
+        "plane": 0
+      }
+    }
+  ],
+  "HERB": [
+    {
+      "region": "Ardougne",
+      "regionId": 10548,
+      "varbit": 4774,
+      "label": "",
+      "destination": {
+        "x": 2670,
+        "y": 3374,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Catherby",
+      "regionId": 11062,
+      "varbit": 4774,
+      "label": "",
+      "destination": {
+        "x": 2813,
+        "y": 3463,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Civitas illa Fortis",
+      "regionId": 6192,
+      "varbit": 4774,
+      "label": "",
+      "destination": {
+        "x": 1586,
+        "y": 3099,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Falador",
+      "regionId": 12083,
+      "varbit": 4774,
+      "label": "",
+      "destination": {
+        "x": 3058,
+        "y": 3307,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 4775,
+      "label": "",
+      "destination": {
+        "x": 1238,
+        "y": 3726,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Harmony",
+      "regionId": 15148,
+      "varbit": 4772,
+      "label": "",
+      "destination": {
+        "x": 3789,
+        "y": 2837,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 6967,
+      "varbit": 4774,
+      "label": "",
+      "destination": {
+        "x": 1738,
+        "y": 3550,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Morytania",
+      "regionId": 14391,
+      "varbit": 4774,
+      "label": "",
+      "destination": {
+        "x": 3601,
+        "y": 3525,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Troll Stronghold",
+      "regionId": 11321,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2824,
+        "y": 3696,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Weiss",
+      "regionId": 11325,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2847,
+        "y": 3931,
+        "plane": 0
+      }
+    }
+  ],
+  "TREE": [
+    {
+      "region": "Auburnvale",
+      "regionId": 5427,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 1366,
+        "y": 3321,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Falador",
+      "regionId": 11828,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3000,
+        "y": 3373,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7905,
+      "label": "",
+      "destination": {
+        "x": 1232,
+        "y": 3736,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Gnome Stronghold",
+      "regionId": 9781,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2436,
+        "y": 3415,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Lumbridge",
+      "regionId": 12594,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3193,
+        "y": 3231,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Taverley",
+      "regionId": 11573,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2936,
+        "y": 3438,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Varrock",
+      "regionId": 12854,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3229,
+        "y": 3459,
+        "plane": 0
+      }
+    }
+  ],
+  "HARDWOOD_TREE": [
+    {
+      "region": "Anglers' Retreat",
+      "regionId": 9770,
+      "varbit": 4771,
+      "label": ""
+    },
+    {
+      "region": "Avium Savannah",
+      "regionId": 6702,
+      "varbit": 4771,
+      "label": ""
+    },
+    {
+      "region": "Fossil Island",
+      "regionId": 14651,
+      "varbit": 4771,
+      "label": "East"
+    },
+    {
+      "region": "Fossil Island",
+      "regionId": 14651,
+      "varbit": 4772,
+      "label": "Middle"
+    },
+    {
+      "region": "Fossil Island",
+      "regionId": 14651,
+      "varbit": 4773,
+      "label": "West"
+    }
+  ],
+  "REDWOOD": [
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7907,
+      "label": "",
+      "destination": {
+        "x": 1232,
+        "y": 3736,
+        "plane": 0
+      }
+    }
+  ],
+  "SPIRIT_TREE": [
+    {
+      "region": "Brimhaven",
+      "regionId": 11058,
+      "varbit": 4772,
+      "label": ""
+    },
+    {
+      "region": "Etceteria",
+      "regionId": 10300,
+      "varbit": 4772,
+      "label": ""
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 1232,
+        "y": 3736,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 6967,
+      "varbit": 7904,
+      "label": ""
+    },
+    {
+      "region": "Port Sarim",
+      "regionId": 12082,
+      "varbit": 4771,
+      "label": ""
+    }
+  ],
+  "FRUIT_TREE": [
+    {
+      "region": "Brimhaven",
+      "regionId": 11058,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2764,
+        "y": 3212,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Catherby",
+      "regionId": 11317,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2860,
+        "y": 3433,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7909,
+      "label": "",
+      "destination": {
+        "x": 1243,
+        "y": 3759,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Gnome Stronghold",
+      "regionId": 9781,
+      "varbit": 4772,
+      "label": "",
+      "destination": {
+        "x": 2475,
+        "y": 3446,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kastori",
+      "regionId": 5423,
+      "varbit": 4772,
+      "label": "",
+      "destination": {
+        "x": 1350,
+        "y": 3057,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Lletya",
+      "regionId": 9265,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2346,
+        "y": 3162,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Tree Gnome Village",
+      "regionId": 9777,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2490,
+        "y": 3180,
+        "plane": 0
+      }
+    }
+  ],
+  "CALQUAT": [
+    {
+      "region": "Great Conch",
+      "regionId": 12581,
+      "varbit": 4773,
+      "label": ""
+    },
+    {
+      "region": "Kastori",
+      "regionId": 5423,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 1350,
+        "y": 3057,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Tai Bwo Wannai",
+      "regionId": 11056,
+      "varbit": 4771,
+      "label": ""
+    }
+  ],
+  "CELASTRUS": [
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7910,
+      "label": "",
+      "destination": {
+        "x": 1243,
+        "y": 3759,
+        "plane": 0
+      }
+    }
+  ],
+  "CRYSTAL_TREE": [
+    {
+      "region": "Prifddinas",
+      "regionId": 13151,
+      "varbit": 4775,
+      "label": ""
+    }
+  ],
+  "HOPS": [
+    {
+      "region": "Aldarin",
+      "regionId": 5421,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 1365,
+        "y": 2939,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Entrana",
+      "regionId": 11060,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2811,
+        "y": 3337,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Lumbridge",
+      "regionId": 12851,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3229,
+        "y": 3315,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Seers' Village",
+      "regionId": 10551,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2667,
+        "y": 3526,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Yanille",
+      "regionId": 10288,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2576,
+        "y": 3105,
+        "plane": 0
+      }
+    }
+  ],
+  "BUSH": [
+    {
+      "region": "Ardougne",
+      "regionId": 10290,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2617,
+        "y": 3225,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Champions' Guild",
+      "regionId": 12596,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3181,
+        "y": 3357,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Etceteria",
+      "regionId": 10300,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2591,
+        "y": 3863,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 4772,
+      "label": "",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Rimmington",
+      "regionId": 11570,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 2940,
+        "y": 3221,
+        "plane": 0
+      }
+    }
+  ],
+  "GRAPES": [
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4953,
+      "label": "East 1",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4954,
+      "label": "East 2",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4955,
+      "label": "East 3",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4956,
+      "label": "East 4",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4957,
+      "label": "East 5",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4958,
+      "label": "East 6",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4959,
+      "label": "West 1",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4960,
+      "label": "West 2",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4961,
+      "label": "West 3",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4962,
+      "label": "West 4",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4963,
+      "label": "West 5",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Kourend",
+      "regionId": 7223,
+      "varbit": 4964,
+      "label": "West 6",
+      "destination": {
+        "x": 1824,
+        "y": 3552,
+        "plane": 0
+      }
+    }
+  ],
+  "MUSHROOM": [
+    {
+      "region": "Morytania",
+      "regionId": 13622,
+      "varbit": 4771,
+      "label": "Mushroom",
+      "destination": {
+        "x": 3424,
+        "y": 3488,
+        "plane": 0
+      }
+    }
+  ],
+  "HESPORI": [
+    {
+      "region": "Farming Guild",
+      "regionId": 5021,
+      "varbit": 7908,
+      "label": "Hespori",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    }
+  ],
+  "ANIMA": [
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7911,
+      "label": "Anima",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    }
+  ],
+  "BELLADONNA": [
+    {
+      "region": "Auburnvale",
+      "regionId": 5427,
+      "varbit": 4772,
+      "label": "",
+      "destination": {
+        "x": 1376,
+        "y": 3296,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Draynor Manor",
+      "regionId": 12340,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3104,
+        "y": 3360,
+        "plane": 0
+      }
+    }
+  ],
+  "CACTUS": [
+    {
+      "region": "Al Kharid",
+      "regionId": 13106,
+      "varbit": 4771,
+      "label": "",
+      "destination": {
+        "x": 3296,
+        "y": 3232,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7904,
+      "label": "",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    }
+  ],
+  "CORAL": [
+    {
+      "region": "Great Conch",
+      "regionId": 12581,
+      "varbit": 4771,
+      "label": "East",
+      "destination": {
+        "x": 3168,
+        "y": 2400,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Great Conch",
+      "regionId": 12581,
+      "varbit": 4772,
+      "label": "West",
+      "destination": {
+        "x": 3168,
+        "y": 2400,
+        "plane": 0
+      }
+    }
+  ],
+  "SEAWEED": [
+    {
+      "region": "Seaweed",
+      "regionId": 15008,
+      "varbit": 4771,
+      "label": "North",
+      "destination": {
+        "x": 3744,
+        "y": 10272,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Seaweed",
+      "regionId": 15008,
+      "varbit": 4772,
+      "label": "South",
+      "destination": {
+        "x": 3744,
+        "y": 10272,
+        "plane": 0
+      }
+    }
+  ],
+  "COMPOST": [
+    {
+      "region": "Ardougne",
+      "regionId": 10548,
+      "varbit": 4775,
+      "label": ""
+    },
+    {
+      "region": "Catherby",
+      "regionId": 11062,
+      "varbit": 4775,
+      "label": ""
+    },
+    {
+      "region": "Civitas illa Fortis",
+      "regionId": 6192,
+      "varbit": 4775,
+      "label": ""
+    },
+    {
+      "region": "Falador",
+      "regionId": 12083,
+      "varbit": 4775,
+      "label": ""
+    },
+    {
+      "region": "Kourend",
+      "regionId": 6967,
+      "varbit": 4775,
+      "label": "",
+      "destination": {
+        "x": 1760,
+        "y": 3552,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Morytania",
+      "regionId": 14391,
+      "varbit": 4775,
+      "label": "",
+      "destination": {
+        "x": 3424,
+        "y": 3488,
+        "plane": 0
+      }
+    },
+    {
+      "region": "Prifddinas",
+      "regionId": 13151,
+      "varbit": 4774,
+      "label": "",
+      "destination": {
+        "x": 3296,
+        "y": 6112,
+        "plane": 0
+      }
+    }
+  ],
+  "BIG_COMPOST": [
+    {
+      "region": "Farming Guild",
+      "regionId": 4922,
+      "varbit": 7912,
+      "label": "",
+      "destination": {
+        "x": 1248,
+        "y": 3727,
+        "plane": 0
+      }
+    }
+  ]
+}

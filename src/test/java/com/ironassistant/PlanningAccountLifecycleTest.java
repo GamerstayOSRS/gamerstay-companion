@@ -3,8 +3,6 @@ package com.ironassistant;
 import com.google.gson.Gson;
 import com.ironassistant.model.AccountSnapshot;
 import com.ironassistant.model.ContainerSnapshot;
-import com.ironassistant.questitems.QuestItemPlan;
-import com.ironassistant.questitems.QuestItemService;
 import com.ironassistant.routines.FarmingIntegrationService;
 import com.ironassistant.routines.FarmingLocationPreferenceService;
 import com.ironassistant.routines.RoutineTimerService;
@@ -281,115 +279,7 @@ public class PlanningAccountLifecycleTest
         assertTrue(patches.loadExcluded("rsprofile.b").isEmpty());
     }
 
-    @Test public void delayedQuestItemScanCannotReturnAfterAccountReset() throws Exception
-    {
-        QuestItemService service = mock(QuestItemService.class);
-        put("questItemService", service);
-        plugin.refreshQuestItems();
-        Runnable pending = clientCalls.get(0);
-        logout(); restoreIdentity(); pending.run();
-        verify(service, never()).analyze(any(), anyBoolean());
-    }
-
-    @Test public void olderQueuedQuestItemPanelUpdateCannotReplaceANewerPlan() throws Exception
-    {
-        QuestItemPlan old = QuestItemPlan.empty("Old");
-        QuestItemPlan current = QuestItemPlan.empty("Current");
-        SwingUtilities.invokeAndWait(() -> {
-            try {
-                put("questItemPlan", old); call("updatePanelQuestItems", new Class<?>[0]);
-                put("questItemPlan", current); call("updatePanelQuestItems", new Class<?>[0]);
-            } catch (Exception ex) { throw new AssertionError(ex); }
-        });
-        SwingUtilities.invokeAndWait(() -> {});
-        verify(panel, never()).setQuestItemPlan(old);
-        verify(panel).setQuestItemPlan(current);
-    }
-
-    @Test public void queuedDiaryReadCannotSurviveLogoutAndRelogin() throws Exception
-    {
-        put("diaryReader", new com.ironassistant.diary.DiaryReader(client, new com.ironassistant.diary.DiaryCatalog()));
-        plugin.requestDiaries(); plugin.requestDiaries();
-        assertEquals(1, clientCalls.size()); Runnable stale = clientCalls.remove(0);
-        logout(); restoreIdentity(); stale.run();
-        verify(client, never()).getVarbitValue(4499); assertNull(plugin.getDiaryPlan().profile);
-    }
-
-    @Test public void diaryReadChangedDuringCaptureCannotPublish() throws Exception
-    {
-        put("diaryReader", new com.ironassistant.diary.DiaryReader(client, new com.ironassistant.diary.DiaryCatalog()));
-        when(client.getVarbitValue(4499)).thenAnswer(i ->
-        {
-            when(config.getRSProfileKey()).thenReturn("rsprofile.b"); return 1;
-        });
-        plugin.requestDiaries(); clientCalls.remove(0).run();
-        assertNull(plugin.getDiaryPlan().profile);
-        verify(panel, never()).refreshDiaries();
-    }
-
-    @Test public void diarySessionActionRejectsStaleViewsAndDifferentAccounts() throws Exception
-    {
-        com.ironassistant.diary.DiaryCatalog catalog = new com.ironassistant.diary.DiaryCatalog();
-        Map<String, Boolean> claimed = new HashMap<>();
-        catalog.tiers().forEach(t -> claimed.put(t.id, false));
-        com.ironassistant.diary.DiaryPlan old = com.ironassistant.diary.DiaryPlanner.build("rsprofile.a", snapshot, catalog.tiers(), claimed);
-        put("diaryPlan", new com.ironassistant.diary.DiaryPlan());
-        try { plugin.saveDiarySession(old, "ARDOUGNE_EASY"); fail(); } catch (IllegalStateException expected) { }
-        put("diaryPlan", old); when(config.getRSProfileKey()).thenReturn("rsprofile.b");
-        try { plugin.saveDiarySession(old, "ARDOUGNE_EASY"); fail(); } catch (IllegalStateException expected) { }
-        verify(config, never()).setConfiguration(eq("ironassistant"), anyString(), eq("sessionPlanV1"), anyString());
-    }
-
-    @Test public void questItemContainerBurstsAreCoalescedAndLogoutClearsPendingWork() throws Exception
-    {
-        QuestItemService service = mock(QuestItemService.class);
-        when(service.analyze(any(), anyBoolean())).thenReturn(QuestItemPlan.empty("Updated"));
-        put("questItemService", service);
-        for (int i = 0; i < 20; i++) put("questItemsDirty", true);
-        call("flushQuestItemRefresh", new Class<?>[0]);
-        verify(service, times(1)).analyze(snapshot, false);
-        put("questItemsDirty", true);
-        for (int i = 0; i < 4; i++) call("flushQuestItemRefresh", new Class<?>[0]);
-        verify(service, times(1)).analyze(snapshot, false);
-        call("flushQuestItemRefresh", new Class<?>[0]);
-        verify(service, times(2)).analyze(snapshot, false);
-        put("questItemsDirty", true); logout(); restoreIdentity();
-        for (int i = 0; i < 8; i++) call("flushQuestItemRefresh", new Class<?>[0]);
-        verify(service, times(2)).analyze(snapshot, false);
-    }
-
-    @Test public void questSharedStockChoiceBelongsToTheRenderedProfile() throws Exception
-    {
-        assertFalse(plugin.isQuestGroupStorageIncluded());
-        plugin.setQuestGroupStorageIncluded("rsprofile.a", true);
-        verify(config).setConfiguration("ironassistant", "rsprofile.a", "questItemsIncludeGroup", true);
-        when(config.getConfiguration("ironassistant", "rsprofile.a", "questItemsIncludeGroup")).thenReturn("true");
-        assertTrue(plugin.isQuestGroupStorageIncluded());
-        when(config.getRSProfileKey()).thenReturn("rsprofile.b");
-        assertFalse(plugin.isQuestGroupStorageIncluded());
-        try { plugin.setQuestGroupStorageIncluded("rsprofile.a", false); fail("Stale account write accepted"); }
-        catch (IllegalStateException expected) { }
-        verify(config, never()).setConfiguration("ironassistant", "rsprofile.a", "questItemsIncludeGroup", false);
-    }
-
-    @Test public void exactQuestHighlightIdsDoNotFallBackToAmbiguousNames() throws Exception
-    {
-        com.ironassistant.questitems.QuestItemAdvice item = new com.ironassistant.questitems.QuestItemAdvice(
-            com.ironassistant.questitems.QuestItemAdviceType.KEEP, "Letter", 1, 1,
-            Collections.singletonList(4615), Collections.singletonList("The Golem"), "Keep", "Test", null);
-        QuestItemPlan plan = new QuestItemPlan(true, "Test", Collections.emptyList(), Collections.singletonList(item),
-            Collections.emptyList(), Collections.emptyList(), Collections.emptyList(), Collections.emptyList(), Collections.emptyList(), Collections.emptyList(), 1);
-        put("questItemPlan", plan);
-        when(((IronAssistantConfig)get("config")).highlightTaskItems()).thenReturn(true);
-        plugin.toggleQuestNeededHighlights();
-        var manager = mock(net.runelite.client.game.ItemManager.class);
-        put("itemManager", manager);
-        assertEquals(IronAssistantPlugin.ItemMarker.NEEDED, plugin.itemMarker(4615));
-        assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(12345));
-        verifyNoInteractions(manager);
-    }
-
-    @Test public void bankOverlaySkipsIdleLookupsAndRespectsQuestPriorityAndClearFocus() throws Exception
+    @Test public void bankOverlaySkipsIdleLookupsAndRespectsClearFocus() throws Exception
     {
         var settings = (IronAssistantConfig)get("config");
         when(settings.highlightTaskItems()).thenReturn(true);
@@ -397,39 +287,20 @@ public class PlanningAccountLifecycleTest
         put("itemManager", manager);
         for (int id = 1; id <= 1000; id++)
         {
-            assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(id));
-            assertFalse(plugin.shouldMarkBankJunk(id));
+            assertFalse(plugin.shouldMarkItem(id));
         }
         verifyNoInteractions(manager);
-        var keep = new com.ironassistant.questitems.QuestItemAdvice(
-            com.ironassistant.questitems.QuestItemAdviceType.KEEP, "Letter", 1, 1,
-            List.of(4615), List.of("The Golem"), "Keep", "Test", null);
-        var junk = new com.ironassistant.questitems.QuestItemAdvice(
-            com.ironassistant.questitems.QuestItemAdviceType.NO_KNOWN_USE, "Old key", 1, 1,
-            List.of(), List.of(), "Review", "Test", null);
-        put("questItemPlan", new QuestItemPlan(true, "Test", List.of(), List.of(keep), List.of(),
-            List.of(), List.of(), List.of(junk), List.of(), List.of(), 1));
-        plugin.toggleQuestNeededHighlights();
-        plugin.toggleBankJunkHighlights();
         plugin.toggleFocusTask(TaskRecommendation.builder("letter", "Letters", TaskCategory.PVM).items("letter").build(), null);
-        assertEquals(IronAssistantPlugin.ItemMarker.NEEDED, plugin.itemMarker(4615));
-        verifyNoInteractions(manager);
         var item = mock(net.runelite.api.ItemComposition.class);
         when(manager.getItemComposition(1234)).thenReturn(item);
-        when(item.getMembersName()).thenReturn(" Old KEY ");
-        assertTrue(plugin.shouldMarkBankJunk(1234));
-        when(item.getMembersName()).thenReturn("Old key ring");
-        assertFalse(plugin.shouldMarkBankJunk(1234));
         when(item.getMembersName()).thenReturn("Letter");
-        assertEquals(IronAssistantPlugin.ItemMarker.FOCUS, plugin.itemMarker(1234));
+        assertTrue(plugin.shouldMarkItem(1234));
         clearInvocations(manager);
         when(settings.highlightTaskItems()).thenReturn(false);
-        assertFalse(plugin.shouldMarkBankJunk(1234));
-        assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(4615));
+        assertFalse(plugin.shouldMarkItem(4615));
         plugin.clearGuidance();
         when(settings.highlightTaskItems()).thenReturn(true);
-        assertEquals(IronAssistantPlugin.ItemMarker.NONE, plugin.itemMarker(1234));
-        assertFalse(plugin.shouldMarkBankJunk(1234));
+        assertFalse(plugin.shouldMarkItem(1234));
         verifyNoInteractions(manager);
     }
 
@@ -449,7 +320,7 @@ public class PlanningAccountLifecycleTest
         put("itemManager", manager);
         var keyRing = mock(net.runelite.api.ItemComposition.class);
         when(manager.getItemComposition(SlayerTaskService.STEEL_KEY_RING_ITEM_ID)).thenReturn(keyRing);
-        assertEquals(IronAssistantPlugin.ItemMarker.FOCUS, plugin.itemMarker(SlayerTaskService.STEEL_KEY_RING_ITEM_ID));
+        assertTrue(plugin.shouldMarkItem(SlayerTaskService.STEEL_KEY_RING_ITEM_ID));
         plugin.toggleFocusTask(assignment, route, null);
         assertTrue(plugin.shouldHighlightItem("Dragon scimitar"));
         assertFalse(plugin.shouldHighlightItem("Rune crossbow"));
@@ -559,9 +430,6 @@ public class PlanningAccountLifecycleTest
 
     @Test public void realPlannerTracksThreeAccountsAndRestoresOnlyTheirOwnGoalsAndSupplies() throws Exception
     {
-        QuestItemService quests = mock(QuestItemService.class);
-        when(quests.analyze(any(), anyBoolean())).thenReturn(QuestItemPlan.empty("Test"));
-        put("questItemService", quests);
         put("recommendationService", new RecommendationService());
         net.runelite.client.util.Filepath root = net.runelite.client.util.Filepath.Unchecked.getRooted(temporary.getRoot().toPath());
         ProfileFiles data = new ProfileFiles(() -> root, new Gson());
@@ -620,9 +488,6 @@ public class PlanningAccountLifecycleTest
 
     @Test public void profileArrivingBeforePlayerAndUnavailableBankCannotStrandTheNewLogin() throws Exception
     {
-        QuestItemService quests = mock(QuestItemService.class);
-        when(quests.analyze(any(), anyBoolean())).thenReturn(QuestItemPlan.empty("Test"));
-        put("questItemService", quests);
         AccountSnapshot second = character("Account B", 42, 80, 90, 61);
         ContainerSnapshot unavailable = new ContainerSnapshot("bank", Instant.now().toString());
         when(snapshots.loadContainerCache("rsprofile.b", "bank_cache.json")).thenReturn(unavailable);
@@ -643,9 +508,6 @@ public class PlanningAccountLifecycleTest
 
     @Test public void firstReadFailureAndWrongCharacterAreRetriedWithoutManualRefresh() throws Exception
     {
-        QuestItemService quests = mock(QuestItemService.class);
-        when(quests.analyze(any(), anyBoolean())).thenReturn(QuestItemPlan.empty("Test"));
-        put("questItemService", quests);
         when(snapshots.captureLocal()).thenThrow(new IllegalStateException("Client not ready"))
             .thenReturn(character("Someone else", 45, 80, 50, 50), snapshot);
         logout();
@@ -667,9 +529,6 @@ public class PlanningAccountLifecycleTest
 
     @Test public void loginCapturesTheAccountWithoutAManualRefresh() throws Exception
     {
-        QuestItemService quests = mock(QuestItemService.class);
-        when(quests.analyze(any(), anyBoolean())).thenReturn(QuestItemPlan.empty("Test"));
-        put("questItemService", quests);
         when(snapshots.captureLocal()).thenReturn(snapshot);
         put("cacheUsername", null);
         put("currentSnapshot", null);
@@ -889,15 +748,11 @@ public class PlanningAccountLifecycleTest
         AccountSnapshot.QuestSnapshot updated = new AccountSnapshot.QuestSnapshot();
         updated.finished.add(quest);
         when(snapshots.captureQuests()).thenReturn(updated);
-        QuestItemService questItems = mock(QuestItemService.class);
-        when(questItems.analyze(any(), anyBoolean())).thenReturn(QuestItemPlan.empty("Updated"));
-        put("questItemService", questItems);
         for (int i = 0; i < 20; i++) plugin.onVarbitChanged(new net.runelite.api.events.VarbitChanged());
         call("flushProgressUpdates", new Class<?>[0]);
         call("flushTaskRefresh", new Class<?>[0]);
         assertSame(updated, snapshot.quests);
         assertEquals(1, plugin.getProgressJournal().current.quests.size());
-        verify(questItems, times(1)).analyze(snapshot, false);
         verify((RecommendationService) get("recommendationService"), times(1)).recommend(snapshot);
         for (int i = 0; i < 49; i++)
         {
@@ -907,7 +762,6 @@ public class PlanningAccountLifecycleTest
         verify(snapshots, times(1)).captureQuests();
         call("flushProgressUpdates", new Class<?>[0]);
         verify(snapshots, times(2)).captureQuests();
-        verify(questItems, times(1)).analyze(snapshot, false);
     }
 
     @Test public void hopsKeepOneJournalVisitAndLogoutFlushesTheFinalXpEvent() throws Exception
@@ -961,39 +815,12 @@ public class PlanningAccountLifecycleTest
         AccountSnapshot.QuestSnapshot quests = new AccountSnapshot.QuestSnapshot();
         quests.finished.add(quest);
         when(snapshots.captureQuests()).thenReturn(quests);
-        QuestItemService questItems = mock(QuestItemService.class);
-        when(questItems.analyze(any(), anyBoolean())).thenReturn(QuestItemPlan.empty("Updated"));
-        put("questItemService", questItems);
         clientCalls.clear();
         plugin.changeProgressCheckpoint("rsprofile.a", false);
         clientCalls.get(0).run();
         assertEquals(1, plugin.getProgressJournal().current.quests.size());
         assertEquals(0, plugin.getProgressJournal().checkpoint.quests.size());
         assertTrue(plugin.getProgressJournal().canUndo);
-    }
-
-    @Test public void delayedRoadmapReadsCannotReappearAfterAnAccountReset() throws Exception
-    {
-        com.ironassistant.roadmap.QuestRoadmapReader reader = new com.ironassistant.roadmap.QuestRoadmapReader(client);
-        put("roadmapReader", reader); put("roadmapStore", new com.ironassistant.roadmap.RoadmapStore(config, new Gson()));
-        plugin.requestRoadmap(true);
-        Runnable stale = clientCalls.get(0);
-        logout(); restoreIdentity(); stale.run();
-        assertNull(plugin.getRoadmap().profile);
-        verify(snapshots, never()).captureQuests();
-    }
-
-    @Test public void refreshedRoadmapRejectsButtonsFromThePreviousView() throws Exception
-    {
-        com.ironassistant.roadmap.QuestRoadmapReader reader = new com.ironassistant.roadmap.QuestRoadmapReader(client);
-        put("roadmapReader", reader); put("roadmapStore", new com.ironassistant.roadmap.RoadmapStore(config, new Gson()));
-        plugin.requestRoadmap(true); clientCalls.get(0).run();
-        com.ironassistant.roadmap.Roadmap.Plan first = plugin.getRoadmap();
-        plugin.requestRoadmap(true); clientCalls.get(1).run();
-        assertNotSame(first, plugin.getRoadmap());
-        try { plugin.changeRoadmapGoal(first, "TARGET", false); fail(); }
-        catch (IllegalStateException expected) { }
-        verify(config, never()).setConfiguration(anyString(), anyString(), anyString(), anyString());
     }
 
     @Test public void xpWithoutLevelOrAssignmentChangeDoesNotRebuildRecommendations() throws Exception

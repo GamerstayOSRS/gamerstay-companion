@@ -1,0 +1,403 @@
+{
+  "HERB": [
+    {
+      "seedName": "Snapdragon seed",
+      "cropName": "Snapdragon",
+      "requiredFarmingLevel": 62,
+      "seedsPerPatch": 1,
+      "reason": "High-value super restore supply for later Herblore"
+    },
+    {
+      "seedName": "Ranarr seed",
+      "cropName": "Ranarr weed",
+      "requiredFarmingLevel": 32,
+      "seedsPerPatch": 1,
+      "reason": "Prayer potion supply is one of the most useful Ironman herb sinks"
+    },
+    {
+      "seedName": "Toadflax seed",
+      "cropName": "Toadflax",
+      "requiredFarmingLevel": 38,
+      "seedsPerPatch": 1,
+      "reason": "Useful now for agility potions and later for Saradomin brews"
+    },
+    {
+      "seedName": "Kwuarm seed",
+      "cropName": "Kwuarm",
+      "requiredFarmingLevel": 56,
+      "seedsPerPatch": 1,
+      "reason": "Super strength potion supply"
+    },
+    {
+      "seedName": "Avantoe seed",
+      "cropName": "Avantoe",
+      "requiredFarmingLevel": 50,
+      "seedsPerPatch": 1,
+      "reason": "Super energy potion supply and useful Herblore XP"
+    },
+    {
+      "seedName": "Irit seed",
+      "cropName": "Irit leaf",
+      "requiredFarmingLevel": 44,
+      "seedsPerPatch": 1,
+      "reason": "Easy super attack secondaries make these efficient Herblore XP"
+    },
+    {
+      "seedName": "Cadantine seed",
+      "cropName": "Cadantine",
+      "requiredFarmingLevel": 67,
+      "seedsPerPatch": 1,
+      "reason": "Super defence potion supply"
+    },
+    {
+      "seedName": "Lantadyme seed",
+      "cropName": "Lantadyme",
+      "requiredFarmingLevel": 73,
+      "seedsPerPatch": 1,
+      "reason": "Antifire and magic potion supply"
+    },
+    {
+      "seedName": "Dwarf weed seed",
+      "cropName": "Dwarf weed",
+      "requiredFarmingLevel": 79,
+      "seedsPerPatch": 1,
+      "reason": "Ranging potion supply"
+    },
+    {
+      "seedName": "Torstol seed",
+      "cropName": "Torstol",
+      "requiredFarmingLevel": 85,
+      "seedsPerPatch": 1,
+      "reason": "Late-game super combat and high-level Herblore supply"
+    },
+    {
+      "seedName": "Harralander seed",
+      "cropName": "Harralander",
+      "requiredFarmingLevel": 26,
+      "seedsPerPatch": 1,
+      "reason": "Good early Herblore XP with common secondaries"
+    },
+    {
+      "seedName": "Tarromin seed",
+      "cropName": "Tarromin",
+      "requiredFarmingLevel": 19,
+      "seedsPerPatch": 1,
+      "reason": "Early Herblore XP when better herb seeds are scarce"
+    },
+    {
+      "seedName": "Guam seed",
+      "cropName": "Guam leaf",
+      "requiredFarmingLevel": 9,
+      "seedsPerPatch": 1,
+      "reason": "Useful early herb option"
+    },
+    {
+      "seedName": "Marrentill seed",
+      "cropName": "Marrentill",
+      "requiredFarmingLevel": 14,
+      "seedsPerPatch": 1,
+      "reason": "Useful early herb option"
+    }
+  ],
+  "ALLOTMENT": [
+    {
+      "seedName": "Snape grass seed",
+      "cropName": "Snape grass",
+      "requiredFarmingLevel": 61,
+      "seedsPerPatch": 3,
+      "reason": "Excellent Prayer potion secondary supply"
+    },
+    {
+      "seedName": "Watermelon seed",
+      "cropName": "Watermelon",
+      "requiredFarmingLevel": 47,
+      "seedsPerPatch": 3,
+      "reason": "Strong Farming XP and excellent supercompost/ultracompost material"
+    },
+    {
+      "seedName": "Strawberry seed",
+      "cropName": "Strawberry",
+      "requiredFarmingLevel": 31,
+      "seedsPerPatch": 3,
+      "reason": "Best useful mid-level allotment when watermelons are locked"
+    },
+    {
+      "seedName": "Sweetcorn seed",
+      "cropName": "Sweetcorn",
+      "requiredFarmingLevel": 20,
+      "seedsPerPatch": 3,
+      "reason": "Useful food ingredient and solid mid-level Farming XP"
+    },
+    {
+      "seedName": "Tomato seed",
+      "cropName": "Tomato",
+      "requiredFarmingLevel": 12,
+      "seedsPerPatch": 3,
+      "reason": "Useful early allotment option"
+    },
+    {
+      "seedName": "Cabbage seed",
+      "cropName": "Cabbage",
+      "requiredFarmingLevel": 7,
+      "seedsPerPatch": 3,
+      "reason": "Useful early allotment option"
+    },
+    {
+      "seedName": "Onion seed",
+      "cropName": "Onion",
+      "requiredFarmingLevel": 5,
+      "seedsPerPatch": 3,
+      "reason": "Useful early allotment option"
+    },
+    {
+      "seedName": "Potato seed",
+      "cropName": "Potato",
+      "requiredFarmingLevel": 1,
+      "seedsPerPatch": 3,
+      "reason": "Useful early allotment option"
+    }
+  ],
+  "FLOWER": [
+    {
+      "seedName": "Limpwurt seed",
+      "cropName": "Limpwurt root",
+      "requiredFarmingLevel": 26,
+      "seedsPerPatch": 1,
+      "reason": "Very useful Strength potion secondary for Ironmen"
+    },
+    {
+      "seedName": "White lily seed",
+      "cropName": "White lily",
+      "requiredFarmingLevel": 58,
+      "seedsPerPatch": 1,
+      "reason": "Useful protection crop when you have spare rare seeds"
+    },
+    {
+      "seedName": "Nasturtium seed",
+      "cropName": "Nasturtium",
+      "requiredFarmingLevel": 24,
+      "seedsPerPatch": 1,
+      "reason": "Useful allotment protection crop"
+    },
+    {
+      "seedName": "Woad seed",
+      "cropName": "Woad",
+      "requiredFarmingLevel": 25,
+      "seedsPerPatch": 1,
+      "reason": "Farming Contract / dye crop when requested"
+    },
+    {
+      "seedName": "Rosemary seed",
+      "cropName": "Rosemary",
+      "requiredFarmingLevel": 11,
+      "seedsPerPatch": 1,
+      "reason": "Useful early flower option"
+    },
+    {
+      "seedName": "Marigold seed",
+      "cropName": "Marigold",
+      "requiredFarmingLevel": 2,
+      "seedsPerPatch": 1,
+      "reason": "Useful early flower option"
+    }
+  ],
+  "HOPS": [
+    {
+      "seedName": "Wildblood seed",
+      "cropName": "Wildblood hops",
+      "requiredFarmingLevel": 28,
+      "seedsPerPatch": 4,
+      "reason": "Highest standard hop tier for Farming XP"
+    },
+    {
+      "seedName": "Krandorian seed",
+      "cropName": "Krandorian hops",
+      "requiredFarmingLevel": 21,
+      "seedsPerPatch": 4,
+      "reason": "Good hop XP if Wildblood seeds are unavailable"
+    },
+    {
+      "seedName": "Yanillian seed",
+      "cropName": "Yanillian hops",
+      "requiredFarmingLevel": 16,
+      "seedsPerPatch": 4,
+      "reason": "Useful mid-level hop and common quest/payment item"
+    },
+    {
+      "seedName": "Jute seed",
+      "cropName": "Jute fibre",
+      "requiredFarmingLevel": 13,
+      "seedsPerPatch": 3,
+      "reason": "Useful for drift nets and a reasonable low-level hop patch use"
+    },
+    {
+      "seedName": "Asgarnian seed",
+      "cropName": "Asgarnian hops",
+      "requiredFarmingLevel": 8,
+      "seedsPerPatch": 4,
+      "reason": "Useful low-level hop option"
+    },
+    {
+      "seedName": "Hammerstone seed",
+      "cropName": "Hammerstone hops",
+      "requiredFarmingLevel": 4,
+      "seedsPerPatch": 4,
+      "reason": "Useful low-level hop option"
+    },
+    {
+      "seedName": "Barley seed",
+      "cropName": "Barley",
+      "requiredFarmingLevel": 3,
+      "seedsPerPatch": 4,
+      "reason": "Useful low-level hop option"
+    }
+  ],
+  "BUSH": [
+    {
+      "seedName": "Whiteberry seed",
+      "cropName": "White berries",
+      "requiredFarmingLevel": 59,
+      "seedsPerPatch": 1,
+      "reason": "Important Super defence potion secondary supply"
+    },
+    {
+      "seedName": "Poison ivy seed",
+      "cropName": "Poison ivy berries",
+      "requiredFarmingLevel": 70,
+      "seedsPerPatch": 1,
+      "reason": "Useful protection/payment crop and strong bush XP"
+    },
+    {
+      "seedName": "Jangerberry seed",
+      "cropName": "Jangerberries",
+      "requiredFarmingLevel": 48,
+      "seedsPerPatch": 1,
+      "reason": "Useful potion/quest ingredient and good bush XP"
+    },
+    {
+      "seedName": "Dwellberry seed",
+      "cropName": "Dwellberries",
+      "requiredFarmingLevel": 36,
+      "seedsPerPatch": 1,
+      "reason": "Best standard bush tier available in the mid 30s"
+    },
+    {
+      "seedName": "Cadavaberry seed",
+      "cropName": "Cadava berries",
+      "requiredFarmingLevel": 22,
+      "seedsPerPatch": 1,
+      "reason": "Useful mid-level bush option"
+    },
+    {
+      "seedName": "Redberry seed",
+      "cropName": "Redberries",
+      "requiredFarmingLevel": 10,
+      "seedsPerPatch": 1,
+      "reason": "Useful low-level bush option"
+    }
+  ],
+  "TREE": [
+    {
+      "seedName": "Magic seed",
+      "cropName": "Magic tree",
+      "requiredFarmingLevel": 75,
+      "seedsPerPatch": 1,
+      "reason": "Best standard tree XP when you can spare the seed"
+    },
+    {
+      "seedName": "Yew seed",
+      "cropName": "Yew tree",
+      "requiredFarmingLevel": 60,
+      "seedsPerPatch": 1,
+      "reason": "Excellent tree XP"
+    },
+    {
+      "seedName": "Maple seed",
+      "cropName": "Maple tree",
+      "requiredFarmingLevel": 45,
+      "seedsPerPatch": 1,
+      "reason": "Big XP upgrade over willow once 45 Farming is reached"
+    },
+    {
+      "seedName": "Willow seed",
+      "cropName": "Willow tree",
+      "requiredFarmingLevel": 30,
+      "seedsPerPatch": 1,
+      "reason": "Best standard tree XP available before maple"
+    },
+    {
+      "seedName": "Acorn",
+      "cropName": "Oak tree",
+      "requiredFarmingLevel": 15,
+      "seedsPerPatch": 1,
+      "reason": "Useful early tree XP"
+    }
+  ],
+  "FRUIT_TREE": [
+    {
+      "seedName": "Dragonfruit tree seed",
+      "cropName": "Dragonfruit tree",
+      "requiredFarmingLevel": 81,
+      "seedsPerPatch": 1,
+      "reason": "Best standard fruit-tree XP"
+    },
+    {
+      "seedName": "Palm tree seed",
+      "cropName": "Palm tree",
+      "requiredFarmingLevel": 68,
+      "seedsPerPatch": 1,
+      "reason": "Excellent fruit-tree XP and coconuts are useful protection/payment items"
+    },
+    {
+      "seedName": "Papaya tree seed",
+      "cropName": "Papaya tree",
+      "requiredFarmingLevel": 57,
+      "seedsPerPatch": 1,
+      "reason": "Strong fruit-tree XP"
+    },
+    {
+      "seedName": "Pineapple seed",
+      "cropName": "Pineapple tree",
+      "requiredFarmingLevel": 51,
+      "seedsPerPatch": 1,
+      "reason": "Strong XP and pineapples are useful for supercompost"
+    },
+    {
+      "seedName": "Curry tree seed",
+      "cropName": "Curry tree",
+      "requiredFarmingLevel": 42,
+      "seedsPerPatch": 1,
+      "reason": "Best standard fruit-tree XP from 42 Farming"
+    },
+    {
+      "seedName": "Orange tree seed",
+      "cropName": "Orange tree",
+      "requiredFarmingLevel": 39,
+      "seedsPerPatch": 1,
+      "reason": "Best standard fruit-tree XP before curry"
+    },
+    {
+      "seedName": "Banana tree seed",
+      "cropName": "Banana tree",
+      "requiredFarmingLevel": 33,
+      "seedsPerPatch": 1,
+      "reason": "Good early fruit-tree XP"
+    },
+    {
+      "seedName": "Apple tree seed",
+      "cropName": "Apple tree",
+      "requiredFarmingLevel": 27,
+      "seedsPerPatch": 1,
+      "reason": "Entry-level fruit-tree XP"
+    }
+  ],
+  "GRAPE": [
+    {
+      "seedName": "Grape seed",
+      "cropName": "Grapes",
+      "requiredFarmingLevel": 36,
+      "seedsPerPatch": 1,
+      "reason": "Useful Cooking supply and worthwhile vinery XP when you have seeds"
+    }
+  ]
+}

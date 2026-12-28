@@ -8,6 +8,7 @@ import net.runelite.client.plugins.timetracking.Tab;
  * It exposes only the stored prediction and routing fields so Gamerstay Assistant does
  * not depend on RuneLite's package-private FarmingPatch implementation class.
  */
+@lombok.Getter
 public class FarmingPatchSnapshot
 {
     public enum State
@@ -48,15 +49,7 @@ public class FarmingPatchSnapshot
         this.compostLabel = compostLabel == null || compostLabel.isBlank() ? "Not detected" : compostLabel;
     }
 
-    public boolean isHealthChecked() { return healthChecked; }
     public boolean needsRake() { return state==State.EMPTY && "Weeds".equalsIgnoreCase(crop); }
-    public Tab getTab() { return tab; }
-    public String getTitle() { return title; }
-    public String getCrop() { return crop; }
-    public String getEstimate() { return estimate; }
-    public State getState() { return state; }
-    public WorldPoint getDestination() { return destination; }
-    public String getCompostLabel() { return compostLabel; }
     public boolean hasCompostDetected()
     {
         return "Compost".equalsIgnoreCase(compostLabel) || "Supercompost".equalsIgnoreCase(compostLabel)

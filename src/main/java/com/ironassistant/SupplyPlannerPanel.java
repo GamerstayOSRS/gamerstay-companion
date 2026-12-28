@@ -7,8 +7,6 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.Rectangle;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -25,7 +23,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTextArea;
-import javax.swing.Scrollable;
 import javax.swing.SpinnerNumberModel;
 
 /** Small local budget editor. Does not estimate combat consumption or move items. */
@@ -51,10 +48,7 @@ final class SupplyPlannerPanel extends JPanel
     {
         super(new BorderLayout());
         this.plugin = plugin;
-        Body body = new Body();
-        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
-        body.setBackground(CompanionTheme.BASE);
-        body.setBorder(BorderFactory.createEmptyBorder(4, 4, 8, 4));
+        PlannerBody body = new PlannerBody();
         JButton returnButton = button("← Back to tasks", back);
         body.add(returnButton);
         body.add(Box.createVerticalStrut(8));
@@ -262,13 +256,5 @@ final class SupplyPlannerPanel extends JPanel
         text.setAlignmentX(Component.LEFT_ALIGNMENT);
         text.setColumns(18);
         return text;
-    }
-    private static final class Body extends JPanel implements Scrollable
-    {
-        public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
-        public int getScrollableUnitIncrement(Rectangle r, int o, int d) { return 14; }
-        public int getScrollableBlockIncrement(Rectangle r, int o, int d) { return r.height; }
-        public boolean getScrollableTracksViewportWidth() { return true; }
-        public boolean getScrollableTracksViewportHeight() { return false; }
     }
 }

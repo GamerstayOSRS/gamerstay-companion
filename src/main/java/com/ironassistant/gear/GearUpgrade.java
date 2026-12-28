@@ -6,6 +6,7 @@ import java.util.List;
 
 /** One curated Ironman gear upgrade suggestion. */
 @lombok.EqualsAndHashCode
+@lombok.Getter
 public class GearUpgrade
 {
     public enum State
@@ -49,19 +50,6 @@ public class GearUpgrade
             : Collections.unmodifiableList(new ArrayList<>(blockers));
         this.comparisonUncertain = comparisonUncertain;
     }
-
-    public String getSlot() { return slot; }
-    public String getCurrentItem() { return currentItem; }
-    public String getTargetItem() { return targetItem; }
-    public String getItemMatcher() { return itemMatcher; }
-    public String getReason() { return reason; }
-    public String getRequirement() { return requirement; }
-    public String getSource() { return source; }
-    public String getWikiUrl() { return wikiUrl; }
-    public State getState() { return state; }
-    public int getScore() { return score; }
-    public List<String> getBlockers() { return blockers; }
-    public boolean isComparisonUncertain() { return comparisonUncertain; }
 
     public boolean isReady()
     {

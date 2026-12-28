@@ -82,8 +82,7 @@ public class StoredFarmingTracker
     }
 
     /** Read the same predictions as All patches without constructing Swing rows or loading sprites. */
-    public java.util.List<FarmingPatchSnapshot> snapshots(Tab tab,
-        java.util.function.BiFunction<Tab, String, net.runelite.api.coords.WorldPoint> destination)
+    public java.util.List<FarmingPatchSnapshot> snapshots(Tab tab)
     {
         java.util.List<FarmingPatchSnapshot> rows = new java.util.ArrayList<>();
         long now = clock.instant().getEpochSecond();
@@ -125,7 +124,7 @@ public class StoredFarmingTracker
                 }
             }
             String estimate = ready > now ? "In " + ((ready - now + 59) / 60) + "m" : "";
-            rows.add(new FarmingPatchSnapshot(tab, title, crop, estimate, state, destination.apply(tab, title), label, checked));
+            rows.add(new FarmingPatchSnapshot(tab, title, crop, estimate, state, patch.getDestination(), label, checked));
         }
         return java.util.Collections.unmodifiableList(rows);
     }

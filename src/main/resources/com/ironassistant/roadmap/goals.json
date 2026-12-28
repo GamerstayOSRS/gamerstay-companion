@@ -1,0 +1,965 @@
+{
+  "goals": {
+    "DRUIDIC_RITUAL": "Unlock Herblore so you can make your own potions.",
+    "ANIMAL_MAGNETISM": "Unlock Ava's devices for ammunition recovery.",
+    "BONE_VOYAGE": "Open Fossil Island, including birdhouse and hardwood-tree training.",
+    "FAIRYTALE_I__GROWING_PAINS": "Progress toward magic secateurs and the start of Fairytale II for fairy-ring access.",
+    "FAIRYTALE_II__CURE_A_QUEEN": "Complete the next fairy quest and a prerequisite for later quests. Fairy rings can be unlocked partway through, before its full skill requirements.",
+    "RECIPE_FOR_DISASTER": "Progress toward purchasing Barrows gloves from the Culinaromancer's Chest.",
+    "DESERT_TREASURE_I": "Unlock Ancient Magicks for more combat spell options.",
+    "LUNAR_DIPLOMACY": "Unlock the Lunar spellbook and its utility spells; each spell has its own level requirement.",
+    "DREAM_MENTOR": "Expand Lunar spell options, including Superglass Make at the required Magic level.",
+    "PERILOUS_MOONS": "Open repeatable Moons of Peril encounters for combat practice and equipment.",
+    "A_KINGDOM_DIVIDED": "Unlock additional Arceuus spells, including thralls at their required Magic levels.",
+    "SINS_OF_THE_FATHER": "Open Darkmeyer and its high-level training options.",
+    "SONG_OF_THE_ELVES": "Open Prifddinas, the Gauntlet and more training options.",
+    "BENEATH_CURSED_SANDS": "Unlock access to Tombs of Amascut; prepare gear and learn mechanics before raiding.",
+    "DRAGON_SLAYER_II": "Progress toward Vorkath and Ava's assembler; the assembler requires further Vorkath kills.",
+    "MONKEY_MADNESS_II": "Open post-quest demonic gorillas and their zenyte drop table.",
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE": "Open the repeatable Desert Treasure II bosses for later gear progression."
+  },
+  "quests": {
+    "BELOW_ICE_MOUNTAIN": {
+      "checks": [
+        "Check that you have 16 quest points."
+      ]
+    },
+    "BLACK_KNIGHTS_FORTRESS": {
+      "checks": [
+        "Check that you have 12 quest points."
+      ]
+    },
+    "COOKS_ASSISTANT": {},
+    "DEMON_SLAYER": {},
+    "DORICS_QUEST": {},
+    "DRAGON_SLAYER_I": {
+      "checks": [
+        "Check that you have 32 quest points."
+      ]
+    },
+    "ERNEST_THE_CHICKEN": {},
+    "GOBLIN_DIPLOMACY": {},
+    "PRINCE_ALI_RESCUE": {},
+    "THE_RESTLESS_GHOST": {},
+    "ROMEO__JULIET": {},
+    "RUNE_MYSTERIES": {},
+    "SHIELD_OF_ARRAV": {},
+    "VAMPYRE_SLAYER": {},
+    "X_MARKS_THE_SPOT": {},
+    "ANIMAL_MAGNETISM": {
+      "requires": [
+        "THE_RESTLESS_GHOST",
+        "ERNEST_THE_CHICKEN",
+        "PRIEST_IN_PERIL"
+      ],
+      "levels": {
+        "SLAYER": 18,
+        "CRAFTING": 19,
+        "RANGED": 30,
+        "WOODCUTTING": 35
+      }
+    },
+    "BENEATH_CURSED_SANDS": {
+      "requires": [
+        "CONTACT"
+      ],
+      "levels": {
+        "AGILITY": 62,
+        "CRAFTING": 55,
+        "FIREMAKING": 55
+      }
+    },
+    "BIG_CHOMPY_BIRD_HUNTING": {
+      "levels": {
+        "RANGED": 30,
+        "COOKING": 30,
+        "FLETCHING": 5
+      }
+    },
+    "BIOHAZARD": {
+      "requires": [
+        "PLAGUE_CITY"
+      ]
+    },
+    "COLD_WAR": {
+      "levels": {
+        "HUNTER": 10,
+        "AGILITY": 30,
+        "CRAFTING": 30,
+        "CONSTRUCTION": 34,
+        "THIEVING": 15
+      }
+    },
+    "CONTACT": {
+      "requires": [
+        "PRINCE_ALI_RESCUE",
+        "ICTHLARINS_LITTLE_HELPER"
+      ]
+    },
+    "CREATURE_OF_FENKENSTRAIN": {
+      "requires": [
+        "PRIEST_IN_PERIL",
+        "THE_RESTLESS_GHOST"
+      ],
+      "levels": {
+        "CRAFTING": 20,
+        "THIEVING": 25
+      }
+    },
+    "DARKNESS_OF_HALLOWVALE": {
+      "requires": [
+        "IN_AID_OF_THE_MYREQUE"
+      ],
+      "levels": {
+        "CONSTRUCTION": 5,
+        "MINING": 20,
+        "THIEVING": 22,
+        "AGILITY": 26,
+        "CRAFTING": 32,
+        "MAGIC": 33,
+        "STRENGTH": 40
+      }
+    },
+    "DEATH_PLATEAU": {},
+    "THE_DEPTHS_OF_DESPAIR": {
+      "requires": [
+        "CLIENT_OF_KOUREND",
+        "X_MARKS_THE_SPOT"
+      ],
+      "levels": {
+        "AGILITY": 18
+      }
+    },
+    "DESERT_TREASURE_I": {
+      "requires": [
+        "THE_DIG_SITE",
+        "TEMPLE_OF_IKOV",
+        "THE_TOURIST_TRAP",
+        "TROLL_STRONGHOLD",
+        "PRIEST_IN_PERIL",
+        "WATERFALL_QUEST"
+      ],
+      "levels": {
+        "THIEVING": 53,
+        "MAGIC": 50,
+        "FIREMAKING": 50
+      },
+      "checks": [
+        "Review: 10 Slayer for face mask, or started Plague City for Gas mask"
+      ]
+    },
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE": {
+      "requires": [
+        "DESERT_TREASURE_I",
+        "SECRETS_OF_THE_NORTH",
+        "ENAKHRAS_LAMENT",
+        "TEMPLE_OF_THE_EYE",
+        "THE_GARDEN_OF_DEATH",
+        "BELOW_ICE_MOUNTAIN",
+        "HIS_FAITHFUL_SERVANTS"
+      ],
+      "levels": {
+        "MAGIC": 75,
+        "FIREMAKING": 75,
+        "THIEVING": 70,
+        "HERBLORE": 62,
+        "RUNECRAFT": 60,
+        "CONSTRUCTION": 60
+      },
+      "checks": [
+        "Use the Ancient spellbook."
+      ]
+    },
+    "DEVIOUS_MINDS": {
+      "requires": [
+        "WANTED",
+        "TROLL_STRONGHOLD",
+        "DORICS_QUEST",
+        "ENTER_THE_ABYSS"
+      ],
+      "levels": {
+        "SMITHING": 65,
+        "RUNECRAFT": 50,
+        "FLETCHING": 50
+      },
+      "checks": [
+        "Review Entrana monk dialogue after Wanted!"
+      ]
+    },
+    "THE_DIG_SITE": {
+      "levels": {
+        "AGILITY": 10,
+        "HERBLORE": 10,
+        "THIEVING": 25
+      }
+    },
+    "DRAGON_SLAYER_II": {
+      "requires": [
+        "LEGENDS_QUEST",
+        "DREAM_MENTOR",
+        "A_TAIL_OF_TWO_CATS",
+        "ANIMAL_MAGNETISM",
+        "GHOSTS_AHOY",
+        "BONE_VOYAGE",
+        "CLIENT_OF_KOUREND"
+      ],
+      "levels": {
+        "MAGIC": 75,
+        "SMITHING": 70,
+        "MINING": 68,
+        "CRAFTING": 62,
+        "AGILITY": 60,
+        "THIEVING": 60,
+        "CONSTRUCTION": 50,
+        "HITPOINTS": 50
+      },
+      "checks": [
+        "Check that you have 200 quest points.",
+        "Review: Unlocked the Ancient Caverns during Barbarian Training"
+      ]
+    },
+    "DREAM_MENTOR": {
+      "requires": [
+        "LUNAR_DIPLOMACY",
+        "EADGARS_RUSE"
+      ],
+      "checks": [
+        "Combat level requirement: 85."
+      ]
+    },
+    "DRUIDIC_RITUAL": {},
+    "EADGARS_RUSE": {
+      "requires": [
+        "DRUIDIC_RITUAL",
+        "TROLL_STRONGHOLD"
+      ],
+      "levels": {
+        "HERBLORE": 31
+      }
+    },
+    "ENAKHRAS_LAMENT": {
+      "levels": {
+        "CRAFTING": 50,
+        "FIREMAKING": 45,
+        "PRAYER": 43,
+        "MAGIC": 39
+      }
+    },
+    "ENLIGHTENED_JOURNEY": {
+      "levels": {
+        "FIREMAKING": 20,
+        "FARMING": 30,
+        "CRAFTING": 36
+      },
+      "checks": [
+        "Check that you have 20 quest points."
+      ]
+    },
+    "THE_EYES_OF_GLOUPHRIE": {
+      "requires": [
+        "THE_GRAND_TREE"
+      ],
+      "levels": {
+        "CONSTRUCTION": 5,
+        "MAGIC": 46
+      }
+    },
+    "FAIRYTALE_I__GROWING_PAINS": {
+      "requires": [
+        "LOST_CITY",
+        "NATURE_SPIRIT"
+      ]
+    },
+    "FAIRYTALE_II__CURE_A_QUEEN": {
+      "requires": [
+        "FAIRYTALE_I__GROWING_PAINS"
+      ],
+      "levels": {
+        "THIEVING": 40,
+        "FARMING": 49,
+        "HERBLORE": 57
+      }
+    },
+    "FAMILY_CREST": {
+      "levels": {
+        "MINING": 40,
+        "SMITHING": 40,
+        "MAGIC": 59,
+        "CRAFTING": 40
+      }
+    },
+    "THE_FEUD": {
+      "levels": {
+        "THIEVING": 30
+      }
+    },
+    "FIGHT_ARENA": {},
+    "FISHING_CONTEST": {
+      "levels": {
+        "FISHING": 10
+      }
+    },
+    "BONE_VOYAGE": {
+      "requires": [
+        "THE_DIG_SITE"
+      ],
+      "checks": [
+        "Review: 100 Kudos"
+      ]
+    },
+    "THE_FREMENNIK_TRIALS": {
+      "levels": {
+        "FLETCHING": 25,
+        "WOODCUTTING": 40,
+        "CRAFTING": 40
+      }
+    },
+    "GARDEN_OF_TRANQUILLITY": {
+      "requires": [
+        "CREATURE_OF_FENKENSTRAIN"
+      ],
+      "levels": {
+        "FARMING": 25
+      }
+    },
+    "GERTRUDES_CAT": {},
+    "GHOSTS_AHOY": {
+      "requires": [
+        "PRIEST_IN_PERIL",
+        "THE_RESTLESS_GHOST"
+      ],
+      "levels": {
+        "AGILITY": 25,
+        "COOKING": 20
+      }
+    },
+    "THE_GOLEM": {
+      "levels": {
+        "CRAFTING": 20,
+        "THIEVING": 25
+      }
+    },
+    "THE_GRAND_TREE": {
+      "levels": {
+        "AGILITY": 25
+      }
+    },
+    "HAZEEL_CULT": {},
+    "HEROES_QUEST": {
+      "requires": [
+        "SHIELD_OF_ARRAV",
+        "LOST_CITY",
+        "MERLINS_CRYSTAL",
+        "DRAGON_SLAYER_I"
+      ],
+      "levels": {
+        "COOKING": 53,
+        "FISHING": 53,
+        "HERBLORE": 25,
+        "MINING": 50
+      },
+      "checks": [
+        "Check that you have 55 quest points."
+      ]
+    },
+    "HORROR_FROM_THE_DEEP": {
+      "requires": [
+        "ALFRED_GRIMHANDS_BARCRAWL"
+      ],
+      "levels": {
+        "AGILITY": 35
+      }
+    },
+    "ICTHLARINS_LITTLE_HELPER": {
+      "requires": [
+        "GERTRUDES_CAT"
+      ]
+    },
+    "IN_AID_OF_THE_MYREQUE": {
+      "requires": [
+        "IN_SEARCH_OF_THE_MYREQUE"
+      ],
+      "levels": {
+        "CRAFTING": 25,
+        "MINING": 15,
+        "MAGIC": 7
+      }
+    },
+    "IN_SEARCH_OF_THE_MYREQUE": {
+      "requires": [
+        "NATURE_SPIRIT"
+      ],
+      "levels": {
+        "AGILITY": 25
+      }
+    },
+    "JUNGLE_POTION": {
+      "requires": [
+        "DRUIDIC_RITUAL"
+      ],
+      "levels": {
+        "HERBLORE": 3
+      }
+    },
+    "LEGENDS_QUEST": {
+      "requires": [
+        "FAMILY_CREST",
+        "HEROES_QUEST",
+        "SHILO_VILLAGE",
+        "UNDERGROUND_PASS",
+        "WATERFALL_QUEST"
+      ],
+      "levels": {
+        "AGILITY": 50,
+        "CRAFTING": 50,
+        "HERBLORE": 45,
+        "MAGIC": 56,
+        "MINING": 52,
+        "PRAYER": 42,
+        "SMITHING": 50,
+        "STRENGTH": 50,
+        "THIEVING": 50,
+        "WOODCUTTING": 50
+      },
+      "checks": [
+        "Check that you have 107 quest points."
+      ]
+    },
+    "LOST_CITY": {
+      "levels": {
+        "CRAFTING": 31,
+        "WOODCUTTING": 36
+      }
+    },
+    "THE_LOST_TRIBE": {
+      "requires": [
+        "GOBLIN_DIPLOMACY",
+        "RUNE_MYSTERIES"
+      ],
+      "levels": {
+        "AGILITY": 13,
+        "THIEVING": 13,
+        "MINING": 17
+      }
+    },
+    "LUNAR_DIPLOMACY": {
+      "requires": [
+        "THE_FREMENNIK_TRIALS",
+        "LOST_CITY",
+        "RUNE_MYSTERIES",
+        "SHILO_VILLAGE"
+      ],
+      "levels": {
+        "HERBLORE": 5,
+        "CRAFTING": 61,
+        "DEFENCE": 40,
+        "FIREMAKING": 49,
+        "MAGIC": 65,
+        "MINING": 60,
+        "WOODCUTTING": 55
+      },
+      "checks": [
+        "Review: Access to the following altars:  Air, Earth, Fire, Water"
+      ]
+    },
+    "MAKING_FRIENDS_WITH_MY_ARM": {
+      "requires": [
+        "MY_ARMS_BIG_ADVENTURE",
+        "SWAN_SONG",
+        "COLD_WAR",
+        "ROMEO__JULIET"
+      ],
+      "levels": {
+        "FIREMAKING": 66,
+        "MINING": 72,
+        "CONSTRUCTION": 35,
+        "AGILITY": 68
+      }
+    },
+    "MAKING_HISTORY": {
+      "requires": [
+        "PRIEST_IN_PERIL"
+      ],
+      "start": [
+        "THE_RESTLESS_GHOST"
+      ]
+    },
+    "MERLINS_CRYSTAL": {},
+    "MONKEY_MADNESS_I": {
+      "requires": [
+        "THE_GRAND_TREE",
+        "TREE_GNOME_VILLAGE"
+      ]
+    },
+    "MONKEY_MADNESS_II": {
+      "requires": [
+        "ENLIGHTENED_JOURNEY",
+        "THE_EYES_OF_GLOUPHRIE",
+        "TROLL_STRONGHOLD",
+        "WATCHTOWER",
+        "RECIPE_FOR_DISASTER__KING_AWOWOGEI"
+      ],
+      "levels": {
+        "SLAYER": 69,
+        "CRAFTING": 70,
+        "HUNTER": 60,
+        "AGILITY": 55,
+        "THIEVING": 55,
+        "FIREMAKING": 60
+      },
+      "checks": [
+        "Review: Unlocked the Tree Gnome Stronghold balloon route"
+      ]
+    },
+    "MOURNINGS_END_PART_I": {
+      "requires": [
+        "ROVING_ELVES",
+        "BIG_CHOMPY_BIRD_HUNTING",
+        "SHEEP_HERDER"
+      ],
+      "levels": {
+        "RANGED": 60,
+        "THIEVING": 50
+      }
+    },
+    "MOURNINGS_END_PART_II": {
+      "requires": [
+        "MOURNINGS_END_PART_I"
+      ]
+    },
+    "MURDER_MYSTERY": {},
+    "MY_ARMS_BIG_ADVENTURE": {
+      "requires": [
+        "EADGARS_RUSE",
+        "THE_FEUD",
+        "JUNGLE_POTION"
+      ],
+      "levels": {
+        "WOODCUTTING": 10,
+        "FARMING": 29
+      },
+      "checks": [
+        "Review: At least 60% favor in the Tai Bwo Wannai Cleanup minigame"
+      ]
+    },
+    "NATURE_SPIRIT": {
+      "requires": [
+        "THE_RESTLESS_GHOST",
+        "PRIEST_IN_PERIL"
+      ]
+    },
+    "ONE_SMALL_FAVOUR": {
+      "requires": [
+        "RUNE_MYSTERIES",
+        "DRUIDIC_RITUAL",
+        "SHILO_VILLAGE"
+      ],
+      "levels": {
+        "AGILITY": 36,
+        "CRAFTING": 25,
+        "HERBLORE": 18,
+        "SMITHING": 30
+      }
+    },
+    "PLAGUE_CITY": {},
+    "PRIEST_IN_PERIL": {},
+    "THE_QUEEN_OF_THIEVES": {
+      "requires": [
+        "CLIENT_OF_KOUREND",
+        "X_MARKS_THE_SPOT"
+      ],
+      "levels": {
+        "THIEVING": 20
+      }
+    },
+    "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST": {
+      "requires": [
+        "COOKS_ASSISTANT"
+      ],
+      "levels": {
+        "COOKING": 10
+      }
+    },
+    "RECIPE_FOR_DISASTER__MOUNTAIN_DWARF": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "FISHING_CONTEST"
+      ]
+    },
+    "RECIPE_FOR_DISASTER__WARTFACE__BENTNOZE": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "GOBLIN_DIPLOMACY"
+      ]
+    },
+    "RECIPE_FOR_DISASTER__PIRATE_PETE": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST"
+      ],
+      "levels": {
+        "COOKING": 31
+      },
+      "checks": [
+        "Review fishbowl access on an Ironman: 42 Crafting or start Rum Deal."
+      ]
+    },
+    "RECIPE_FOR_DISASTER__LUMBRIDGE_GUIDE": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "BIG_CHOMPY_BIRD_HUNTING",
+        "BIOHAZARD",
+        "DEMON_SLAYER",
+        "MURDER_MYSTERY",
+        "NATURE_SPIRIT",
+        "WITCHS_HOUSE"
+      ],
+      "levels": {
+        "COOKING": 40
+      }
+    },
+    "RECIPE_FOR_DISASTER__EVIL_DAVE": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "GERTRUDES_CAT",
+        "SHADOW_OF_THE_STORM"
+      ]
+    },
+    "RECIPE_FOR_DISASTER__KING_AWOWOGEI": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "MONKEY_MADNESS_I"
+      ],
+      "levels": {
+        "AGILITY": 48,
+        "COOKING": 70
+      }
+    },
+    "RECIPE_FOR_DISASTER__SIR_AMIK_VARZE": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "FAMILY_CREST",
+        "HEROES_QUEST",
+        "SHILO_VILLAGE",
+        "UNDERGROUND_PASS",
+        "WATERFALL_QUEST"
+      ],
+      "checks": [
+        "Check that you have 107 quest points."
+      ],
+      "start": [
+        "LEGENDS_QUEST"
+      ]
+    },
+    "RECIPE_FOR_DISASTER__SKRACH_UGLOGWEE": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "BIG_CHOMPY_BIRD_HUNTING"
+      ],
+      "levels": {
+        "COOKING": 41,
+        "FIREMAKING": 20
+      }
+    },
+    "RECIPE_FOR_DISASTER__CULINAROMANCER": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+        "DESERT_TREASURE_I",
+        "HORROR_FROM_THE_DEEP",
+        "RECIPE_FOR_DISASTER__MOUNTAIN_DWARF",
+        "RECIPE_FOR_DISASTER__WARTFACE__BENTNOZE",
+        "RECIPE_FOR_DISASTER__PIRATE_PETE",
+        "RECIPE_FOR_DISASTER__LUMBRIDGE_GUIDE",
+        "RECIPE_FOR_DISASTER__EVIL_DAVE",
+        "RECIPE_FOR_DISASTER__KING_AWOWOGEI",
+        "RECIPE_FOR_DISASTER__SIR_AMIK_VARZE",
+        "RECIPE_FOR_DISASTER__SKRACH_UGLOGWEE"
+      ],
+      "checks": [
+        "Check that you have 175 quest points."
+      ]
+    },
+    "RECRUITMENT_DRIVE": {
+      "requires": [
+        "BLACK_KNIGHTS_FORTRESS",
+        "DRUIDIC_RITUAL"
+      ]
+    },
+    "REGICIDE": {
+      "requires": [
+        "UNDERGROUND_PASS"
+      ],
+      "levels": {
+        "CRAFTING": 10,
+        "AGILITY": 56
+      }
+    },
+    "ROVING_ELVES": {
+      "requires": [
+        "REGICIDE",
+        "WATERFALL_QUEST"
+      ],
+      "levels": {
+        "AGILITY": 56
+      }
+    },
+    "SHADOW_OF_THE_STORM": {
+      "requires": [
+        "THE_GOLEM",
+        "DEMON_SLAYER"
+      ],
+      "levels": {
+        "CRAFTING": 30
+      }
+    },
+    "SHEEP_HERDER": {},
+    "SHILO_VILLAGE": {
+      "requires": [
+        "JUNGLE_POTION"
+      ],
+      "levels": {
+        "CRAFTING": 20,
+        "AGILITY": 32
+      }
+    },
+    "SWAN_SONG": {
+      "requires": [
+        "ONE_SMALL_FAVOUR",
+        "GARDEN_OF_TRANQUILLITY"
+      ],
+      "levels": {
+        "MAGIC": 66,
+        "COOKING": 62,
+        "FISHING": 62,
+        "SMITHING": 45,
+        "CRAFTING": 40,
+        "FIREMAKING": 42
+      },
+      "checks": [
+        "Check that you have 100 quest points."
+      ]
+    },
+    "A_TAIL_OF_TWO_CATS": {
+      "requires": [
+        "ICTHLARINS_LITTLE_HELPER"
+      ]
+    },
+    "TALE_OF_THE_RIGHTEOUS": {
+      "requires": [
+        "X_MARKS_THE_SPOT",
+        "CLIENT_OF_KOUREND"
+      ],
+      "levels": {
+        "STRENGTH": 16,
+        "MINING": 10
+      }
+    },
+    "A_TASTE_OF_HOPE": {
+      "requires": [
+        "DARKNESS_OF_HALLOWVALE"
+      ],
+      "levels": {
+        "CRAFTING": 48,
+        "AGILITY": 45,
+        "ATTACK": 40,
+        "HERBLORE": 40,
+        "SLAYER": 38
+      }
+    },
+    "TEMPLE_OF_IKOV": {
+      "levels": {
+        "THIEVING": 42,
+        "RANGED": 40
+      }
+    },
+    "TEMPLE_OF_THE_EYE": {
+      "requires": [
+        "ENTER_THE_ABYSS"
+      ],
+      "levels": {
+        "RUNECRAFT": 10
+      }
+    },
+    "THE_TOURIST_TRAP": {
+      "levels": {
+        "FLETCHING": 10,
+        "SMITHING": 20
+      }
+    },
+    "TREE_GNOME_VILLAGE": {},
+    "TROLL_STRONGHOLD": {
+      "requires": [
+        "DEATH_PLATEAU"
+      ],
+      "levels": {
+        "AGILITY": 15
+      }
+    },
+    "UNDERGROUND_PASS": {
+      "requires": [
+        "BIOHAZARD"
+      ],
+      "levels": {
+        "RANGED": 25
+      }
+    },
+    "CLIENT_OF_KOUREND": {
+      "requires": [
+        "X_MARKS_THE_SPOT"
+      ]
+    },
+    "WANTED": {
+      "requires": [
+        "ENTER_THE_ABYSS",
+        "RECRUITMENT_DRIVE",
+        "THE_LOST_TRIBE",
+        "PRIEST_IN_PERIL"
+      ],
+      "checks": [
+        "Check that you have 32 quest points."
+      ]
+    },
+    "WATCHTOWER": {
+      "levels": {
+        "MAGIC": 15,
+        "THIEVING": 15,
+        "AGILITY": 25,
+        "HERBLORE": 14,
+        "MINING": 40
+      }
+    },
+    "WATERFALL_QUEST": {},
+    "WITCHS_HOUSE": {},
+    "THE_ASCENT_OF_ARCEUUS": {
+      "requires": [
+        "X_MARKS_THE_SPOT",
+        "CLIENT_OF_KOUREND"
+      ],
+      "levels": {
+        "HUNTER": 12
+      }
+    },
+    "THE_FORSAKEN_TOWER": {
+      "requires": [
+        "X_MARKS_THE_SPOT",
+        "CLIENT_OF_KOUREND"
+      ]
+    },
+    "SONG_OF_THE_ELVES": {
+      "requires": [
+        "MOURNINGS_END_PART_II",
+        "MAKING_HISTORY"
+      ],
+      "levels": {
+        "AGILITY": 70,
+        "CONSTRUCTION": 70,
+        "FARMING": 70,
+        "HERBLORE": 70,
+        "HUNTER": 70,
+        "MINING": 70,
+        "SMITHING": 70,
+        "WOODCUTTING": 70
+      }
+    },
+    "SINS_OF_THE_FATHER": {
+      "requires": [
+        "VAMPYRE_SLAYER",
+        "A_TASTE_OF_HOPE"
+      ],
+      "levels": {
+        "WOODCUTTING": 62,
+        "FLETCHING": 60,
+        "CRAFTING": 56,
+        "AGILITY": 52,
+        "ATTACK": 50,
+        "SLAYER": 50,
+        "MAGIC": 49
+      }
+    },
+    "A_KINGDOM_DIVIDED": {
+      "requires": [
+        "X_MARKS_THE_SPOT",
+        "THE_QUEEN_OF_THIEVES",
+        "THE_DEPTHS_OF_DESPAIR",
+        "THE_ASCENT_OF_ARCEUUS",
+        "THE_FORSAKEN_TOWER",
+        "TALE_OF_THE_RIGHTEOUS"
+      ],
+      "levels": {
+        "AGILITY": 54,
+        "THIEVING": 52,
+        "WOODCUTTING": 52,
+        "HERBLORE": 50,
+        "MINING": 42,
+        "CRAFTING": 38,
+        "MAGIC": 35
+      },
+      "checks": [
+        "Use the standard spellbook."
+      ]
+    },
+    "THE_GARDEN_OF_DEATH": {
+      "levels": {
+        "FARMING": 20
+      }
+    },
+    "SECRETS_OF_THE_NORTH": {
+      "requires": [
+        "MAKING_FRIENDS_WITH_MY_ARM",
+        "THE_GENERALS_SHADOW",
+        "DEVIOUS_MINDS",
+        "HAZEEL_CULT"
+      ],
+      "levels": {
+        "AGILITY": 69,
+        "THIEVING": 64,
+        "HUNTER": 56
+      }
+    },
+    "CHILDREN_OF_THE_SUN": {},
+    "PERILOUS_MOONS": {
+      "requires": [
+        "TWILIGHTS_PROMISE"
+      ],
+      "levels": {
+        "SLAYER": 48,
+        "HUNTER": 20,
+        "FISHING": 20,
+        "RUNECRAFT": 20,
+        "CONSTRUCTION": 10
+      }
+    },
+    "TWILIGHTS_PROMISE": {
+      "requires": [
+        "CHILDREN_OF_THE_SUN"
+      ]
+    },
+    "ENTER_THE_ABYSS": {
+      "requires": [
+        "RUNE_MYSTERIES"
+      ]
+    },
+    "ALFRED_GRIMHANDS_BARCRAWL": {},
+    "CURSE_OF_THE_EMPTY_LORD": {
+      "start": [
+        "DESERT_TREASURE_I",
+        "THE_RESTLESS_GHOST"
+      ]
+    },
+    "THE_GENERALS_SHADOW": {
+      "requires": [
+        "CURSE_OF_THE_EMPTY_LORD",
+        "FIGHT_ARENA"
+      ]
+    },
+    "HIS_FAITHFUL_SERVANTS": {
+      "requires": [
+        "PRIEST_IN_PERIL"
+      ]
+    },
+    "RECIPE_FOR_DISASTER": {
+      "requires": [
+        "RECIPE_FOR_DISASTER__CULINAROMANCER"
+      ]
+    }
+  }
+}

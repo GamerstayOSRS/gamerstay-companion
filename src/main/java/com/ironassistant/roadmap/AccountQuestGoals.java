@@ -6,7 +6,11 @@ import com.ironassistant.tasks.TaskMethod;
 import com.ironassistant.tasks.TaskPriority;
 import com.ironassistant.tasks.TaskRecommendation;
 import java.util.ArrayList;
-import java.util.Arrays;
+import com.google.gson.JsonObject;
+import com.ironassistant.Catalog;
+import net.runelite.api.Skill;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,57 +19,73 @@ import java.util.Map;
 import net.runelite.api.Experience;
 import net.runelite.api.Quest;
 
-/** Finds the next unfinished prerequisite for useful unlocks, using the same data as Quest Roadmap. */
+/** The catalogue contains facts only; never attach player state to its shared nodes. */
 public final class AccountQuestGoals
 {
     private AccountQuestGoals() { }
-    private static final String[][] GOALS = {
-        {"DRUIDIC_RITUAL", "Unlock Herblore so you can make your own potions."},
-        {"ANIMAL_MAGNETISM", "Unlock Ava's devices for ammunition recovery."},
-        {"BONE_VOYAGE", "Open Fossil Island, including birdhouse and hardwood-tree training."},
-        {"FAIRYTALE_I__GROWING_PAINS", "Progress toward magic secateurs and the start of Fairytale II for fairy-ring access."},
-        {"FAIRYTALE_II__CURE_A_QUEEN", "Complete the next fairy quest and a prerequisite for later quests. Fairy rings can be unlocked partway through, before its full skill requirements."},
-        {"RECIPE_FOR_DISASTER", "Progress toward purchasing Barrows gloves from the Culinaromancer's Chest."},
-        {"DESERT_TREASURE_I", "Unlock Ancient Magicks for more combat spell options."},
-        {"LUNAR_DIPLOMACY", "Unlock the Lunar spellbook and its utility spells; each spell has its own level requirement."},
-        {"DREAM_MENTOR", "Expand Lunar spell options, including Superglass Make at the required Magic level."},
-        {"PERILOUS_MOONS", "Open repeatable Moons of Peril encounters for combat practice and equipment."},
-        {"A_KINGDOM_DIVIDED", "Unlock additional Arceuus spells, including thralls at their required Magic levels."},
-        {"SINS_OF_THE_FATHER", "Open Darkmeyer and its high-level training options."},
-        {"SONG_OF_THE_ELVES", "Open Prifddinas, the Gauntlet and more training options."},
-        {"BENEATH_CURSED_SANDS", "Unlock access to Tombs of Amascut; prepare gear and learn mechanics before raiding."},
-        {"DRAGON_SLAYER_II", "Progress toward Vorkath and Ava's assembler; the assembler requires further Vorkath kills."},
-        {"MONKEY_MADNESS_II", "Open post-quest demonic gorillas and their zenyte drop table."},
-        {"DESERT_TREASURE_II__THE_FALLEN_EMPIRE", "Open the repeatable Desert Treasure II bosses for later gear progression."}
-    };
+    private static final Map<String, String> GOALS = new LinkedHashMap<>();
+    private static final Map<String, Node> NODES = new LinkedHashMap<>();
+
+    private static final class Node
+    {
+        final String id, name;
+        final List<String> dependencies, checks;
+        final Map<String, Integer> levels = new LinkedHashMap<>();
+
+        Node(String id, JsonObject row)
+        {
+            this.id = id;
+            name = Quest.valueOf(id).getName();
+            dependencies = Catalog.strings(row, "requires");
+            checks = new ArrayList<>(Catalog.strings(row, "checks"));
+            for (String start : Catalog.strings(row, "start"))
+                checks.add("Start " + Quest.valueOf(start).getName() + " first.");
+            if (row.has("levels")) row.getAsJsonObject("levels").entrySet().forEach(e ->
+                levels.put(Skill.valueOf(e.getKey()).getName(), e.getValue().getAsInt()));
+        }
+    }
+
+    static
+    {
+        JsonObject data = Catalog.read("roadmap/goals.json");
+        data.getAsJsonObject("goals").entrySet().forEach(e -> GOALS.put(e.getKey(), e.getValue().getAsString()));
+        data.getAsJsonObject("quests").entrySet().forEach(e -> NODES.put(e.getKey(), new Node(e.getKey(), e.getValue().getAsJsonObject())));
+    }
+
+    // Visit unfinished prerequisites in catalogue order. A missing state cannot unlock a child.
+    private static void collect(Node node, Set<String> done, Set<String> known, Set<Node> seen, List<Node> ready)
+    {
+        if (node == null || done.contains(node.name) || !seen.add(node)) return;
+        boolean met = true;
+        for (String id : node.dependencies)
+        {
+            Node parent = NODES.get(id);
+            if (parent == null || !done.contains(parent.name))
+            {
+                met = false;
+                collect(parent, done, known, seen, ready);
+            }
+        }
+        if (met && known.contains(node.name)) ready.add(node);
+    }
 
     public static List<TaskRecommendation> recommend(AccountSnapshot account)
     {
         Map<String, TaskRecommendation> result = new LinkedHashMap<>();
         if (account == null || account.quests == null || account.skills == null) return new ArrayList<>();
-        Map<String, Roadmap.Node> nodes = RoadmapCatalog.nodes();
-        for (Roadmap.Node n : nodes.values())
+        Set<String> done = names(account.quests.finished);
+        Set<String> started = names(account.quests.inProgress);
+        Set<String> known = names(account.quests.notStarted);
+        known.addAll(started);
+        for (Map.Entry<String, String> goal : GOALS.entrySet())
         {
-            n.name = Quest.valueOf(n.id).getName();
-            n.complete = contains(account.quests.finished, n.name);
-            n.started = contains(account.quests.inProgress, n.name);
-            n.known = n.complete || n.started || contains(account.quests.notStarted, n.name);
-        }
-        for (String[] goal : GOALS)
-        {
-            Roadmap.Node target = nodes.get(goal[0]);
-            if (target == null || !target.known || target.complete) continue;
-            Roadmap.Plan plan = RoadmapPlanner.build(Arrays.asList(goal[0]), nodes, account);
-            List<Roadmap.Node> frontier = new ArrayList<>();
-            for (Roadmap.Step step : plan.steps)
-            {
-                Roadmap.Node n = step.quest;
-                if (n.known && n.dependencies.stream().allMatch(id -> nodes.containsKey(id) && nodes.get(id).complete)) frontier.add(n);
-            }
-            frontier.sort(Comparator.comparing((Roadmap.Node n) -> !n.started)
-                .thenComparingLong(n -> trainingXp(n, account)));
-            if (frontier.isEmpty()) continue;
-            Roadmap.Node next = frontier.get(0);
+            Node target = NODES.get(goal.getKey());
+            if (target == null || !known.contains(target.name) || done.contains(target.name)) continue;
+            List<Node> frontier = new ArrayList<>();
+            collect(target, done, known, new HashSet<>(), frontier);
+            Node next = frontier.stream().min(Comparator.comparing((Node n) -> !started.contains(n.name))
+                .thenComparingLong(n -> trainingXp(n, account))).orElse(null);
+            if (next == null) continue;
             String skill = null;
             int required = 0, current = 0;
             long smallest = Long.MAX_VALUE;
@@ -79,38 +99,34 @@ public final class AccountQuestGoals
             boolean training = skill != null;
             String id = training ? "account_quest_skill_" + key(skill) + "_" + required : "account_quest_" + next.id;
             // Retain the three previously published generic quest IDs for existing Session bookmarks.
-            if (target.started)
+            if (started.contains(target.name))
             {
-                if (goal[0].equals("RECIPE_FOR_DISASTER")) id = "quest_rfd";
-                else if (goal[0].equals("PERILOUS_MOONS")) id = "quest_perilous_moons";
-                else if (goal[0].equals("FAIRYTALE_II__CURE_A_QUEEN")) id = "quest_fairytale_2";
+                if (goal.getKey().equals("RECIPE_FOR_DISASTER")) id = "quest_rfd";
+                else if (goal.getKey().equals("PERILOUS_MOONS")) id = "quest_perilous_moons";
+                else if (goal.getKey().equals("FAIRYTALE_II__CURE_A_QUEEN")) id = "quest_fairytale_2";
             }
             if (result.containsKey(id)) continue;
-            String url = "https://oldschool.runescape.wiki/w/" + target.name.replace(' ', '_');
+            String url = "https://oldschool.runescape.wiki/w/" + next.name.replace(' ', '_');
             List<String> checks = new ArrayList<>(next.checks);
-            if (next.questPoints > 0) checks.add("Check " + next.questPoints + " quest points in the live roadmap.");
-            if (next.combatLevel > 0) checks.add("Combat level requirement: " + next.combatLevel + ".");
-            if (!next.startedQuests.isEmpty()) checks.add("The roadmap also checks partial quest starts.");
-            if (next.spellbook != null) checks.add("Check the required spellbook in the roadmap.");
-            checks.add("Review remaining skills, items, combat and access in the roadmap and quest guide before starting.");
-            String title = training ? skill + " " + required + " for " + next.name : (next.started ? "Continue " : "Work toward ") + next.name;
+            checks.add("Review remaining skills, items, combat and access in the quest guide before starting.");
+            String title = training ? skill + " " + required + " for " + next.name : (started.contains(next.name) ? "Continue " : "Work toward ") + next.name;
             TaskRecommendation.Builder task = TaskRecommendation.builder(id, title, training ? TaskCategory.SKILLING : TaskCategory.QUESTING)
                 .summary(training ? skill + " " + current + " → " + required + ". Clear this skill requirement for " + next.name + "."
-                    : next == target ? (next.started ? "Already started. Check your next step in the roadmap."
-                        : "Quest prerequisites met. Check the roadmap for other requirements.")
-                    : "Complete this step toward " + target.name + ". Check the roadmap for remaining requirements.")
-                .whyNow(next.started ? "You have already started " + next.name + "."
+                    : next == target ? (started.contains(next.name) ? "Already started. Check your next step in the quest guide."
+                        : "Quest prerequisites met. Check the quest guide for other requirements.")
+                    : "Complete this step toward " + target.name + ". Check the quest guide for remaining requirements.")
+                .whyNow(started.contains(next.name) ? "You have already started " + next.name + "."
                     : "The recorded quest prerequisites for " + next.name + " are complete; this step moves you toward " + target.name + ".")
-                .payoff(goal[1]).wiki(url).questGoal(goal[0]).today(true)
+                .payoff(goal.getValue()).wiki(url).questGoal(goal.getKey())
                 .priority(training ? TaskPriority.MEDIUM : TaskPriority.HIGH)
                 .method(TaskMethod.builder("roadmap", "Next step toward " + target.name)
-                    .summary(goal[1]).wiki(url).steps(checks.toArray(new String[0])).build());
+                    .summary(goal.getValue()).wiki(url).steps(checks.toArray(new String[0])).build());
             if (training) task.progress(key(skill), current, required);
             result.put(id, task.build());
         }
         return new ArrayList<>(result.values());
     }
-    private static long trainingXp(Roadmap.Node node, AccountSnapshot a)
+    private static long trainingXp(Node node, AccountSnapshot a)
     {
         long total = 0;
         for (Map.Entry<String, Integer> requirement : node.levels.entrySet())
@@ -121,6 +137,6 @@ public final class AccountQuestGoals
         }
         return total;
     }
-    private static boolean contains(List<String> list, String name) { return list != null && list.contains(name); }
+    private static Set<String> names(List<String> list) { return list == null ? new HashSet<>() : new HashSet<>(list); }
     private static String key(String name) { return name.toLowerCase(Locale.ROOT).replace(' ', '_'); }
 }

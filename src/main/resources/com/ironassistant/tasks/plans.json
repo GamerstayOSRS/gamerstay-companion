@@ -1,0 +1,684 @@
+{
+  "farming_45": {
+    "id": "farming_45",
+    "title": "Reach 45 Farming",
+    "whyNow": "Farming Contracts turn Farming into a steady Ironman seed supply, which directly feeds Herblore and future PvM supplies.",
+    "payoff": "Unlocks the Farming Guild's first tier and Farming Contracts at 45.",
+    "wikiUrl": "Farming_training",
+    "category": "SKILLING",
+    "priority": "HIGH",
+    "itemMatchers": [
+      "watering can",
+      "seed dibber",
+      "spade",
+      "willow seed",
+      "willow sapling",
+      "curry tree seed",
+      "teak seed"
+    ],
+    "itemHints": [
+      "Farming tools",
+      "Tree / fruit-tree seeds"
+    ],
+    "methods": [
+      {
+        "id": "trees",
+        "title": "Tree runs - easiest / passive",
+        "summary": "Plant trees, leave them to grow, then come back later for a large Farming XP drop. This is the lowest-effort way to finish 45 if you are not in a hurry.",
+        "goodFor": "Best if you want to keep questing, Slayer or Sailing while Farming trains in the background.",
+        "wikiUrl": "Tree_patch",
+        "steps": [
+          "Turn usable tree seeds into saplings with a filled plant pot and watering can.",
+          "Take a spade plus your saplings to tree / fruit-tree patches you have access to.",
+          "Rake the patch if needed, plant the sapling, and optionally pay the nearby gardener for protection.",
+          "Return after the tree is fully grown and use Check-health for the large XP drop.",
+          "Repeat until 45 Farming, then go to the Farming Guild and start contracts."
+        ],
+        "itemMatchers": [
+          "spade",
+          "rake",
+          "watering can",
+          "willow seed",
+          "willow sapling",
+          "curry tree seed",
+          "orange tree seed",
+          "filled plant pot"
+        ],
+        "itemHints": [
+          "Spade + rake",
+          "Tree / fruit-tree saplings",
+          "Coins or protection payment if desired"
+        ]
+      },
+      {
+        "id": "tithe",
+        "title": "Tithe Farm - fastest active option",
+        "summary": "A repeatable Farming minigame where you plant and repeatedly water fruit before it dies. It trades attention for fast, immediate XP.",
+        "goodFor": "Best if you want 45 Farming right now instead of waiting for trees.",
+        "wikiUrl": "Tithe_Farm",
+        "destination": {
+          "x": 1806,
+          "y": 3501,
+          "plane": 0
+        },
+        "destinationLabel": "Tithe Farm",
+        "steps": [
+          "Bring a spade, seed dibber and several filled watering cans.",
+          "Take the seed tier available at your Farming level inside Tithe Farm.",
+          "For your first rounds, plant a small group instead of trying the maximum number of plants.",
+          "Plant + water each plant, loop back for every growth watering, then harvest when fully grown.",
+          "Deposit the fruit and repeat until you reach 45 Farming."
+        ],
+        "itemMatchers": [
+          "watering can",
+          "seed dibber",
+          "spade"
+        ],
+        "itemHints": [
+          "8-10 watering cans",
+          "Seed dibber",
+          "Spade"
+        ]
+      },
+      {
+        "id": "hardwood",
+        "title": "Hardwood tree - very passive",
+        "summary": "Plant your teak seed in a Fossil Island hardwood patch and collect a large Farming XP drop after it grows.",
+        "goodFor": "Best as background progress. It is not the choice if you need 45 immediately.",
+        "wikiUrl": "Hardwood_tree_patch",
+        "steps": [
+          "Bring your teak seed/sapling, spade and basic farming tools to Fossil Island.",
+          "Plant it in an available hardwood patch.",
+          "Leave it growing while you do other content.",
+          "Return when grown and Check-health for the Farming XP."
+        ],
+        "itemMatchers": [
+          "teak seed",
+          "teak sapling",
+          "spade",
+          "rake"
+        ],
+        "itemHints": [
+          "Teak seed / sapling",
+          "Spade + rake"
+        ]
+      }
+    ]
+  },
+  "slayer_58": {
+    "id": "slayer_58",
+    "title": "Push Slayer to 58",
+    "summary": "Complete assignments until 58 Slayer.",
+    "whyNow": "58 unlocks Cave Horrors and black mask progression.",
+    "wikiUrl": "Slayer_training",
+    "category": "SKILLING",
+    "priority": "HIGH",
+    "itemMatchers": [
+      "dragon scimitar",
+      "dragon defender",
+      "helm of neitiznot",
+      "prayer potion",
+      "moonlight moth mix",
+      "combat potion",
+      "super attack",
+      "super strength"
+    ],
+    "itemHints": [
+      "Main combat setup",
+      "Food / prayer",
+      "Task-specific Slayer gear"
+    ],
+    "methods": [
+      {
+        "id": "accessible_master",
+        "title": "Continue Slayer",
+        "summary": "Use your current assignment or a master you can access. Cave horrors also require Cabin Fever to reach Mos Le'Harmless.",
+        "wikiUrl": "Slayer_master"
+      },
+      {
+        "id": "nieve",
+        "title": "Nieve tasks - recommended",
+        "summary": "Nieve requires 85 combat. If you are below that, use an accessible Slayer master.",
+        "wikiUrl": "Nieve",
+        "destination": {
+          "x": 2432,
+          "y": 3423,
+          "plane": 0
+        },
+        "destinationLabel": "Nieve at the Tree Gnome Stronghold",
+        "itemMatchers": [
+          "dragon scimitar",
+          "dragon defender",
+          "helm of neitiznot",
+          "prayer potion",
+          "moonlight moth mix",
+          "combat potion",
+          "super attack",
+          "super strength"
+        ],
+        "itemHints": [
+          "Your normal combat setup",
+          "Food",
+          "Prayer / restoration"
+        ]
+      },
+      {
+        "id": "konar",
+        "title": "Konar tasks - location-specific alternative",
+        "summary": "Konar requires 75 combat and assigns specific locations; use only when you meet that requirement.",
+        "wikiUrl": "Konar_quo_Maten",
+        "itemMatchers": [
+          "dragon scimitar",
+          "dragon defender",
+          "prayer potion",
+          "food"
+        ],
+        "itemHints": [
+          "Combat setup",
+          "Task-specific Slayer item"
+        ]
+      }
+    ]
+  },
+  "ranged_70": {
+    "id": "ranged_70",
+    "title": "Train Ranged toward 70",
+    "whyNow": "Ranged becomes increasingly important for bosses and mixed-style PvM. You can train it at the same time as Slayer instead of doing a separate grind.",
+    "payoff": "A more balanced combat account and easier access to future PvM progression.",
+    "wikiUrl": "Ranged_training",
+    "category": "SKILLING",
+    "priority": "HIGH",
+    "itemMatchers": [
+      "bone shortbow",
+      "dorgeshuun crossbow",
+      "bone bolts",
+      "prayer potion",
+      "monkfish"
+    ],
+    "itemHints": [
+      "Ranged weapon + ammo",
+      "Food / prayer"
+    ],
+    "methods": [
+      {
+        "id": "scurrius",
+        "title": "Scurrius - active / fast combat practice",
+        "summary": "Fight Scurrius in the Varrock Sewers using Ranged. It is an approachable boss and a good place to actively train combat while learning movement and prayer.",
+        "goodFor": "Best if you want to actively play and train Ranged rather than AFK.",
+        "wikiUrl": "Scurrius",
+        "destination": {
+          "x": 3237,
+          "y": 3458,
+          "plane": 0
+        },
+        "destinationLabel": "Varrock Sewers manhole for Scurrius",
+        "steps": [
+          "Bank first and bring your ranged weapon, ammo, food and a small amount of prayer/restoration.",
+          "Travel to the Varrock Sewers and enter the Scurrius area.",
+          "Use your rat-bone ranged weapon if you already own one; otherwise use your best sensible ranged setup.",
+          "Kill Scurrius repeatedly while watching your food/prayer supply.",
+          "Stop whenever you want and continue the remaining Ranged XP through Slayer."
+        ],
+        "itemMatchers": [
+          "bone shortbow",
+          "dorgeshuun crossbow",
+          "bone bolts",
+          "prayer potion",
+          "moonlight moth mix",
+          "monkfish",
+          "shark"
+        ],
+        "itemHints": [
+          "Ranged weapon + ammo",
+          "Food",
+          "Prayer / restoration"
+        ]
+      },
+      {
+        "id": "ranged_slayer",
+        "title": "Range suitable Slayer tasks - efficient overlap",
+        "summary": "Use Ranged on Slayer assignments where the monster can be ranged comfortably. You gain Ranged and Slayer XP from the same session.",
+        "goodFor": "Best overall account efficiency if you are already pushing 58 Slayer.",
+        "wikiUrl": "Slayer_training",
+        "destination": {
+          "x": 2432,
+          "y": 3423,
+          "plane": 0
+        },
+        "destinationLabel": "Nieve at the Tree Gnome Stronghold",
+        "steps": [
+          "Get an assignment from Nieve.",
+          "If the assigned monster is practical to range, equip your ranged setup instead of melee.",
+          "Complete the assignment normally.",
+          "Use melee on awkward tasks rather than forcing Ranged everywhere."
+        ],
+        "itemMatchers": [
+          "dorgeshuun crossbow",
+          "bone bolts",
+          "ranged",
+          "food",
+          "prayer potion"
+        ],
+        "itemHints": [
+          "Ranged weapon + ammo",
+          "Task supplies"
+        ]
+      },
+      {
+        "id": "crabs",
+        "title": "Crabs - low attention",
+        "summary": "Use an aggressive crab training area when you want very low-attention Ranged XP and do not care about Slayer progress.",
+        "goodFor": "Best while watching something else. Worse account progression than training Ranged through Slayer.",
+        "wikiUrl": "Ammonite_Crab",
+        "steps": [
+          "Bring inexpensive ammunition and food if needed.",
+          "Find an open crab spot and let the crabs attack you while you range them.",
+          "Reset aggression when the crabs stop attacking automatically.",
+          "Use this only as a chill alternative; return to Slayer when you want better account progress."
+        ],
+        "itemMatchers": [
+          "dorgeshuun crossbow",
+          "bone bolts",
+          "ranged"
+        ],
+        "itemHints": [
+          "Cheap ranged weapon + ammo"
+        ]
+      }
+    ]
+  },
+  "pvm_moons": {
+    "id": "pvm_moons",
+    "title": "Practise Moons of Peril",
+    "summary": "You have completed Perilous Moons. Try a short repeat trip and review your defensive melee setup.",
+    "whyNow": "This account has access to the encounters after the quest.",
+    "payoff": "Practise repeatable boss mechanics with a chance at useful melee, ranged and magic equipment.",
+    "wikiUrl": "Moons_of_Peril",
+    "category": "PVM",
+    "priority": "MEDIUM",
+    "methods": [
+      {
+        "id": "practice",
+        "title": "One practice trip",
+        "summary": "Review boss mechanics and defensive gear first; level checks alone do not guarantee a comfortable trip.",
+        "wikiUrl": "Moons_of_Peril/Strategies"
+      }
+    ]
+  },
+  "pvm_scurrius": {
+    "id": "pvm_scurrius",
+    "title": "Scurrius training session",
+    "whyNow": "Combat practice here also advances your Ranged or Slayer training goals.",
+    "payoff": "Combat XP, boss practice and a low-pressure way to build PvM confidence.",
+    "wikiUrl": "Scurrius",
+    "category": "PVM",
+    "priority": "MEDIUM",
+    "itemMatchers": [
+      "bone shortbow",
+      "bone staff",
+      "bone mace",
+      "prayer potion",
+      "monkfish",
+      "shark"
+    ],
+    "itemHints": [
+      "Rat-bone weapon if owned",
+      "Food / prayer"
+    ],
+    "methods": [
+      {
+        "id": "ranged",
+        "title": "Ranged Scurrius",
+        "summary": "Use Scurrius as an active Ranged-training boss. This is the most directly useful version for your current stat spread.",
+        "goodFor": "Active combat practice plus Ranged XP.",
+        "wikiUrl": "Scurrius/Strategies",
+        "destination": {
+          "x": 3237,
+          "y": 3458,
+          "plane": 0
+        },
+        "destinationLabel": "Varrock Sewers manhole for Scurrius",
+        "steps": [
+          "Bring ranged gear, ammunition, food and a little prayer/restoration.",
+          "Enter the Scurrius area in Varrock Sewers.",
+          "Fight one kill at a time until the mechanics feel automatic.",
+          "Bank when supplies get low instead of trying to force long trips."
+        ],
+        "itemMatchers": [
+          "bone shortbow",
+          "dorgeshuun crossbow",
+          "bone bolts",
+          "prayer potion",
+          "monkfish",
+          "shark"
+        ],
+        "itemHints": [
+          "Ranged setup",
+          "Food / prayer"
+        ]
+      },
+      {
+        "id": "melee",
+        "title": "Melee Scurrius",
+        "summary": "Use your dragon scimitar + defender style setup if you would rather practice the boss with melee.",
+        "goodFor": "Good if you care more about learning the encounter than fixing Ranged right now.",
+        "wikiUrl": "Scurrius/Strategies",
+        "destination": {
+          "x": 3237,
+          "y": 3458,
+          "plane": 0
+        },
+        "destinationLabel": "Varrock Sewers manhole for Scurrius",
+        "steps": [
+          "Bring your melee setup, food and a little prayer/restoration.",
+          "Enter the Scurrius area and focus on clean mechanics rather than maximum trip length.",
+          "Use the rat-bone melee weapon if you have obtained one."
+        ],
+        "itemMatchers": [
+          "bone mace",
+          "dragon scimitar",
+          "dragon defender",
+          "prayer potion",
+          "monkfish",
+          "shark"
+        ],
+        "itemHints": [
+          "Melee setup",
+          "Food / prayer"
+        ]
+      }
+    ]
+  },
+  "construction_50": {
+    "id": "construction_50",
+    "title": "Reach 50 Construction",
+    "whyNow": "Construction gradually turns your house into a transport and restoration hub. 50 is a useful near-term breakpoint without committing to a huge grind.",
+    "payoff": "More useful POH rooms/furniture and a better base for later teleport/restoration upgrades.",
+    "wikiUrl": "Construction_training",
+    "category": "SKILLING",
+    "priority": "MEDIUM",
+    "itemMatchers": [
+      "oak plank",
+      "plank",
+      "sawmill coupon",
+      "hammer",
+      "saw"
+    ],
+    "itemHints": [
+      "Oak planks",
+      "Hammer + saw"
+    ],
+    "methods": [
+      {
+        "id": "oak_larders",
+        "title": "Oak larders - simple XP",
+        "summary": "Build and remove oak larders repeatedly in your POH using oak planks. It is simple, fast and resource-heavy.",
+        "goodFor": "Best if you already have enough oak planks and want the level quickly.",
+        "wikiUrl": "Construction_training",
+        "steps": [
+          "Bring a hammer, saw and oak planks to your Player-owned House.",
+          "Enter building mode and use a kitchen larder hotspot.",
+          "Build an oak larder, remove it, then repeat.",
+          "Stop at 50 Construction unless a higher POH unlock is your immediate goal."
+        ],
+        "itemMatchers": [
+          "oak plank",
+          "hammer",
+          "saw"
+        ],
+        "itemHints": [
+          "Oak planks",
+          "Hammer + saw"
+        ]
+      },
+      {
+        "id": "mahogany_homes",
+        "title": "Mahogany Homes - better plank value",
+        "summary": "Complete construction contracts around Gielinor instead of repeatedly building furniture in your house. It is slower but stretches supplies further.",
+        "goodFor": "Best for an Ironman who values plank efficiency over maximum XP per hour.",
+        "wikiUrl": "Mahogany_Homes",
+        "steps": [
+          "Bring a hammer, saw and the plank tier you plan to use.",
+          "Get a contract from a Mahogany Homes office.",
+          "Travel to the assigned house and repair/build every marked hotspot.",
+          "Speak to the homeowner when finished, then take another contract."
+        ],
+        "itemMatchers": [
+          "oak plank",
+          "plank",
+          "hammer",
+          "saw",
+          "steel bar"
+        ],
+        "itemHints": [
+          "Planks",
+          "Hammer + saw",
+          "Steel bars for some repairs"
+        ]
+      }
+    ]
+  },
+  "sailing_40": {
+    "id": "sailing_40",
+    "title": "Reach 40 Sailing",
+    "summary": "Finish the short early Sailing milestone, then park the skill while higher-impact account unlocks catch up.",
+    "whyNow": "You are already partway through the early Sailing bracket, so 40 is a clean stopping point instead of leaving the grind half-finished.",
+    "payoff": "A few more early Sailing unlocks without turning Sailing into your main grind.",
+    "wikiUrl": "Sailing_training",
+    "category": "SKILLING",
+    "priority": "MEDIUM",
+    "itemMatchers": [
+      "captain's log",
+      "bailing bucket",
+      "fishy salvage"
+    ],
+    "itemHints": [
+      "Sailing tools / salvage"
+    ],
+    "methods": [
+      {
+        "id": "trials",
+        "title": "Sailing trials - active",
+        "summary": "Use the early Sailing trial content for faster, more active XP when you are paying attention.",
+        "goodFor": "Best when you want to push 40 as quickly as practical.",
+        "wikiUrl": "Sailing_training",
+        "steps": [
+          "Open the Sailing training Wiki page and use the highest early trial available at your level.",
+          "Keep your boat repaired/upgraded enough for the activity.",
+          "Repeat the trial until you get bored or reach your next unlock.",
+          "At 40, stop unless Sailing is what you specifically want to play."
+        ],
+        "itemMatchers": [
+          "captain's log",
+          "bailing bucket"
+        ],
+        "itemHints": [
+          "Captain's log",
+          "Basic ship tools"
+        ]
+      },
+      {
+        "id": "salvage",
+        "title": "Shipwreck salvaging - chill",
+        "summary": "Salvage shipwrecks for lower-attention Sailing XP and useful loot, then sort the salvage when appropriate.",
+        "goodFor": "Best when you want Sailing progress without concentrating on a trial route.",
+        "wikiUrl": "Sailing_training",
+        "steps": [
+          "Use the best salvage tier currently unlocked by your Sailing level.",
+          "Sail between nearby wrecks and collect salvage.",
+          "Sort/deposit the salvage as the activity requires.",
+          "Switch back to trials whenever you want faster active XP."
+        ],
+        "itemMatchers": [
+          "fishy salvage",
+          "bailing bucket",
+          "captain's log"
+        ],
+        "itemHints": [
+          "Salvage",
+          "Basic ship tools"
+        ]
+      }
+    ]
+  },
+  "prayer_70": {
+    "id": "prayer_70",
+    "title": "Build toward 70 Prayer",
+    "whyNow": "Piety improves melee accuracy, damage and defence once you meet its other requirements.",
+    "payoff": "70 Prayer is part of unlocking Piety after the relevant quest requirement.",
+    "wikiUrl": "Prayer_training",
+    "category": "SKILLING",
+    "priority": "MEDIUM",
+    "itemMatchers": [
+      "blessed bone shards",
+      "dragon bones",
+      "sun-kissed bones",
+      "ourg bones",
+      "big bones",
+      "ensouled"
+    ],
+    "itemHints": [
+      "Banked bones / shards"
+    ],
+    "methods": [
+      {
+        "id": "shards",
+        "title": "Use blessed bone shards",
+        "summary": "Collect blessed bone shards and offer them in Varlamore for Prayer XP.",
+        "goodFor": "A way to use shards gathered while training other skills.",
+        "wikiUrl": "Blessed_bone_shards",
+        "steps": [
+          "Withdraw a manageable amount of blessed bone shards and the required offering supplies for the Libation Bowl method.",
+          "Travel to the offering area described on the Wiki page.",
+          "Offer shards in batches rather than carrying your entire stack while learning the method.",
+          "Keep some Prayer supplies banked for normal combat unless you specifically want to push levels now."
+        ],
+        "itemMatchers": [
+          "blessed bone shards",
+          "sun-kissed bones"
+        ],
+        "itemHints": [
+          "Blessed bone shards",
+          "Offering supplies"
+        ]
+      },
+      {
+        "id": "dragon_bones",
+        "title": "Use banked dragon bones",
+        "summary": "Save dragon bones for Prayer training. Use a safe method when you want predictable progress, or keep banking them for a larger session later.",
+        "goodFor": "Good when you want a straightforward Prayer session without learning a new combat grind.",
+        "wikiUrl": "Prayer_training",
+        "steps": [
+          "Choose a Prayer training method from the Wiki based on your risk tolerance.",
+          "Withdraw only the bones needed for the trip.",
+          "Train in batches and re-bank between trips.",
+          "Continue toward 70 over time rather than feeling forced to finish it in one sitting."
+        ],
+        "itemMatchers": [
+          "dragon bones",
+          "ourg bones",
+          "big bones",
+          "ectophial"
+        ],
+        "itemHints": [
+          "Dragon / other valuable bones",
+          "Ectophial if using Ectofuntus"
+        ]
+      },
+      {
+        "id": "bank_more",
+        "title": "Keep banking Prayer XP",
+        "summary": "Do not actively train Prayer today. Keep bones, ensouled heads and shards from normal play, then cash them in later.",
+        "goodFor": "Best if another unlock is more important today.",
+        "wikiUrl": "Prayer_training",
+        "steps": [
+          "Keep dragon bones, useful ensouled heads and blessed bone shards instead of dropping them.",
+          "Let Slayer, quests and PvM build the stack naturally.",
+          "Revisit this goal when the banked XP is large enough to justify a dedicated session."
+        ],
+        "itemMatchers": [
+          "blessed bone shards",
+          "dragon bones",
+          "ensouled"
+        ],
+        "itemHints": [
+          "Bones / shards / ensouled heads"
+        ]
+      }
+    ]
+  },
+  "maintenance_runs": {
+    "id": "maintenance_runs",
+    "title": "Check Runs",
+    "whyNow": "Runs already owns these recurring systems, so the Plan only needs one reminder instead of duplicating each workflow.",
+    "payoff": "One place to review recurring farming and birdhouse activity without cluttering the Plan.",
+    "category": "MAINTENANCE",
+    "priority": "LOW",
+    "methods": []
+  },
+  "pvm_barrows": {
+    "id": "pvm_barrows",
+    "title": "Run a few Barrows chests",
+    "whyNow": "Your Magic and Defence are already adequate to start learning repeatable Barrows runs.",
+    "payoff": "Chance at useful Barrows armour plus experience with repeatable PvM trips.",
+    "wikiUrl": "Barrows",
+    "category": "PVM",
+    "priority": "LOW",
+    "itemMatchers": [
+      "iban's staff",
+      "mystic",
+      "prayer potion",
+      "spade",
+      "food"
+    ],
+    "itemHints": [
+      "Magic setup",
+      "Spade + supplies"
+    ],
+    "methods": [
+      {
+        "id": "beginner",
+        "title": "Beginner Barrows runs",
+        "summary": "Kill the Barrows brothers, enter the crypt, then open the reward chest. Start with a few runs rather than committing to a long grind.",
+        "goodFor": "Good low-pressure PvM and a chance at useful tank armour.",
+        "wikiUrl": "Barrows/Strategies",
+        "steps": [
+          "Bring a magic setup, spade, food and prayer/restoration.",
+          "Travel to Barrows and kill the brothers one at a time.",
+          "Use the discovered tunnel to enter the crypt and reach the chest.",
+          "Open the chest, bank, and repeat only while the runs still feel worthwhile."
+        ],
+        "itemMatchers": [
+          "iban's staff",
+          "mystic",
+          "prayer potion",
+          "spade",
+          "food"
+        ],
+        "itemHints": [
+          "Magic setup",
+          "Spade",
+          "Food / prayer"
+        ]
+      }
+    ]
+  },
+  "pvm_gauntlet": {
+    "id": "pvm_gauntlet",
+    "title": "Learn the regular Gauntlet",
+    "summary": "Prifddinas is unlocked and you have 80+ Magic and Ranged. Start with regular Gauntlet practice.",
+    "whyNow": "Your quest access and combat training make this an option to explore; the levels are guidance, not entry requirements.",
+    "payoff": "Learn preparation, prayer changes and movement before deciding whether to pursue harder Gauntlet runs.",
+    "wikiUrl": "The_Gauntlet",
+    "category": "PVM",
+    "priority": "MEDIUM",
+    "methods": [
+      {
+        "id": "practice",
+        "title": "Learn one mechanic at a time",
+        "summary": "Start with regular runs. Learn a repeatable preparation routine and the boss's attack and floor patterns.",
+        "wikiUrl": "The_Gauntlet/Strategies"
+      }
+    ]
+  }
+}

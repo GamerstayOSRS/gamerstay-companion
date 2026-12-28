@@ -8,6 +8,7 @@ package com.ironassistant.routines;
  * - best available: the strongest sensible unlocked option currently detected
  *   in inventory, bank, or Group Storage.
  */
+@lombok.Getter
 public final class PlantingRecommendation
 {
     private final String seedName;
@@ -58,21 +59,8 @@ public final class PlantingRecommendation
     }
 
     /** Best sensible option actually available now, or preferred target when no suitable seed is owned. */
-    public String getSeedName() { return seedName; }
-    public String getCropName() { return cropName; }
-    public int getRequiredFarmingLevel() { return requiredFarmingLevel; }
-    public int getSeedsPerPatch() { return seedsPerPatch; }
-    public int getBankCount() { return bankCount; }
-    public int getGroupStorageCount() { return groupStorageCount; }
-    public int getInventoryCount() { return inventoryCount; }
-    public String getReason() { return reason; }
-    public String getNerLookupName() { return nerLookupName; }
-    public boolean isPatchTypeKnown() { return patchTypeKnown; }
 
     /** Ideal account-oriented target, independent of current seed stock. */
-    public String getPreferredSeedName() { return preferredSeedName; }
-    public String getPreferredCropName() { return preferredCropName; }
-    public String getPreferredReason() { return preferredReason; }
     public boolean hasOwnedChoiceAvailable() { return ownedChoiceAvailable; }
 
     public int getTotalAvailable()

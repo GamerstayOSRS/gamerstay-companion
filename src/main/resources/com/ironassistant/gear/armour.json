@@ -1,0 +1,781 @@
+{
+  "MELEE": [
+    {
+      "slot": "Off-hand",
+      "slotIndex": 5,
+      "value": 95,
+      "tiers": [
+        {
+          "name": "Rune kiteshield",
+          "matchers": [
+            "Rune kiteshield"
+          ],
+          "value": 5,
+          "reason": "Basic defensive off-hand.",
+          "source": "Smithing or drops",
+          "wikiSlug": "Rune_kiteshield",
+          "skills": {
+            "defence": 40
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Rune defender",
+          "matchers": [
+            "Rune defender"
+          ],
+          "value": 20,
+          "reason": "Strong offensive defender milestone.",
+          "source": "Warriors' Guild cyclopes",
+          "wikiSlug": "Rune_defender",
+          "skills": {
+            "attack": 40,
+            "defence": 40
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Dragon defender",
+          "matchers": [
+            "Dragon defender"
+          ],
+          "value": 85,
+          "reason": "High-value offensive off-hand for ordinary melee where a special shield is not required.",
+          "source": "Warriors' Guild cyclopes",
+          "wikiSlug": "Dragon_defender",
+          "skills": {
+            "attack": 60,
+            "defence": 60
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Body",
+      "slotIndex": 4,
+      "value": 80,
+      "tiers": [
+        {
+          "name": "Rune platebody",
+          "matchers": [
+            "Rune platebody"
+          ],
+          "value": 5,
+          "reason": "Solid early melee defence.",
+          "source": "Smithing, shops or drops",
+          "wikiSlug": "Rune_platebody",
+          "skills": {
+            "defence": 40
+          },
+          "quests": [
+            "Dragon Slayer I"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Fighter torso",
+          "matchers": [
+            "Fighter torso"
+          ],
+          "value": 70,
+          "reason": "Excellent Strength bonus for no item-drop RNG; one of the best-value midgame melee upgrades.",
+          "source": "Barbarian Assault",
+          "wikiSlug": "Fighter_torso",
+          "skills": {
+            "defence": 40
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Cape",
+      "slotIndex": 1,
+      "value": 90,
+      "tiers": [
+        {
+          "name": "Ardougne cloak",
+          "matchers": [
+            "ardougne cloak 1",
+            "ardougne cloak 2",
+            "ardougne cloak 3",
+            "ardougne cloak 4"
+          ],
+          "value": 5,
+          "reason": "Useful early utility cape.",
+          "source": "Ardougne Diary",
+          "wikiSlug": "Ardougne_cloak_1",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Fire cape",
+          "matchers": [
+            "Fire cape"
+          ],
+          "value": 80,
+          "reason": "One of the most meaningful permanent melee upgrades and worth pursuing once your combat setup is comfortable.",
+          "source": "TzHaar Fight Cave",
+          "wikiSlug": "Fire_cape",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 70,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Gloves",
+      "slotIndex": 9,
+      "value": 85,
+      "tiers": [
+        {
+          "name": "Rune gloves",
+          "matchers": [
+            "rune gloves"
+          ],
+          "value": 5,
+          "reason": "Strong Recipe for Disaster milestone.",
+          "source": "Culinaromancer's Chest",
+          "wikiSlug": "Rune_gloves",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Barrows gloves",
+          "matchers": [
+            "Barrows gloves"
+          ],
+          "value": 80,
+          "reason": "Excellent all-round gloves for melee, ranged and magic; a major account-wide unlock.",
+          "source": "Complete Recipe for Disaster",
+          "wikiSlug": "Barrows_gloves",
+          "skills": {},
+          "quests": [
+            "Recipe for Disaster"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Boots",
+      "slotIndex": 10,
+      "value": 55,
+      "tiers": [
+        {
+          "name": "Climbing boots",
+          "matchers": [
+            "Climbing boots"
+          ],
+          "value": 5,
+          "reason": "Useful early Strength-bonus boots.",
+          "source": "Tenzing after Death Plateau",
+          "wikiSlug": "Climbing_boots",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Dragon boots",
+          "matchers": [
+            "Dragon boots"
+          ],
+          "value": 55,
+          "reason": "Straightforward permanent melee boot upgrade once Spiritual mages are available.",
+          "source": "Spiritual mages",
+          "wikiSlug": "Dragon_boots",
+          "skills": {
+            "defence": 60,
+            "slayer": 83
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Neck",
+      "slotIndex": 2,
+      "value": 65,
+      "tiers": [
+        {
+          "name": "Amulet of strength",
+          "matchers": [
+            "Amulet of strength"
+          ],
+          "value": 5,
+          "reason": "Strong early melee damage option.",
+          "source": "Crafting or drops",
+          "wikiSlug": "Amulet_of_strength",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Amulet of glory",
+          "matchers": [
+            "Amulet of glory"
+          ],
+          "value": 35,
+          "reason": "Useful all-round combat stats plus teleports.",
+          "source": "Craft dragonstone jewellery",
+          "wikiSlug": "Amulet_of_glory",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Amulet of fury",
+          "matchers": [
+            "Amulet of fury"
+          ],
+          "value": 55,
+          "reason": "Strong all-round offensive and defensive neck upgrade.",
+          "source": "Craft an onyx amulet and enchant it",
+          "wikiSlug": "Amulet_of_fury",
+          "skills": {
+            "crafting": 90,
+            "magic": 87
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Ring",
+      "slotIndex": 12,
+      "value": 45,
+      "tiers": [
+        {
+          "name": "Explorer's ring",
+          "matchers": [
+            "explorer's ring 1",
+            "explorer's ring 2",
+            "explorer's ring 3",
+            "explorer's ring 4"
+          ],
+          "value": 5,
+          "reason": "Useful utility ring.",
+          "source": "Lumbridge & Draynor Diary",
+          "wikiSlug": "Explorer's_ring_1",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Berserker ring",
+          "matchers": [
+            "Berserker ring"
+          ],
+          "value": 40,
+          "reason": "Meaningful melee Strength upgrade before late-game rings.",
+          "source": "Dagannoth Rex",
+          "wikiSlug": "Berserker_ring",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 70,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Head",
+      "slotIndex": 0,
+      "value": 90,
+      "tiers": [
+        {
+          "name": "Helm of neitiznot",
+          "matchers": [
+            "Helm of neitiznot"
+          ],
+          "value": 20,
+          "reason": "Strong general midgame melee head slot.",
+          "source": "The Fremennik Isles",
+          "wikiSlug": "Helm_of_neitiznot",
+          "skills": {
+            "defence": 55
+          },
+          "quests": [
+            "The Fremennik Isles"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Slayer helmet",
+          "matchers": [
+            "slayer helmet",
+            "slayer helmet (i)"
+          ],
+          "value": 80,
+          "reason": "Major on-task upgrade that consolidates Slayer head protection with black-mask damage bonuses.",
+          "source": "Black mask + Slayer reward unlock + Crafting",
+          "wikiSlug": "Slayer_helmet",
+          "skills": {
+            "crafting": 55,
+            "slayer": 58
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    }
+  ],
+  "RANGED": [
+    {
+      "slot": "Cape",
+      "slotIndex": 1,
+      "value": 95,
+      "tiers": [
+        {
+          "name": "Ava's attractor",
+          "matchers": [
+            "Ava's attractor"
+          ],
+          "value": 5,
+          "reason": "Early ammunition-saving cape.",
+          "source": "Animal Magnetism",
+          "wikiSlug": "Ava%27s_attractor",
+          "skills": {},
+          "quests": [
+            "Animal Magnetism"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Ava's accumulator",
+          "matchers": [
+            "Ava's accumulator"
+          ],
+          "value": 65,
+          "reason": "Large quality-of-life ranged milestone with better ammunition recovery and bonuses.",
+          "source": "Upgrade through Ava after Animal Magnetism",
+          "wikiSlug": "Ava%27s_accumulator",
+          "skills": {
+            "ranged": 50
+          },
+          "quests": [
+            "Animal Magnetism"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Ava's assembler",
+          "matchers": [
+            "Ava's assembler"
+          ],
+          "value": 80,
+          "reason": "Major ranged cape upgrade used throughout later PvM.",
+          "source": "Vorkath's head after Dragon Slayer II",
+          "wikiSlug": "Ava%27s_assembler",
+          "skills": {
+            "ranged": 70
+          },
+          "quests": [
+            "Dragon Slayer II"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Body",
+      "slotIndex": 4,
+      "value": 70,
+      "tiers": [
+        {
+          "name": "Green d'hide body",
+          "matchers": [
+            "Green d'hide body"
+          ],
+          "value": 5,
+          "reason": "Reliable early ranged body armour.",
+          "source": "Crafting, shops or drops",
+          "wikiSlug": "Green_d%27hide_body",
+          "skills": {
+            "ranged": 40,
+            "defence": 40
+          },
+          "quests": [
+            "Dragon Slayer I"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Black d'hide body",
+          "matchers": [
+            "Black d'hide body"
+          ],
+          "value": 45,
+          "reason": "Strong, accessible ranged armour milestone.",
+          "source": "Crafting, clues or monster drops",
+          "wikiSlug": "Black_d%27hide_body",
+          "skills": {
+            "ranged": 70,
+            "defence": 40
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Karil's leathertop",
+          "matchers": [
+            "Karil's leathertop"
+          ],
+          "value": 55,
+          "reason": "Strong ranged defence/offence option obtained from Barrows.",
+          "source": "Barrows",
+          "wikiSlug": "Karil%27s_leathertop",
+          "skills": {
+            "ranged": 70,
+            "defence": 70
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Legs",
+      "slotIndex": 7,
+      "value": 55,
+      "tiers": [
+        {
+          "name": "Green d'hide chaps",
+          "matchers": [
+            "Green d'hide chaps"
+          ],
+          "value": 5,
+          "reason": "Reliable early ranged leg armour.",
+          "source": "Crafting or shops",
+          "wikiSlug": "Green_d%27hide_chaps",
+          "skills": {
+            "ranged": 40
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Black d'hide chaps",
+          "matchers": [
+            "Black d'hide chaps"
+          ],
+          "value": 35,
+          "reason": "Strong, accessible ranged leg upgrade.",
+          "source": "Crafting, clues or monster drops",
+          "wikiSlug": "Black_d%27hide_chaps",
+          "skills": {
+            "ranged": 70
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Karil's leatherskirt",
+          "matchers": [
+            "Karil's leatherskirt"
+          ],
+          "value": 45,
+          "reason": "Strong Barrows ranged leg armour.",
+          "source": "Barrows",
+          "wikiSlug": "Karil%27s_leatherskirt",
+          "skills": {
+            "ranged": 70,
+            "defence": 70
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Gloves",
+      "slotIndex": 9,
+      "value": 55,
+      "tiers": [
+        {
+          "name": "Rune gloves",
+          "matchers": [
+            "rune gloves"
+          ],
+          "value": 5,
+          "reason": "Useful all-style gloves.",
+          "source": "Culinaromancer's Chest",
+          "wikiSlug": "Rune_gloves",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Barrows gloves",
+          "matchers": [
+            "Barrows gloves"
+          ],
+          "value": 50,
+          "reason": "Excellent ranged gloves until much later specialized upgrades.",
+          "source": "Complete Recipe for Disaster",
+          "wikiSlug": "Barrows_gloves",
+          "skills": {},
+          "quests": [
+            "Recipe for Disaster"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    }
+  ],
+  "MAGIC": [
+    {
+      "slot": "Body",
+      "slotIndex": 4,
+      "value": 60,
+      "tiers": [
+        {
+          "name": "Mystic robe top",
+          "matchers": [
+            "Mystic robe top"
+          ],
+          "value": 10,
+          "reason": "Core accessible magic accuracy body.",
+          "source": "Magic Guild / Slayer drops",
+          "wikiSlug": "Mystic_robe_top",
+          "skills": {
+            "magic": 40,
+            "defence": 20
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Ahrim's robetop",
+          "matchers": [
+            "Ahrim's robetop"
+          ],
+          "value": 45,
+          "reason": "Strong Barrows magic armour milestone.",
+          "source": "Barrows",
+          "wikiSlug": "Ahrim%27s_robetop",
+          "skills": {
+            "magic": 70,
+            "defence": 70
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Legs",
+      "slotIndex": 7,
+      "value": 50,
+      "tiers": [
+        {
+          "name": "Mystic robe bottom",
+          "matchers": [
+            "Mystic robe bottom"
+          ],
+          "value": 10,
+          "reason": "Core accessible magic accuracy legs.",
+          "source": "Magic Guild / Slayer drops",
+          "wikiSlug": "Mystic_robe_bottom",
+          "skills": {
+            "magic": 40,
+            "defence": 20
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Ahrim's robeskirt",
+          "matchers": [
+            "Ahrim's robeskirt"
+          ],
+          "value": 40,
+          "reason": "Strong Barrows magic leg armour milestone.",
+          "source": "Barrows",
+          "wikiSlug": "Ahrim%27s_robeskirt",
+          "skills": {
+            "magic": 70,
+            "defence": 70
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Cape",
+      "slotIndex": 1,
+      "value": 70,
+      "tiers": [
+        {
+          "name": "God cape",
+          "matchers": [
+            "saradomin cape",
+            "guthix cape",
+            "zamorak cape"
+          ],
+          "value": 15,
+          "reason": "Useful early magic damage cape.",
+          "source": "Mage Arena",
+          "wikiSlug": "God_capes",
+          "skills": {
+            "magic": 60
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Imbued god cape",
+          "matchers": [
+            "imbued saradomin cape",
+            "imbued guthix cape",
+            "imbued zamorak cape"
+          ],
+          "value": 55,
+          "reason": "Important magic-damage cape upgrade for later PvM.",
+          "source": "Mage Arena II",
+          "wikiSlug": "God_capes#Imbued_capes",
+          "skills": {
+            "magic": 75
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Neck",
+      "slotIndex": 2,
+      "value": 45,
+      "tiers": [
+        {
+          "name": "Amulet of glory",
+          "matchers": [
+            "Amulet of glory"
+          ],
+          "value": 5,
+          "reason": "Useful general-purpose neck slot.",
+          "source": "Craft dragonstone jewellery",
+          "wikiSlug": "Amulet_of_glory",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Amulet of fury",
+          "matchers": [
+            "Amulet of fury"
+          ],
+          "value": 20,
+          "reason": "Good all-round magic and defensive neck upgrade.",
+          "source": "Craft an onyx amulet and enchant it",
+          "wikiSlug": "Amulet_of_fury",
+          "skills": {
+            "crafting": 90,
+            "magic": 87
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        },
+        {
+          "name": "Occult necklace",
+          "matchers": [
+            "Occult necklace"
+          ],
+          "value": 55,
+          "reason": "Powerful dedicated magic-damage neck upgrade.",
+          "source": "Smoke devils",
+          "wikiSlug": "Occult_necklace",
+          "skills": {
+            "magic": 70,
+            "slayer": 93
+          },
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    },
+    {
+      "slot": "Gloves",
+      "slotIndex": 9,
+      "value": 40,
+      "tiers": [
+        {
+          "name": "Rune gloves",
+          "matchers": [
+            "rune gloves"
+          ],
+          "value": 5,
+          "reason": "Useful all-style gloves.",
+          "source": "Culinaromancer's Chest",
+          "wikiSlug": "Rune_gloves",
+          "skills": {},
+          "quests": [],
+          "recommendedCombat": 0,
+          "recommendable": false
+        },
+        {
+          "name": "Barrows gloves",
+          "matchers": [
+            "Barrows gloves"
+          ],
+          "value": 35,
+          "reason": "Excellent magic gloves until later specialized upgrades.",
+          "source": "Complete Recipe for Disaster",
+          "wikiSlug": "Barrows_gloves",
+          "skills": {},
+          "quests": [
+            "Recipe for Disaster"
+          ],
+          "recommendedCombat": 0,
+          "recommendable": true
+        }
+      ]
+    }
+  ]
+}

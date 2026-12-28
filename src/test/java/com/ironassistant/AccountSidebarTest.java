@@ -4,8 +4,6 @@ import com.ironassistant.model.AccountSnapshot;
 import com.ironassistant.model.ItemStackSnapshot;
 import com.ironassistant.gear.GearStyle;
 import com.ironassistant.gear.GearUpgradeService;
-import com.ironassistant.roadmap.QuestRoadmapReader;
-import com.ironassistant.roadmap.Roadmap;
 import com.ironassistant.routines.FarmingPatchSnapshot;
 import com.ironassistant.tasks.RecommendationService;
 import com.ironassistant.tasks.TaskRecommendation;
@@ -17,18 +15,15 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import net.runelite.api.Client;
 import net.runelite.api.Experience;
 import net.runelite.api.Quest;
 import net.runelite.api.Skill;
-import net.runelite.api.VarPlayer;
 import org.junit.Test;
 
 import static com.ironassistant.FarmingRunLayoutTest.field;
@@ -40,23 +35,17 @@ import static org.mockito.Mockito.*;
 /** Paint one sidebar with successive synthetic snapshots and mocked client services. */
 public class AccountSidebarTest
 {
-    private final Client client = mock(Client.class);
-    private final QuestRoadmapReader reader = new QuestRoadmapReader(client);
     private final RecommendationService recommendations = new RecommendationService();
 
     private static final class Profile
     {
         final AccountSnapshot data = new AccountSnapshot();
-        final int points;
-        final List<String> goals = new ArrayList<>();
 
-        Profile(String name, int combat, int base, int points, Quest... targets)
+        Profile(String name, int combat, int base)
         {
             data.account.username = name;
             data.account.combatLevel = combat;
             data.spellbook = 0;
-            this.points = points;
-            for (Quest q : targets) goals.add(q.name());
             for (Skill s : Skill.values()) if (s != Skill.OVERALL) level(s, base);
         }
 
@@ -81,29 +70,25 @@ public class AccountSidebarTest
 
     private List<Profile> samples()
     {
-        Profile start = new Profile("Oak Scout", 21, 15, 2, DRUIDIC_RITUAL, ANIMAL_MAGNETISM);
+        Profile start = new Profile("Oak Scout", 21, 15);
         start.level(Skill.HERBLORE, 1);
         start.level(Skill.FARMING, 8);
         start.level(Skill.HITPOINTS, 23);
         start.quests(EnumSet.of(COOKS_ASSISTANT, THE_RESTLESS_GHOST), DRUIDIC_RITUAL);
 
-        Profile mid = new Profile("Lunar Fern", 91, 72, 192, SONG_OF_THE_ELVES);
+        Profile mid = new Profile("Lunar Fern", 91, 72);
         mid.level(Skill.SMITHING, 68);
         mid.level(Skill.HERBLORE, 66);
         mid.level(Skill.SLAYER, 63);
-        EnumSet<Quest> done = EnumSet.noneOf(Quest.class);
-        for (Roadmap.Step step : reader.read(mid.data, List.of("SONG_OF_THE_ELVES", "PERILOUS_MOONS",
-            "BONE_VOYAGE", "ANIMAL_MAGNETISM", "DESERT_TREASURE_I", "FAIRYTALE_II__CURE_A_QUEEN",
-            "DREAM_MENTOR", "A_KINGDOM_DIVIDED", "SINS_OF_THE_FATHER", "RECIPE_FOR_DISASTER")).steps)
-            done.add(Quest.valueOf(step.quest.id));
+        EnumSet<Quest> done = EnumSet.allOf(Quest.class);
         done.remove(SONG_OF_THE_ELVES);
         mid.quests(done, DREAM_MENTOR);
 
-        Profile late = new Profile("Ash Sentinel", 114, 90, 300, SONG_OF_THE_ELVES, DESERT_TREASURE_II__THE_FALLEN_EMPIRE);
+        Profile late = new Profile("Ash Sentinel", 114, 90);
         late.data.spellbook = 1;
         late.quests(EnumSet.allOf(Quest.class), DESERT_TREASURE_II__THE_FALLEN_EMPIRE);
 
-        Profile cape = new Profile("Quest Sage", 126, 99, 330, DRUIDIC_RITUAL, SONG_OF_THE_ELVES, DESERT_TREASURE_II__THE_FALLEN_EMPIRE);
+        Profile cape = new Profile("Quest Sage", 126, 99);
         cape.quests(EnumSet.allOf(Quest.class), null);
         return List.of(start, mid, late, cape, start);
     }
@@ -116,7 +101,6 @@ public class AccountSidebarTest
             {
                 com.formdev.flatlaf.FlatDarkLaf.setup();
                 IronAssistantPlugin plugin = FarmingRunLayoutTest.plugin(FarmingPatchSnapshot.State.GROWING);
-                when(plugin.isRoadmapHideCompleted()).thenReturn(true);
                 IronAssistantPanel panel = new IronAssistantPanel(plugin);
                 try
                 {
@@ -136,14 +120,11 @@ public class AccountSidebarTest
     private void exercise(IronAssistantPanel panel, IronAssistantPlugin plugin)
     {
         JTabbedPane tabs = field(panel, "tabs");
-        RoadmapPanel roadmap = field(panel, "roadmapPanel");
-        JComboBox<Roadmap.Choice> picker = field(roadmap, "choices");
-        JTextField search = field(roadmap, "search");
-        JProgressBar bar = field(roadmap, "completed");
-        JScrollPane scroll = field(roadmap, "scroll");
+        assertEquals(4, tabs.getTabCount());
+        assertEquals(-1, tabs.indexOfTab("Quest"));
+        assertEquals(2, tabs.indexOfTab("Gear"));
+        assertEquals(3, tabs.indexOfTab("Data"));
         JScrollPane feed = field(panel, "taskScroll");
-        JPanel pickerArea = field(roadmap, "picker");
-        JCheckBox hide = field(roadmap, "hideCompleted");
         Set<String> original = null;
         List<Profile> profiles = samples();
         for (int i = 0; i < profiles.size(); i++)
@@ -151,19 +132,9 @@ public class AccountSidebarTest
             Profile p = profiles.get(i);
             String name = p.data.account.username;
             when(plugin.getPlanningProfile()).thenReturn(name);
-            when(client.getVarpValue(VarPlayer.QUEST_POINTS)).thenReturn(p.points);
-            Roadmap.Plan plan = reader.read(p.data, p.goals);
-            plan.profile = name;
-            plan.editable = true;
-            when(plugin.getRoadmap()).thenReturn(plan);
             List<TaskRecommendation> tasks = recommendations.recommend(p.data);
             panel.setSnapshot(name, p.data.account.combatLevel, p.data.account.totalLevel, tasks, Set.of(), null, null);
             panel.setStatus("Plan refreshed. Session ready.");
-            if (i > 0)
-            {
-                assertEquals(name, ((Roadmap.Plan) field(roadmap, "shown")).profile);
-                assertEquals(0, scroll.getVerticalScrollBar().getValue());
-            }
             tabs.setSelectedIndex(0);
             assertEquals(0, feed.getVerticalScrollBar().getValue());
             assertEquals(name, ((JLabel) field(panel, "accountLabel")).getText());
@@ -184,32 +155,12 @@ public class AccountSidebarTest
             assertEquals(today, rendered);
             assertEquals(i == 2 || i == 3, tasks.stream().anyMatch(t -> "pvm_gauntlet".equals(t.getId())));
             if (i == 0 || i == 4) assertTrue(today.contains("account_quest_DRUIDIC_RITUAL"));
-            if (i == 1) assertEquals(70, plan.findTraining("Smithing").target);
-            if (i == 2) assertTrue(plan.findStep(DESERT_TREASURE_II__THE_FALLEN_EMPIRE.name()).quest.started);
+            if (i == 1) assertTrue(tasks.stream().anyMatch(t -> t.getTitle().contains("Smithing 70 for Song of the Elves")));
+            if (i == 2) assertTrue(tasks.stream().anyMatch(t -> t.getTitle().startsWith("Continue Desert Treasure II")));
             if (i == 3) assertTrue(tasks.stream().noneMatch(t -> t.getQuestGoalId() != null));
             capture(panel, name, "plan");
             feed.getVerticalScrollBar().setValue(100);
-            tabs.setSelectedIndex(2);
-            assertEquals("", search.getText());
-            assertEquals(plan.status, ((JTextArea) field(roadmap, "status")).getText());
-            assertEquals(i == 2 || i == 3, picker.getItemCount() == 0);
-            assertEquals(i != 2 && i != 3, pickerArea.isVisible());
-            assertEquals(plan.choices.size(), bar.getMaximum());
-            assertEquals(plan.choices.stream().filter(c -> p.data.quests.finished.contains(c.name)).count(), bar.getValue());
-            assertEquals(i == 3, bar.getValue() == bar.getMaximum());
-            for (int k = 0; k < picker.getItemCount(); k++)
-                assertFalse(p.data.quests.finished.contains(picker.getItemAt(k).name));
-            capture(panel, name, "quest");
-            if (i == 2)
-            {
-                hide.doClick(0);
-                assertTrue(pickerArea.isVisible());
-                assertTrue(picker.getItemCount() > 0);
-                hide.doClick(0);
-                assertFalse(pickerArea.isVisible());
-            }
-            search.setText("desert");
-            scroll.getVerticalScrollBar().setValue(100);
+            tabs.setSelectedIndex(tabs.indexOfTab("Data"));
         }
     }
 
@@ -239,7 +190,7 @@ public class AccountSidebarTest
             doAnswer(i -> service.analyze(p.data, i.getArgument(0)))
                 .when(plugin).getGearUpgradePlan(any(GearStyle.class));
             panel.setSnapshot(name, p.data.account.combatLevel, p.data.account.totalLevel, List.of(), Set.of(), null, null);
-            tabs.setSelectedIndex(3);
+            tabs.setSelectedIndex(tabs.indexOfTab("Gear"));
             GearStyle style = n < 2 ? GearStyle.MELEE : n == 2 ? GearStyle.RANGED : GearStyle.MAGIC;
             if (styles.getSelectedItem() != style) styles.setSelectedItem(style);
             capture(panel, name, "gear-" + style.name().toLowerCase(Locale.ROOT));

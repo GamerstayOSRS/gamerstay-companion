@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import net.runelite.api.coords.WorldPoint;
 
+@lombok.Getter
 public class TaskRecommendation
 {
     private final String id;
@@ -16,7 +17,6 @@ public class TaskRecommendation
     private final String wikiUrl;
     private final TaskCategory category;
     private final TaskPriority priority;
-    private final boolean today;
     private final int current;
     private final int target;
     private final WorldPoint destination;
@@ -42,7 +42,6 @@ public class TaskRecommendation
         wikiUrl = b.wikiUrl;
         category = b.category;
         priority = b.priority;
-        today = b.today;
         current = b.current;
         target = b.target;
         destination = b.destination;
@@ -59,31 +58,7 @@ public class TaskRecommendation
         progressSkill = b.progressSkill;
     }
 
-    public String getId() { return id; }
-    public String getTitle() { return title; }
-    public String getSummary() { return summary; }
-    public String getWhyNow() { return whyNow; }
-    public String getPayoff() { return payoff; }
-    public String getWikiUrl() { return wikiUrl; }
-    public TaskCategory getCategory() { return category; }
-    public TaskPriority getPriority() { return priority; }
-    public boolean isToday() { return today; }
-    public int getCurrent() { return current; }
-    public int getTarget() { return target; }
     public boolean hasProgress() { return target > 0; }
-    public WorldPoint getDestination() { return destination; }
-    public String getDestinationLabel() { return destinationLabel; }
-    public List<String> getItemMatchers() { return itemMatchers; }
-    public List<String> getItemHints() { return itemHints; }
-    public List<TaskMethod> getMethods() { return methods; }
-    public List<GearSuggestion> getGearSuggestions() { return gearSuggestions; }
-    public List<CombatLoadout> getCombatLoadouts() { return combatLoadouts; }
-    public String getCombatStyle() { return combatStyle; }
-    public String getWeakness() { return weakness; }
-    public String getCombatTargetGroup() { return combatTargetGroup; }
-    public String getCombatTargetId() { return combatTargetId; }
-    public String getQuestGoalId() { return questGoalId; }
-    public String getProgressSkill() { return progressSkill; }
 
     public TaskMethod getDefaultMethod()
     {
@@ -105,7 +80,6 @@ public class TaskRecommendation
         private String payoff = "";
         private String wikiUrl;
         private TaskPriority priority = TaskPriority.MEDIUM;
-        private boolean today;
         private int current = -1;
         private int target = -1;
         private WorldPoint destination;
@@ -133,7 +107,6 @@ public class TaskRecommendation
         public Builder payoff(String value) { payoff = value; return this; }
         public Builder wiki(String value) { wikiUrl = value; return this; }
         public Builder priority(TaskPriority value) { priority = value; return this; }
-        public Builder today(boolean value) { today = value; return this; }
         public Builder questGoal(String value) { questGoalId = value; return this; }
         public Builder progress(int value, int goal) { current = value; target = goal; return this; }
         public Builder progress(String skill, int value, int goal) { progressSkill = skill; return progress(value, goal); }

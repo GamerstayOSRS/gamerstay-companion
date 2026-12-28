@@ -39,8 +39,7 @@ final class BankedTrainingPanel extends JPanel
     BankedTrainingPanel(IronAssistantPlugin plugin, Runnable back, Consumer<Batch> openBatch)
     {
         super(new BorderLayout()); this.plugin = plugin; this.openBatch = openBatch;
-        Body body = new Body(); body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
-        body.setBackground(CompanionTheme.BASE); body.setBorder(BorderFactory.createEmptyBorder(4, 4, 8, 4));
+        PlannerBody body = new PlannerBody();
         body.add(button("← Back to supplies", back)); body.add(Box.createVerticalStrut(8));
         body.add(text("Banked XP", Color.WHITE));
         body.add(text("An ordered training forecast from your carried items and last storage scans. Covers supported potions and glassblowing.", MUTED));
@@ -186,12 +185,4 @@ final class BankedTrainingPanel extends JPanel
     { JButton button = CompanionTheme.button(label); button.setFont(CompanionTheme.BODY); button.setAlignmentX(Component.LEFT_ALIGNMENT); button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28)); button.addActionListener(e -> action.run()); return button; }
     private static JTextArea text(String value, Color color)
     { JTextArea text = CompanionTheme.passiveText(value); text.setLineWrap(true); text.setWrapStyleWord(true); text.setOpaque(false); text.setForeground(color); text.setFont(CompanionTheme.BODY); text.setAlignmentX(Component.LEFT_ALIGNMENT); return text; }
-    private static final class Body extends JPanel implements Scrollable
-    {
-        public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
-        public int getScrollableUnitIncrement(Rectangle r, int o, int d) { return 14; }
-        public int getScrollableBlockIncrement(Rectangle r, int o, int d) { return Math.max(40, r.height - 40); }
-        public boolean getScrollableTracksViewportWidth() { return true; }
-        public boolean getScrollableTracksViewportHeight() { return false; }
-    }
 }

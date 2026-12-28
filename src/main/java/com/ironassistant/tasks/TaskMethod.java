@@ -11,6 +11,7 @@ import net.runelite.api.coords.WorldPoint;
  * authored rather than generated at runtime so beginner instructions remain
  * predictable and reviewable.
  */
+@lombok.Getter
 public class TaskMethod
 {
     private final String id;
@@ -37,17 +38,6 @@ public class TaskMethod
         itemMatchers = Collections.unmodifiableList(new ArrayList<>(b.itemMatchers));
         itemHints = Collections.unmodifiableList(new ArrayList<>(b.itemHints));
     }
-
-    public String getId() { return id; }
-    public String getTitle() { return title; }
-    public String getSummary() { return summary; }
-    public String getGoodFor() { return goodFor; }
-    public String getWikiUrl() { return wikiUrl; }
-    public WorldPoint getDestination() { return destination; }
-    public String getDestinationLabel() { return destinationLabel; }
-    public List<String> getSteps() { return steps; }
-    public List<String> getItemMatchers() { return itemMatchers; }
-    public List<String> getItemHints() { return itemHints; }
 
     @Override
     public String toString()

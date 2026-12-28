@@ -1,17 +1,17 @@
 # Development and verification
 
-Use JDK 11. Keep `ironassistant` configuration keys and the `gamerstay-companion` internal name stable; players already have saved profiles. Runtime code belongs in `src/main/java`, distributable files in `src/main/resources`. Data exports in `tools` are build inputs only. See [attribution](THIRD-PARTY.md) and [icon source](BRANDING.md).
+Use JDK 11. Keep `ironassistant` configuration keys and the `gamerstay-companion` internal name stable; players already have saved profiles. Runtime code belongs in `src/main/java`, distributable files in `src/main/resources`. Keep catalogue facts in the bundled JSON and decision logic in Java. See [attribution](THIRD-PARTY.md) and [icon source](BRANDING.md).
 
 ## Before proposing a change
 
-1. Run `python3 tools/check-hub-readiness.py`. It checks plugin metadata, resource counts, licensing files, pinned wrapper checksums and selected API regressions. It is not a full code audit.
+1. Run `python3 tools/check-hub-readiness.py`. It checks plugin metadata, catalogue references and ranges, licensing files, pinned wrapper checksums and selected API regressions. It is not a full code audit.
 2. Run `./gradlew clean check -PruneLiteVersion=1.13.10` and `./gradlew clean check` (latest release). On Windows use `gradlew.bat`. The packaged test classpath contains the candidate JAR in place of the loose production classes. RuneLite's plugin loader, dependency injection and sidebar are real; client services and game state are test doubles.
 3. Run `./gradlew checkCombatWindow` (on Linux CI: `xvfb-run -a ./gradlew checkCombatWindow`). The replay uses the packaged JAR and changes XP, the assignment count, and remaining casts for 24 frames each on Slayer and Gear & routes. It checks intermediate scroll events, the position of a visible control and its identity. On machines without a display it paints offscreen. This does not exercise a game server or a GPU.
 4. Launch with `./gradlew run` for a live check. Record client version, where you clicked, expected and actual results. Remove private account details. Do not attach credentials, bank files or full client logs.
 
 ## Solo regression checks
 
-Run `./gradlew checkPackagedPlugin --tests '*AccountSidebarTest'` to render Plan, Quest and Gear to `build/reports/account-previews/` at widths of 225 and 340 pixels. Use `gradlew.bat` on Windows. The test uses one real sidebar, four simulated profiles and the production quest, recommendation and gear services. It switches back to the first character, checks the visible task IDs, filters, weapon goals, scroll positions and wrapped text, and writes 28 PNGs. These are offscreen renders, not screenshots of live accounts.
+Run `./gradlew checkPackagedPlugin --tests '*AccountSidebarTest'` to render Plan, Slayer and Gear to `build/reports/account-previews/` at widths of 225 and 340 pixels. Use `gradlew.bat` on Windows. The test uses one real sidebar, four simulated profiles and the production quest, recommendation and gear services. It switches back to the first character, checks the visible task IDs, filters, weapon goals, scroll positions and wrapped text, and, together with SlayerLootPanelTest, writes 28 PNGs. These are offscreen renders, not screenshots of live accounts.
 
 Run the normal check task above. The three-character test in PlanningAccountLifecycleTest uses real temporary profile files, login callbacks and the production recommendation engine. PlanScrollRefreshTest exercises the Swing sidebar; ProfitServiceTest and ProfitPanelTest cover reconnects, recovering unreadable data and account isolation. These also run against the packaged JAR. See [release review](RELEASE-REVIEW.md) for limits and a short live test.
 

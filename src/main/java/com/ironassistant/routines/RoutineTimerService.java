@@ -8,8 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * Keeps lightweight Gamerstay Assistant routine timers. Birdhouse planting is read
- * from RuneLite's default Time Tracking configuration. Farming timers are
- * explicit one-click timers so we do not guess patch/crop state.
+ * from RuneLite’s Time Tracking configuration.
  */
 @Slf4j
 @Singleton
@@ -18,11 +17,7 @@ public class RoutineTimerService
     public static final String GROUP = "ironassistant";
     private static final String TIME_TRACKING_GROUP = "timetracking";
     private static final String BIRD_READY = "routineBirdReadyAt";
-    private static final String HERB_READY = "routineHerbReadyAt";
-    private static final String TREE_READY = "routineTreeReadyAt";
-    private static final String TREE_LABEL = "routineTreeLabel";
     private static final long BIRDHOUSE_MILLIS = 50L * 60L * 1000L;
-    private static final long HERB_MILLIS = 80L * 60L * 1000L;
 
     private final ConfigManager configManager;
     private final RoutineTimerState state = new RoutineTimerState();
@@ -36,9 +31,6 @@ public class RoutineTimerService
     public synchronized void load()
     {
         state.birdhouseReadyAtMillis = readLong(BIRD_READY);
-        state.herbReadyAtMillis = readLong(HERB_READY);
-        state.treeReadyAtMillis = readLong(TREE_READY);
-        state.treeLabel = configManager.getRSProfileConfiguration(GROUP, TREE_LABEL);
         syncBirdhousesFromRuneLite();
     }
 
@@ -100,38 +92,6 @@ public class RoutineTimerService
             return true;
         }
         return false;
-    }
-
-    public synchronized void startHerbTimer()
-    {
-        state.herbReadyAtMillis = System.currentTimeMillis() + HERB_MILLIS;
-        configManager.setRSProfileConfiguration(GROUP, HERB_READY, state.herbReadyAtMillis);
-    }
-
-    public synchronized void clearHerbTimer()
-    {
-        state.herbReadyAtMillis = 0;
-        configManager.unsetRSProfileConfiguration(GROUP, HERB_READY);
-    }
-
-    public synchronized void startTreeTimer(TreeTimerOption option)
-    {
-        if (option == null)
-        {
-            return;
-        }
-        state.treeReadyAtMillis = System.currentTimeMillis() + option.getMinutes() * 60L * 1000L;
-        state.treeLabel = option.getLabel();
-        configManager.setRSProfileConfiguration(GROUP, TREE_READY, state.treeReadyAtMillis);
-        configManager.setRSProfileConfiguration(GROUP, TREE_LABEL, state.treeLabel);
-    }
-
-    public synchronized void clearTreeTimer()
-    {
-        state.treeReadyAtMillis = 0;
-        state.treeLabel = null;
-        configManager.unsetRSProfileConfiguration(GROUP, TREE_READY);
-        configManager.unsetRSProfileConfiguration(GROUP, TREE_LABEL);
     }
 
     public synchronized RoutineTimerState getState()

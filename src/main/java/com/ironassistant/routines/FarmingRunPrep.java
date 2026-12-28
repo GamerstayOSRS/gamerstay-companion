@@ -6,6 +6,7 @@ import java.util.List;
 import net.runelite.client.plugins.timetracking.Tab;
 
 /** Bank-aware, informational preparation summary for a farming circuit. */
+@lombok.Getter
 public final class FarmingRunPrep
 {
     private final Tab tab;
@@ -41,14 +42,6 @@ public final class FarmingRunPrep
         this.contractSummary = contractSummary == null ? "" : contractSummary;
         this.protectionPlan = protectionPlan;
     }
-
-    public Tab getTab() { return tab; }
-    public int getUnlockedMappedPatches() { return unlockedMappedPatches; }
-    public int getActionablePatches() { return actionablePatches; }
-    public int getPlanningPatches() { return planningPatches; }
-    public List<FarmingRunPrepItem> getItems() { return items; }
-    public String getContractSummary() { return contractSummary; }
-    public FarmingProtectionPlan getProtectionPlan() { return protectionPlan; }
 
     public boolean isReady()
     {

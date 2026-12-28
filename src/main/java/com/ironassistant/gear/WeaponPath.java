@@ -1,5 +1,7 @@
 package com.ironassistant.gear;
 
+import com.ironassistant.Catalog;
+import com.google.gson.JsonObject;
 import com.ironassistant.model.AccountSnapshot;
 import com.ironassistant.model.ItemStackSnapshot;
 import java.util.ArrayList;
@@ -8,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import net.runelite.api.gameval.ItemID;
 
+import com.ironassistant.Catalog;
+import com.google.gson.JsonObject;
 import static com.ironassistant.gear.GearUpgradeService.level;
 import static com.ironassistant.gear.GearUpgradeService.normalize;
 import static com.ironassistant.gear.GearUpgradeService.questFinished;
@@ -22,63 +26,19 @@ import static com.ironassistant.gear.GearUpgradeService.title;
 final class WeaponPath
 {
     private static final int WEAPON_SLOT = 3;
-    private static final WeaponPath MELEE = new WeaponPath("attack", 60,
-        new Step("Mithril scimitar", 20, "Fast early slash weapon.", "Al Kharid scimitar shop."),
-        new Step("Rune scimitar", 40, "Fast slash for training.", "Fire giants or Zamorak warriors.")
-            .alias("Rune scimitar (guthix)", "Rune scimitar (saradomin)", "Rune scimitar (zamorak)"),
-        new Step("Dragon scimitar", 60, "Good for Strength training.", "Ape Atoll scimitar shop.")
-            .quest("Monkey Madness I").alias("Dragon scimitar (or)"),
-        new Step("Zombie axe", 65, "Slower hits with a crush option.", "Armoured zombies during Defender of Varrock. Repair at 70 Smithing."),
-        new Step("Abyssal whip", 70, "Fast slash for general Slayer.", "Abyssal demons at 85 Slayer.")
-            .alias("Abyssal whip (or)", "Volcanic abyssal whip", "Frozen abyssal whip"),
-        new Step("Osmumten's fang", 82, "Accurate stab against high Defence.", "Tombs of Amascut.")
-            .alias("Osmumten's fang (or)"),
-        new Step("Scythe of vitur", 80, "Multiple hits on large targets.", "Theatre of Blood.")
-            .needs("strength", 90).alias("Holy scythe of vitur", "Sanguine scythe of vitur")
-            .charge("Charge for full damage", "Scythe of vitur (uncharged)", "Holy scythe of vitur (uncharged)", "Sanguine scythe of vitur (uncharged)"));
-
-    private static final WeaponPath RANGED = new WeaponPath("ranged", 61,
-        new Step("Oak shortbow", 5, "Fast early Ranged training.", "Lowe's Archery Emporium in Varrock."),
-        new Step("Willow shortbow", 20, "Fast training with up to mithril arrows.", "Lowe's Archery Emporium in Varrock."),
-        new Step("Maple shortbow", 30, "Fast training with up to adamant arrows.", "Lowe's Archery Emporium in Varrock."),
-        new Step("Yew shortbow", 40, "Can fire rune arrows.", "Fletch and string a yew shortbow."),
-        new Step("Magic shortbow", 50, "Fast attacks against low Defence.", "Hard clues or Fletching.")
-            .alias("Magic shortbow (i)"),
-        new Step("Rune crossbow", 61, "Use enchanted bolts and an off-hand.", "Crazy archaeologist in the Wilderness, or fletch one."),
-        new Step("Toxic blowpipe", 75, "Fast damage against low Defence.", "Zulrah's tanzanite fang and 78 Fletching.")
-            .charge("Load darts and Zulrah's scales", "Toxic blowpipe (empty)"),
-        new Step("Bow of faerdhinen", 80, "Accurate at range with crystal armour.", "Enhanced crystal weapon seed from the Gauntlet.")
-            .needs("agility", 70).quest("Song of the Elves").alias("Bow of faerdhinen (c)")
-            .charge("Charge with crystal shards", "Bow of faerdhinen (inactive)"),
-        new Step("Twisted bow", 85, "Excels against targets with high Magic.", "Chambers of Xeric."));
-
-    private static final WeaponPath MAGIC = new WeaponPath("magic", 62,
-        new Step("Staff of fire", 1, "Saves fire runes while casting.", "Zaff's staff shop in Varrock."),
-        new Step("Iban's staff", 50, "Unlock Iban Blast for early bosses.", "Underground Pass quest reward.")
-            .needs("attack", 50).quest("Underground Pass").alias("Iban's staff (u)"),
-        new Step("Warped sceptre", 62, "A powered staff for any spellbook.", "Warped creatures during The Path of Glouphrie, 56 Slayer.")
-            .charge("Charge with chaos and earth runes", "Warped sceptre (uncharged)"),
-        new Step("Trident of the seas", 75, "A stronger built-in spell.", "Cave krakens on task at 87 Slayer.")
-            .alias("Trident of the seas (full)", "Trident of the seas (e)", "Trident of the seas (o)", "Trident of the seas (full) (o)", "Trident of the seas (e) (o)")
-            .charge("Charge with runes and coins", "Uncharged trident", "Uncharged trident (e)", "Uncharged trident (o)", "Uncharged trident (e) (o)"),
-        new Step("Trident of the swamp", 78, "More damage and a chance to venom.", "Add Zulrah's magic fang to an uncharged trident at 59 Crafting.")
-            .alias("Trident of the swamp (e)", "Trident of the swamp (o)", "Trident of the swamp (e) (o)")
-            .charge("Charge with runes and Zulrah's scales", "Uncharged toxic trident", "Uncharged toxic trident (e)", "Uncharged toxic trident (o)", "Uncharged toxic trident (e) (o)"),
-        new Step("Sanguinesti staff", 82, "A powered staff that can heal you.", "Theatre of Blood.")
-            .alias("Holy sanguinesti staff")
-            .charge("Charge with blood runes", "Sanguinesti staff (uncharged)", "Holy sanguinesti staff (uncharged)"),
-        new Step("Tumeken's shadow", 85, "Amplifies the magic bonuses on your gear.", "Tombs of Amascut.")
-            .charge("Charge with soul and chaos runes", "Tumeken's shadow (uncharged)"));
-
-    static WeaponPath forStyle(GearStyle style)
+    private static final Map<GearStyle, WeaponPath> PATHS = new java.util.EnumMap<>(GearStyle.class);
+    static
     {
-        switch (style)
-        {
-            case RANGED: return RANGED;
-            case MAGIC: return MAGIC;
-            default: return MELEE;
-        }
+        Catalog.read("gear/weapons.json").entrySet().forEach(entry -> {
+            JsonObject row = entry.getValue().getAsJsonObject();
+            List<Step> steps = new ArrayList<>();
+            row.getAsJsonArray("steps").forEach(item -> steps.add(new Step(item.getAsJsonObject())));
+            PATHS.put(GearStyle.valueOf(entry.getKey()), new WeaponPath(row.get("skill").getAsString(),
+                row.get("ceiling").getAsInt(), steps.toArray(new Step[0])));
+        });
     }
+
+    static WeaponPath forStyle(GearStyle style) { return PATHS.get(style); }
 
     private final String skill;
     private final int ceiling;
@@ -196,30 +156,22 @@ final class WeaponPath
     {
         final String name, reason, source;
         final int level;
-        final List<String> names = new ArrayList<>();
-        List<String> empty = List.of();
-        String quest, extra, charge;
-        int extraLevel;
+        final List<String> names, empty;
+        final String quest, extra, charge;
+        final int extraLevel;
 
-        Step(String name, int level, String reason, String source)
+        Step(JsonObject row)
         {
-            this.name = name;
-            this.level = level;
-            this.reason = reason;
-            this.source = source;
-            names.add(name);
-        }
-
-        Step alias(String... aliases) { names.addAll(List.of(aliases)); return this; }
-        Step quest(String quest) { this.quest = quest; return this; }
-        Step needs(String skill, int value) { extra = skill; extraLevel = value; return this; }
-
-        Step charge(String action, String... depleted)
-        {
-            charge = action;
-            empty = new ArrayList<>();
-            for (String name : depleted) empty.add(normalize(name));
-            return this;
+            name = row.get("name").getAsString();
+            level = row.get("level").getAsInt();
+            reason = row.get("reason").getAsString();
+            source = row.get("source").getAsString();
+            names = Catalog.strings(row, "names");
+            empty = Catalog.strings(row, "empty");
+            quest = Catalog.text(row, "quest");
+            extra = Catalog.text(row, "extra");
+            charge = Catalog.text(row, "charge");
+            extraLevel = row.get("extraLevel").getAsInt();
         }
 
         String setup(ItemStackSnapshot item)

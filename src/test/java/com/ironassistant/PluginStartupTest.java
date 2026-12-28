@@ -5,8 +5,6 @@ import com.google.inject.AbstractModule;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 import com.google.inject.name.Names;
-import com.ironassistant.diary.DiaryCatalog;
-import com.ironassistant.questitems.QuestItemCatalog;
 import com.ironassistant.routines.FarmingIntegrationService;
 import java.nio.file.Path;
 import java.awt.image.BufferedImage;
@@ -129,10 +127,10 @@ public class PluginStartupTest
         if (artifact != null)
         {
             Path jar = Path.of(artifact).toRealPath();
-            for (Class<?> type : List.of(IronAssistantPlugin.class, SlayerSetup.class, QuestItemCatalog.class, DiaryCatalog.class))
+            for (Class<?> type : List.of(IronAssistantPlugin.class, SlayerSetup.class, com.ironassistant.roadmap.AccountQuestGoals.class))
             {
                 assertEquals(jar, Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath());
-                String name = (type == IronAssistantPlugin.class || type == SlayerSetup.class) ? "gamerstay-icon.png" : "catalog.json";
+                String name = (type == IronAssistantPlugin.class || type == SlayerSetup.class) ? "gamerstay-icon.png" : "goals.json";
                 java.net.URL resource = type.getResource(name);
                 assertNotNull(name, resource);
                 assertEquals("jar", resource.getProtocol());
@@ -142,9 +140,6 @@ public class PluginStartupTest
         }
         IronAssistantPlugin plugin = loadAndStart();
         assertSidebarRegistered();
-        Injector injector = plugin.getInjector();
-        assertEquals(207, injector.getInstance(QuestItemCatalog.class).entries().size());
-        assertEquals(48, injector.getInstance(DiaryCatalog.class).tiers().size());
     }
 
     @Test public void registersSidebarWithNoTimeTrackingPlugin() throws Exception
